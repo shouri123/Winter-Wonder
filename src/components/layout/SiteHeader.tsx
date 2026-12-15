@@ -75,12 +75,12 @@ export function SiteHeader() {
             }`
       }`}
     >
-      <div className="atlas-container flex h-16 items-center justify-between gap-3 md:h-20">
+      <div className="atlas-container flex h-14 items-center justify-between gap-3 md:h-20">
         <Link
           href="/"
           className={`inline-flex min-h-11 shrink-0 items-center gap-2.5 text-[var(--color-green)] transition-all duration-200 ${
             isTransparent
-              ? "lg:rounded-full lg:border lg:border-[var(--color-border)]/75 lg:bg-[var(--color-page)]/90 lg:px-3.5 lg:py-1 lg:shadow-[var(--shadow-soft)] lg:backdrop-blur-sm"
+              ? "rounded-full border border-[var(--color-border)]/75 bg-[var(--color-page)]/90 px-3 py-1 shadow-[var(--shadow-soft)] backdrop-blur-sm lg:px-3.5"
               : ""
           }`}
         >

@@ -82,20 +82,20 @@ export function HeroSection() {
       id="home"
       aria-label="North Pole Snowglobe Hero"
       data-hero-phase={effectivePhase}
-      className="relative w-full overflow-hidden border-b border-[var(--color-border)] bg-[#f7f3ea] pt-16 md:pt-20 lg:pt-0"
+      className="relative w-full overflow-hidden bg-[#f7f3ea]"
     >
       <h1 className="sr-only">
         Believe in the Magic — North Pole Christmas Wonderland
       </h1>
 
-      <div className="relative aspect-video w-full overflow-hidden bg-[#f7f3ea] lg:max-h-[min(100svh,840px)]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#f7f3ea] lg:aspect-auto lg:h-[100svh] lg:min-h-[600px]">
         <Image
           src={HERO_IMAGE_SRC}
           alt="Crystal Christmas snowglobe holding a snowy timber North Pole village with glowing cottages, Santa's sleigh flying overhead, evergreen pine boughs, a gingerbread cottage, and wrapped gifts"
           fill
           priority
           sizes="100vw"
-          className={`object-cover object-center transition-opacity duration-300 ${
+          className={`object-cover object-center transition-opacity duration-300 lg:object-[64%_center] xl:object-center ${
             showStaticScene ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -111,7 +111,7 @@ export function HeroSection() {
             aria-hidden="true"
             onEnded={() => transitionToStatic(false)}
             onError={() => transitionToStatic(true)}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 ${
+            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-300 lg:object-[64%_center] xl:object-center ${
               effectivePhase === "fading" ? "opacity-0" : "opacity-100"
             }`}
           />

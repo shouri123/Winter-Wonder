@@ -86,7 +86,7 @@ export function PillarsSection() {
   return (
     <section
       id="pillars"
-      className="bg-[var(--color-page)] py-16 text-[var(--color-ink)] md:py-20"
+      className="bg-[var(--color-page)] pt-10 pb-16 text-[var(--color-ink)] md:pt-14 md:pb-20"
     >
       <div className="atlas-container space-y-14">
         {/* Three Quick Destinations */}
