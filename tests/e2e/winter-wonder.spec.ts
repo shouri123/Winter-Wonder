@@ -28,7 +28,7 @@ test.describe("Winter Wonder 2026 — North Pole Redesign E2E & Visual QA", () =
     await page.goto("/", { waitUntil: "networkidle" });
 
     await expect(
-      page.getByRole("heading", { name: /believe in the magic/i })
+      page.getByRole("heading", { name: /north pole gift catcher/i })
     ).toBeVisible();
 
     const images = page.locator("img");
@@ -51,11 +51,15 @@ test.describe("Winter Wonder 2026 — North Pole Redesign E2E & Visual QA", () =
       }
     }
 
-    await page.evaluate(() => {
-      const track = document.querySelector("#gallery .overflow-x-auto");
-      if (track) track.scrollLeft = 0;
-      window.scrollTo(0, 0);
-    });
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          const track = document.querySelector("#gallery .overflow-x-auto");
+          if (track) track.scrollLeft = 0;
+          window.scrollTo({ top: 0, behavior: "instant" });
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        })
+    );
     await page.screenshot({
       path: path.join(REVIEW_DIR, "redesign-desktop-1440.png"),
       fullPage: true,
@@ -179,11 +183,15 @@ test.describe("Winter Wonder 2026 — North Pole Redesign E2E & Visual QA", () =
       page.getByText(/card downloaded to your device/i).first()
     ).toBeVisible();
 
-    await page.evaluate(() => {
-      const track = document.querySelector("#gallery .overflow-x-auto");
-      if (track) track.scrollLeft = 0;
-      window.scrollTo(0, 0);
-    });
+    await page.evaluate(
+      () =>
+        new Promise<void>((resolve) => {
+          const track = document.querySelector("#gallery .overflow-x-auto");
+          if (track) track.scrollLeft = 0;
+          window.scrollTo({ top: 0, behavior: "instant" });
+          requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+        })
+    );
     await page.screenshot({
       path: path.join(REVIEW_DIR, "redesign-card-studio-1440.png"),
       fullPage: true,
@@ -198,7 +206,7 @@ test.describe("Winter Wonder 2026 — North Pole Redesign E2E & Visual QA", () =
     await page.goto("/", { waitUntil: "networkidle" });
 
     await expect(
-      page.getByRole("heading", { name: /believe in the magic/i })
+      page.getByRole("heading", { name: /north pole gift catcher/i })
     ).toBeVisible();
 
     const canvasCount = await page.locator("canvas").count();
