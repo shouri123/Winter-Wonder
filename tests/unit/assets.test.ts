@@ -22,6 +22,12 @@ const REQUIRED_IMAGES: Array<{ relPath: string; maxBytes: number }> = [
   { relPath: "images/characters/prancer.webp", maxBytes: 250 * 1024 },
   { relPath: "images/characters/rudolph.webp", maxBytes: 250 * 1024 },
   { relPath: "images/characters/santa.webp", maxBytes: 250 * 1024 },
+  { relPath: "images/wonderland/hero-snowglobe.webp", maxBytes: 250 * 1024 },
+  { relPath: "images/wonderland/village-panorama.webp", maxBytes: 250 * 1024 },
+  { relPath: "images/wonderland/wishlist-santa.webp", maxBytes: 250 * 1024 },
+  { relPath: "images/wonderland/good-deeds-tree.webp", maxBytes: 250 * 1024 },
+  { relPath: "images/wonderland/letters-stationery.webp", maxBytes: 250 * 1024 },
+  { relPath: "images/wonderland/track-globe.webp", maxBytes: 250 * 1024 },
 ];
 
 describe("public assets budget and existence", () => {
