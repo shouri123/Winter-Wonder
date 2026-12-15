@@ -1,0 +1,532 @@
+"use client";
+
+import React, { useId, useState } from "react";
+import {
+  Award,
+  CheckCircle2,
+  Heart,
+  HeartHandshake,
+  Leaf,
+  Plus,
+  Sparkles,
+  Trash2,
+} from "lucide-react";
+import { PageHero } from "@/components/christmas/PageHero";
+import { SectionHeading } from "@/components/christmas/SectionHeading";
+import { EmptyState } from "@/components/christmas/EmptyState";
+import { Dialog } from "@/components/ui/Dialog";
+import { useToast } from "@/components/ui/ToastProvider";
+import { useStoredState } from "@/lib/useStoredState";
+import {
+  DEFAULT_DEEDS_COUNT,
+  MAX_DEEDS_GOAL,
+  getDeedFeedback,
+  getDeedProgressPercent,
+} from "@/lib/deeds";
+import {
+  DEED_MILESTONE_BADGES,
+  KINDNESS_CATEGORIES,
+  type GoodDeedEntry,
+  type KindnessCategoryId,
+} from "@/data/wonderland";
+
+const EMPTY_DEED_LOG: GoodDeedEntry[] = [];
+
+const isDeedEntries = (v: unknown): v is GoodDeedEntry[] =>
+  Array.isArray(v) &&
+  v.every(
+    (item) =>
+      typeof item === "object" &&
+      item !== null &&
+      typeof (item as GoodDeedEntry).id === "string" &&
+      typeof (item as GoodDeedEntry).title === "string" &&
+      typeof (item as GoodDeedEntry).category === "string"
+  );
+
+const isNumber = (v: unknown): v is number =>
+  typeof v === "number" && Number.isFinite(v) && v >= 0;
+
+const CATEGORY_ICON: Record<KindnessCategoryId, React.ComponentType<{ className?: string }>> = {
+  "help-others": HeartHandshake,
+  "share-happiness": Heart,
+  "care-for-nature": Leaf,
+  "be-thankful": Sparkles,
+};
+
+function createDeedEntry(
+  title: string,
+  category: KindnessCategoryId,
+  note?: string,
+  completedAt?: string
+): GoodDeedEntry {
+  return {
+    id: `deed-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    category,
+    title,
+    note,
+    completedAt: completedAt || new Date().toISOString().slice(0, 10),
+  };
+}
+
+export function GoodDeedsExperience() {
+  const titleId = useId();
+  const noteId = useId();
+  const dateId = useId();
+
+  const [deedCount, setDeedCount] = useStoredState<number>(
+    "ww:good-deeds",
+    DEFAULT_DEEDS_COUNT,
+    isNumber
+  );
+  const [entries, setEntries] = useStoredState<GoodDeedEntry[]>(
+    "ww:good-deeds-log",
+    EMPTY_DEED_LOG,
+    isDeedEntries
+  );
+
+  const [activeCategory, setActiveCategory] = useState<KindnessCategoryId>(
+    "help-others"
+  );
+  const [dialogOpen, setDialogOpen] = useState(false);
+  const [title, setTitle] = useState("");
+  const [note, setNote] = useState("");
+  const [completedAt, setCompletedAt] = useState(() =>
+    new Date().toISOString().slice(0, 10)
+  );
+  const [formError, setFormError] = useState<string | null>(null);
+  const [celebrating, setCelebrating] = useState(false);
+  const { showToast } = useToast();
+
+  const totalPersonal = Math.max(deedCount, entries.length);
+  const progressPct = getDeedProgressPercent(
+    Math.min(totalPersonal, MAX_DEEDS_GOAL)
+  );
+  const selectedCat =
+    KINDNESS_CATEGORIES.find((c) => c.id === activeCategory) ??
+    KINDNESS_CATEGORIES[0];
+
+  const openLogDialog = (prefillTitle = "", cat?: KindnessCategoryId) => {
+    if (cat) setActiveCategory(cat);
+    setTitle(prefillTitle);
+    setNote("");
+    setFormError(null);
+    setDialogOpen(true);
+  };
+
+  const recordDeed = (deedTitle: string, cat: KindnessCategoryId, deedNote?: string, dateStr?: string) => {
+    const newEntry = createDeedEntry(deedTitle, cat, deedNote, dateStr);
+    setEntries((prev) => [newEntry, ...prev]);
+    const nextCount = Math.min(totalPersonal + 1, MAX_DEEDS_GOAL);
+    setDeedCount(nextCount);
+    setCelebrating(true);
+    window.setTimeout(() => setCelebrating(false), 1000);
+    showToast({
+      title: "Good deed recorded",
+      message: `${nextCount} / ${MAX_DEEDS_GOAL} personal deeds saved on this device.`,
+      tone: "success",
+    });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanTitle = title.trim().slice(0, 80);
+    const cleanNote = note.trim().slice(0, 140);
+    if (!cleanTitle) {
+      setFormError("Please describe the kind deed you performed.");
+      return;
+    }
+    recordDeed(cleanTitle, activeCategory, cleanNote || undefined, completedAt);
+    setDialogOpen(false);
+  };
+
+  const removeEntry = (id: string) => {
+    setEntries((prev) => prev.filter((item) => item.id !== id));
+    setDeedCount((prev) => Math.max(0, prev - 1));
+    showToast({
+      title: "Entry removed from your personal ledger",
+      tone: "info",
+    });
+  };
+
+  return (
+    <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
+      <PageHero
+        eyebrow="Personal Kindness Ledger"
+        title="Small Deeds,"
+        accentWord="Big Magic"
+        description="Christmas spirit grows through thoughtful everyday acts. Explore kindness ideas, log your own deeds personally on this device, and light up all five seasonal ornament milestones."
+        imageSrc="/images/wonderland/good-deeds-tree.webp"
+        imageAlt="Joyful children placing red and gold ornaments on a decorated Christmas tree"
+        imageAspectClass="aspect-square"
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => openLogDialog()}
+              className="btn-wonder-primary inline-flex min-h-12 items-center gap-2 px-6 py-3 text-sm font-semibold"
+            >
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              I Did This — Log Deed
+            </button>
+            <a
+              href="#kindness-progress"
+              className="btn-wonder-secondary inline-flex min-h-12 items-center px-5 py-3 text-sm font-semibold"
+            >
+              View Progress ({totalPersonal} / {MAX_DEEDS_GOAL})
+            </a>
+          </>
+        }
+      />
+
+      {/* Personal Progress Tracker & Ornament Achievements */}
+      <section
+        id="kindness-progress"
+        className="border-b border-[var(--color-border)] bg-[var(--color-surface-warm)] py-14"
+      >
+        <div className="atlas-container space-y-8">
+          <div className="wonder-card p-6 md:p-8">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                  Your Device Progress
+                </p>
+                <h2 className="mt-1 font-display text-3xl text-[var(--color-green)] md:text-4xl">
+                  Personal Kindness Meter: {totalPersonal} / {MAX_DEEDS_GOAL}
+                </h2>
+                <p className="mt-1 text-sm text-[var(--color-muted)]">
+                  {getDeedFeedback(Math.min(totalPersonal, MAX_DEEDS_GOAL))}
+                </p>
+              </div>
+              {celebrating ? (
+                <span
+                  role="status"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--color-green-soft)] px-4 py-2 text-xs font-semibold text-[var(--color-green)]"
+                >
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  Ornament brightened!
+                </span>
+              ) : null}
+            </div>
+
+            <div
+              role="progressbar"
+              aria-valuenow={Math.min(totalPersonal, MAX_DEEDS_GOAL)}
+              aria-valuemin={0}
+              aria-valuemax={MAX_DEEDS_GOAL}
+              aria-label="Personal kindness deeds progress bar"
+              className="mt-5 h-3.5 w-full overflow-hidden rounded-full border border-[var(--color-border-strong)] bg-[var(--color-page)]"
+            >
+              <div
+                className="h-full rounded-full bg-[var(--color-green)] transition-[width] duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {DEED_MILESTONE_BADGES.map((badge) => {
+                const unlocked = totalPersonal >= badge.count;
+                return (
+                  <div
+                    key={badge.count}
+                    className={`rounded-[var(--radius-input)] border p-4 transition-colors ${
+                      unlocked
+                        ? "border-[var(--color-green)] bg-[var(--color-green-soft)] text-[var(--color-green)]"
+                        : "border-[var(--color-border)] bg-[var(--color-page)] text-[var(--color-muted)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <Award
+                        className={`h-5 w-5 ${
+                          unlocked ? "text-[var(--color-red)]" : "opacity-40"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="text-xs font-semibold tabular-nums">
+                        {badge.count} deeds
+                      </span>
+                    </div>
+                    <p className="mt-2 font-display text-xl">{badge.title}</p>
+                    <p className="mt-0.5 text-xs opacity-85">{badge.note}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Four Kindness Categories + Interactive Suggestions */}
+      <section className="py-16">
+        <div className="atlas-container space-y-10">
+          <SectionHeading
+            eyebrow="Choose a Kindness Category"
+            title="Everyday Ways to Brighten Winter"
+            description="Select any category below to view gentle suggestions or record your own good deed."
+          />
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {KINDNESS_CATEGORIES.map((cat) => {
+              const Icon = CATEGORY_ICON[cat.id];
+              const isSelected = cat.id === activeCategory;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => setActiveCategory(cat.id)}
+                  aria-pressed={isSelected}
+                  className={`wonder-card flex flex-col justify-between p-5 text-left transition-all ${
+                    isSelected
+                      ? "border-[var(--color-red)] bg-[var(--color-surface-warm)]"
+                      : "hover:border-[var(--color-green)]"
+                  }`}
+                >
+                  <div>
+                    <span
+                      className={`inline-flex h-11 w-11 items-center justify-center rounded-full ${
+                        isSelected
+                          ? "bg-[var(--color-red)] text-white"
+                          : "bg-[var(--color-green-soft)] text-[var(--color-green)]"
+                      }`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 font-display text-2xl text-[var(--color-green)]">
+                      {cat.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">
+                      {cat.description}
+                    </p>
+                  </div>
+                  <span className="mt-4 text-xs font-semibold text-[var(--color-red)]">
+                    {isSelected ? "Showing ideas below" : "View suggestions"}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="wonder-card bg-[var(--color-surface-warm)] p-6 md:p-8">
+            <div className="flex flex-col justify-between gap-4 border-b border-[var(--color-border)] pb-4 sm:flex-row sm:items-center">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                  Category Suggestions
+                </p>
+                <h3 className="font-display text-3xl text-[var(--color-green)]">
+                  {selectedCat.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => openLogDialog("", selectedCat.id)}
+                className="btn-wonder-secondary min-h-11 px-4 text-xs font-semibold"
+              >
+                Log Custom Deed
+              </button>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+              {selectedCat.suggestions.map((suggestion) => (
+                <div
+                  key={suggestion}
+                  className="flex flex-col justify-between gap-4 rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4"
+                >
+                  <p className="text-sm leading-relaxed text-[var(--color-ink)]">
+                    {suggestion}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => recordDeed(suggestion, selectedCat.id)}
+                    className="btn-wonder-primary inline-flex min-h-11 items-center justify-center gap-1.5 px-4 py-2 text-xs font-semibold"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    I Did This
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Personal Journey History */}
+      <section className="border-t border-[var(--color-border)] bg-[var(--color-page)] py-16">
+        <div className="atlas-container space-y-6">
+          <SectionHeading
+            eyebrow="Personal Journey History"
+            title="Deeds Logged on This Device"
+            description="All logged kindness entries stay privately in local browser storage."
+            action={
+              <button
+                type="button"
+                onClick={() => openLogDialog()}
+                className="btn-wonder-primary min-h-11 px-5 text-sm font-semibold"
+              >
+                + Log a Good Deed
+              </button>
+            }
+          />
+
+          {entries.length === 0 ? (
+            <EmptyState
+              icon={<HeartHandshake className="h-6 w-6" aria-hidden="true" />}
+              title="No custom entries logged in your journal yet"
+              description="Tap 'I Did This' on any kindness suggestion above or log your own act of warmth to start your personal journal."
+              action={
+                <button
+                  type="button"
+                  onClick={() => openLogDialog()}
+                  className="btn-wonder-primary min-h-11 px-5 text-sm font-semibold"
+                >
+                  Log Your First Entry
+                </button>
+              }
+            />
+          ) : (
+            <div className="divide-y divide-[var(--color-border)] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)]">
+              {entries.map((entry) => (
+                <article
+                  key={entry.id}
+                  className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-center"
+                >
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-[var(--color-green-soft)] px-2.5 py-0.5 text-xs font-semibold text-[var(--color-green)]">
+                        {KINDNESS_CATEGORIES.find((c) => c.id === entry.category)
+                          ?.title ?? entry.category}
+                      </span>
+                      <span className="text-xs text-[var(--color-muted)]">
+                        {entry.completedAt}
+                      </span>
+                    </div>
+                    <h3 className="font-display text-2xl text-[var(--color-green)]">
+                      {entry.title}
+                    </h3>
+                    {entry.note ? (
+                      <p className="text-sm text-[var(--color-muted)]">
+                        {entry.note}
+                      </p>
+                    ) : null}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => removeEntry(entry.id)}
+                    aria-label={`Remove ${entry.title}`}
+                    className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-strong)] text-[var(--color-danger)] hover:border-[var(--color-danger)] hover:bg-[var(--color-red-soft)]"
+                  >
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <Dialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        title="Log a Good Deed"
+        description="Recorded privately on this device toward your winter kindness progress."
+        maxWidthClass="max-w-lg"
+      >
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label
+              htmlFor={titleId}
+              className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-green)]"
+            >
+              What Kindness Did You Do?
+            </label>
+            <input
+              id={titleId}
+              type="text"
+              maxLength={80}
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder="Shoveled a snowy walkway for a neighbor"
+              className="mt-1.5 min-h-11 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3.5 py-2 text-sm text-[var(--color-ink)]"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <span className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-green)]">
+                Category
+              </span>
+              <select
+                value={activeCategory}
+                onChange={(e) =>
+                  setActiveCategory(e.target.value as KindnessCategoryId)
+                }
+                aria-label="Kindness category"
+                className="mt-1.5 min-h-11 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3 py-2 text-sm text-[var(--color-ink)]"
+              >
+                {KINDNESS_CATEGORIES.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.title}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor={dateId}
+                className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-green)]"
+              >
+                Date
+              </label>
+              <input
+                id={dateId}
+                type="date"
+                value={completedAt}
+                onChange={(e) => setCompletedAt(e.target.value)}
+                className="mt-1.5 min-h-11 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3 py-2 text-sm text-[var(--color-ink)]"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor={noteId}
+              className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-green)]"
+            >
+              Optional Note
+            </label>
+            <textarea
+              id={noteId}
+              rows={2}
+              maxLength={140}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              placeholder="How did it brighten someone's day?"
+              className="mt-1.5 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3.5 py-2 text-sm text-[var(--color-ink)]"
+            />
+          </div>
+
+          {formError ? (
+            <p role="alert" className="text-xs font-medium text-[var(--color-danger)]">
+              {formError}
+            </p>
+          ) : null}
+
+          <div className="flex items-center justify-end gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setDialogOpen(false)}
+              className="btn-wonder-secondary min-h-11 px-4 py-2 text-sm font-semibold"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="btn-wonder-primary min-h-11 px-5 py-2 text-sm font-semibold"
+            >
+              Save Deed
+            </button>
+          </div>
+        </form>
+      </Dialog>
+    </div>
+  );
+}
