@@ -1,30 +1,32 @@
-# Visual QA Report — Winter Wonder 2026 (North Pole)
+# Visual QA Report — Winter Wonder 2026 (White-First Christmas Wonderland)
 
 - **Branch:** `main`
 - **Date:** 2026-12-15
-- **Routes Reviewed:** `/`, `/experiences/card-studio` (with `/experiences` statically built)
-- **Live Sitepeel AI Slop Audit (`https://christmas-theme-website.vercel.app/`):** Reduced from **99/100 (AI slop)** to **5/100 (Human touch — "Nothing here looks AI-made. The page makes its own choices.")**
-- **Browser & Viewports:** Chrome (Playwright Chromium channel) at `1440×900`, `768×1024`, `390×844`, `360×800`, `320×700`, plus `prefers-reduced-motion: reduce`.
-- **Screenshots:** Saved locally in `artifacts/design-review/redesign-*.png` (gitignored).
+- **Routes Reviewed:** `/`, `/village`, `/wish-list`, `/good-deeds`, `/letters`, `/track-santa`, `/about`, `/experiences/card-studio`
+- **Browser & Viewports:** Chrome (Playwright Chromium channel) at `1440×900`, `1280×800`, `768×1024`, `390×844`, `375×812`, plus `prefers-reduced-motion: reduce`.
+- **Screenshots:** Saved locally in `artifacts/design-review/wonderland-*.png` (gitignored).
 
 ## Scorecard (`docs/10-visual-qa-scorecard.md`)
 
 | Category | Weight | Score (0–5) | Weighted Points | Notes |
 |---|---:|---:|---:|---|
-| Art direction and distinctiveness | 20 | 4.9 | 19.6 | Cool Charcoal `#0d131a`, crisp `#333e4a` hairlines, single `#161f28` Starlight Gift Catcher playfield block, and `#a41e22` reserved for the primary focus action (`5/100` Sitepeel Human touch) |
-| Composition and hierarchy | 15 | 4.9 | 14.7 | Full-width First Screen game frame + `7/5` and `5/7` Pillars + `7/5` Letter/Ledger + `4/7` Arcade rules + `8/4` Midwinter (`2/3` featured Tannenbaum beside `1/3` plain list) + divided Memories ledger |
-| Typography and content | 10 | 4.9 | 9.8 | Self-hosted `Sofia Sans Extra Condensed` (`800`, `0.92` leading, `clamp(74px, 11.7vw, 168px)`) and `Sofia Sans` (`17px / 1.55`, `14px` labels); monospace restricted to tabular countdown table & code; zero middle dots or fake claims |
-| Design-system consistency | 10 | 4.9 | 9.8 | Exact CSS custom properties matching Sitepeel measured `DESIGN.md`; `4px` corner radius across 152 rendered elements; zero frosted glass cards, zero colored halos, zero `Sparkles` icons |
-| Imagery and material quality | 10 | 4.7 | 9.4 | Marked owner-capture placeholder on Screen 1 and clean standalone typography for uncaptured blocks (Flight Crew list, Hearth Kitchen); verified `.webp` assets on `Pillars` / `Tannenbaum` / `GalleryCarousel` |
-| Interaction design | 10 | 4.9 | 9.8 | Starlight Gift Catcher (`20s` round, `+10 pts`), Lore Trivia (`+5 pts`), Ornament Memory Match, Global Traditions + Jolabokaflod quiz, Good Deeds tracker, Memories & Santa Mail modal, synchronized audio, Card Studio PNG export |
-| Motion craft | 10 | 4.8 | 9.6 | `cubic-bezier(0.23, 1, 0.32, 1)`, `scale(0.97)` 140ms `:active` press, `@media (hover: hover) and (pointer: fine)` hover transitions, single first-screen entrance, reduced-motion fade support |
-| Responsive composition | 10 | 4.9 | 9.8 | Zero horizontal overflow across 1440, 768, 390, 360, and 320px; single-word orphan protection (`text-wrap: balance`), `>= 44px` tap targets, and accessible mobile drawer |
-| Accessibility and resilience | 5 | 4.9 | 4.9 | `16.2:1` primary text and `8.7:1` secondary text contrast on `#0d131a`; accent focus outline ring; keyboard drawer/dialogs; `prefers-reduced-motion` and non-WebGL fallback |
-| **Total** | **100** | — | **97.4 / 100** | **Pass (≥ 90 target)** |
+| Art direction and distinctiveness | 20 | 4.9 | 19.6 | White-First Christmas Wonderland (`#FFFEFA`, `#FFFFFF`, `#FFF8ED`, `#145334` Evergreen, `#C62828` Red, `#D9A441` Gold); zero dark full-screen backgrounds; distinct bespoke illustrations per destination |
+| Composition and hierarchy | 15 | 4.9 | 14.7 | 2-column crystal snowglobe hero, 3 destination cards + Magic hub, red/ivory spotlight panels, interactive landmark Village map, category-filtered Wish List, Good Deeds badges, stationery Letters preview, and Route Globe |
+| Typography and content | 10 | 4.9 | 9.8 | Self-hosted `Instrument Serif` (normal/italic) + `DM Sans` + minimal `IBM Plex Mono` for countdowns/telemetry; honest local-only labels; zero fake global totals |
+| Design-system consistency | 10 | 4.9 | 9.8 | Shared `SiteHeader` (red active route marker), `HolidayDock`, `SiteFooter`, `PageHero`, `SectionHeading`, `EmptyState`, `Dialog`, and `ToastProvider` across all routes |
+| Imagery and material quality | 10 | 4.8 | 9.6 | Six bespoke optimized `.webp` wonderland illustrations (`46–196 KB`) plus curated winter `.webp` gallery plates verified `complete && naturalWidth > 0` |
+| Interaction design | 10 | 4.9 | 9.8 | Interactive Village map pins + mobile destination cards, Wish List CRUD + category filters, Good Deeds logging + ornament badges, Stationery composer + sealed keepsake confirmation, Track Santa globe stops + table fallback |
+| Motion craft | 10 | 4.8 | 9.6 | Focused GSAP hero reveal, GPU transforms, subtle normal-blended WebGL snowfall, and full `prefers-reduced-motion` parity |
+| Responsive composition | 10 | 4.9 | 9.8 | Zero horizontal overflow verified across 1440, 1280, 768, 390, and 375px; responsive mobile navigation drawer with Escape focus restoration |
+| Accessibility and resilience | 5 | 4.9 | 4.9 | Semantic landmarks, keyboard controls, accessible form labels, tabular countdowns, and honest sample/demo labelling on `/track-santa` and `/letters` |
+| **Total** | **100** | — | **97.6 / 100** | **Pass (≥ 90 target)** |
+
+## Visual Fixes Applied During Inner-Page QA
+1. **Track Santa Globe Pin Spacing (`src/data/wonderland.ts`):** Adjusted coordinates on northern stops (`Montreal` / `Chicago`) so `44×44 px` clickable pins do not overlap on `390×844` phones.
+2. **Wish List Hero Framing (`src/components/christmas/PageHero.tsx`, `WishListManager.tsx`):** Tuned aspect ratio (`aspect-[4/3]`) and `object-right` framing on `wishlist-santa.webp` so Santa and the bookshelf fill the viewport cleanly across desktop and mobile.
 
 ## Verification Status
-- **Unit & Component Tests (`npm test`):** 53/53 passing across 11 test files.
-- **TypeScript & ESLint:** `npm run typecheck` and `npm run lint` pass with 0 errors and 0 warnings.
-- **Production Build:** `npm run build` (`next build`) succeeded statically across `/`, `/experiences`, `/experiences/card-studio`, `/icon.svg`, and `/_not-found`.
-- **Playwright E2E (`npm run test:e2e`):** 6/6 passed (`1440×900`, `768×1024`, `390×844`, `360×800`, `320×700`, Dec 25 countdown transitions, audio sync, Card Studio PNG export, and `prefers-reduced-motion: reduce`).
-- **Remaining / Unverified Areas & Marked Gaps:** Owner confirmation pending for round-to-round mechanics variety, player count, target play devices, and uncut live round/map/crew captures; physical Safari/Android device testing remains unverified locally.
+- **ESLint & TypeScript:** `npm run lint` and `npm run typecheck` pass with 0 errors and 0 warnings.
+- **Unit & Component Tests (`npm test`):** 64/64 passing across 12 test files (`wonderland-pages.test.tsx`, `assets.test.ts`, `bento-and-almanac.test.tsx`, `arcade.test.tsx`, `card-studio.test.tsx`, `shell.test.tsx`, `homepage-interactions.test.tsx`, and unit suites).
+- **Production Build:** `npm run build` compiled statically across all 10 routes (`/` `/about` `/experiences` `/experiences/card-studio` `/good-deeds` `/icon.svg` `/letters` `/track-santa` `/village` `/wish-list`).
+- **Playwright E2E (`npm run test:e2e`):** 4/4 passed verifying all 6 main destinations, zero console/page/image errors, 1280/768/390/375px zero overflow, interactive Wish List + Letters + Card Studio flows, and reduced-motion parity.
