@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Compass, Flame, Share2, Sparkles } from "lucide-react";
+import { Compass, Flame, Share2 } from "lucide-react";
 import { useStoredState } from "@/lib/useStoredState";
 import { useToast } from "@/components/ui/ToastProvider";
 
@@ -131,7 +131,7 @@ export function HolidayQuiz() {
                 {opt.icon === "flame" ? (
                   <Flame className="h-4 w-4" aria-hidden="true" />
                 ) : opt.icon === "sparkles" ? (
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
+                  <Compass className="h-4 w-4" aria-hidden="true" />
                 ) : (
                   <Compass className="h-4 w-4" aria-hidden="true" />
                 )}

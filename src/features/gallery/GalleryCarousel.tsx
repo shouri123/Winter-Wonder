@@ -2,7 +2,6 @@
 
 import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { GalleryItem } from "@/types/content";
 
 interface GalleryCarouselProps {
@@ -16,7 +15,7 @@ export function GalleryCarousel({ items }: GalleryCarouselProps) {
   if (items.length === 0) {
     return (
       <div id="gallery" className="py-8">
-        <p className="text-sm text-[var(--np-pine-muted)]">
+        <p className="text-[14px] text-[var(--muted)]">
           No gallery plates are currently available.
         </p>
       </div>
@@ -56,47 +55,46 @@ export function GalleryCarousel({ items }: GalleryCarouselProps) {
       aria-label="Winter Atlas gallery"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      className="focus-visible:outline-2"
     >
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--np-crimson)]">
-            Visual Plates · Curated Winter Scenes
+          <p className="text-[14px] text-[var(--muted)]">
+            Visual Plates, Curated Winter Scenes
           </p>
-          <h3 className="mt-1 font-editorial text-3xl text-[var(--np-pine-ink)] md:text-4xl">
+          <h3 className="mt-1 font-display text-4xl font-extrabold text-[var(--ink)]">
             Scenes along the ridge
           </h3>
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="mr-1 font-mono text-sm text-[var(--np-pine-muted)]">
+          <span className="mr-1 text-[14px] tabular-nums text-[var(--muted)]">
             {activeIndex + 1} / {items.length}
           </span>
           <button
             type="button"
             onClick={() => goToIndex(activeIndex - 1)}
             aria-label="Previous image"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--np-pine-ink)]/25 bg-white text-[var(--np-pine-ink)] transition-colors hover:bg-[var(--np-pine-ink)] hover:text-white"
+            className="np-btn-outline inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-[14px] font-semibold"
           >
-            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+            Prev
           </button>
           <button
             type="button"
             onClick={() => goToIndex(activeIndex + 1)}
             aria-label="Next image"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--np-pine-ink)]/25 bg-white text-[var(--np-pine-ink)] transition-colors hover:bg-[var(--np-pine-ink)] hover:text-white"
+            className="np-btn-outline inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-[14px] font-semibold"
           >
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
+            Next
           </button>
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-[var(--np-rule)] pt-3">
-        <p className="font-editorial text-2xl text-[var(--np-crimson)]">
+      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-t border-[var(--line)] pt-3">
+        <p className="font-display text-3xl font-extrabold text-[var(--ink)]">
           {current.title}
         </p>
-        <p className="font-mono text-xs text-[var(--np-pine-muted)]">
-          {current.coordinates} · {current.credit}
+        <p className="text-[14px] tabular-nums text-[var(--muted)]">
+          {current.coordinates}, {current.credit}
         </p>
       </div>
 
@@ -110,10 +108,10 @@ export function GalleryCarousel({ items }: GalleryCarouselProps) {
             <figure
               key={item.id}
               onClick={() => goToIndex(idx)}
-              className={`w-[80vw] shrink-0 snap-start cursor-pointer overflow-hidden rounded-[var(--radius-card)] border transition-colors sm:w-[420px] lg:w-[480px] ${
+              className={`w-[80vw] shrink-0 snap-start cursor-pointer overflow-hidden rounded-[4px] border transition-[border-color] duration-150 sm:w-[420px] lg:w-[480px] ${
                 isSelected
-                  ? "border-[var(--np-crimson)] bg-white shadow-md"
-                  : "border-[var(--np-rule)] bg-white/80 opacity-85 hover:opacity-100"
+                  ? "border-[var(--ink)] bg-[var(--ground)]"
+                  : "border-[var(--line)] bg-[var(--ground)] opacity-85 hover:opacity-100"
               }`}
             >
               <div className="relative aspect-[3/2] w-full overflow-hidden">
@@ -127,14 +125,14 @@ export function GalleryCarousel({ items }: GalleryCarouselProps) {
               </div>
               <figcaption className="p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-editorial text-xl text-[var(--np-pine-ink)]">
+                  <span className="font-display text-2xl font-extrabold text-[var(--ink)]">
                     {item.title}
                   </span>
-                  <span className="font-mono text-xs text-[var(--np-crimson)]">
+                  <span className="text-[14px] text-[var(--muted)]">
                     {item.subtitle}
                   </span>
                 </div>
-                <p className="mt-1.5 text-sm text-[var(--np-pine-muted)]">
+                <p className="mt-1.5 text-[14px] text-[var(--muted)]">
                   {item.caption}
                 </p>
               </figcaption>

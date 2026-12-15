@@ -10,7 +10,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     href: "/experiences/card-studio",
     status: "available",
     actionLabel: "Open Card Studio",
-    coordinates: "Station 01 · Print Room",
+    coordinates: "Station 01, Print Room",
   },
   {
     slug: "field-notes",
@@ -21,7 +21,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     href: "/#stories",
     status: "available",
     actionLabel: "Read Field Notes",
-    coordinates: "Station 02 · Archive",
+    coordinates: "Station 02, Archive",
   },
   {
     slug: "snow-globe",
@@ -31,8 +31,8 @@ export const EXPERIENCES: ExperienceEntry[] = [
       "Scheduled for Phase 6 of the Winter Atlas roadmap with pointer, touch, button-shake, and static fallback parity.",
     href: "/experiences#upcoming",
     status: "planned",
-    actionLabel: "Planned · Phase 6",
-    coordinates: "Station 03 · Observatory",
+    actionLabel: "Planned, Phase 6",
+    coordinates: "Station 03, Observatory",
   },
   {
     slug: "tree-studio",
@@ -42,7 +42,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
       "Scheduled for Phase 7 of the Winter Atlas roadmap with tap-to-place controls and local draft saving.",
     href: "/experiences#upcoming",
     status: "planned",
-    actionLabel: "Planned · Phase 7",
-    coordinates: "Station 04 · Pine Ridge",
+    actionLabel: "Planned, Phase 7",
+    coordinates: "Station 04, Pine Ridge",
   },
 ];

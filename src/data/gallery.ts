@@ -8,7 +8,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Waypoint Clearing",
     subtitle: "Pine Trailhead",
     caption: "A brass lantern marks the junction before the ascent toward the upper ridge.",
-    coordinates: "68.42° N · 17.43° E",
+    coordinates: "68.42° N, 17.43° E",
     credit: "Winter Wonder 2026 Studio",
   },
   {
@@ -18,7 +18,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "The Hearth Study",
     subtitle: "Interior Notes",
     caption: "Field logs, cider warmth, and frost crystals gathering along timber panes.",
-    coordinates: "68.44° N · 17.48° E",
+    coordinates: "68.44° N, 17.48° E",
     credit: "Winter Wonder 2026 Studio",
   },
   {
@@ -28,7 +28,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Glacier Mirror",
     subtitle: "High Basin",
     caption: "Clear black ice captures the last violet light above the spruce timberline.",
-    coordinates: "68.51° N · 17.61° E",
+    coordinates: "68.51° N, 17.61° E",
     credit: "Winter Wonder 2026 Studio",
   },
   {
@@ -38,7 +38,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: "Crossing the Brook",
     subtitle: "Lower Outpost",
     caption: "First bridge past the frozen stream, where fresh snow softens every step.",
-    coordinates: "68.39° N · 17.35° E",
+    coordinates: "68.39° N, 17.35° E",
     credit: "Winter Wonder 2026 Studio",
   },
 ];

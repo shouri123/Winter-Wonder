@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Compass } from "lucide-react";
 import { EXPERIENCES } from "@/data/experiences";
 
 export const metadata: Metadata = {
@@ -14,88 +13,89 @@ export default function ExperiencesIndexPage() {
   const upcoming = EXPERIENCES.filter((e) => e.status === "planned");
 
   return (
-    <section className="bg-[var(--np-midnight)] py-12 text-[var(--np-snow)] md:py-20">
+    <section className="bg-[var(--ground)] pt-16 pb-20 text-[var(--ink)] md:pt-24">
       <div className="atlas-container space-y-14">
-        <div className="border-b border-[var(--color-border)] pb-8">
+        <div className="border-b border-[var(--line)] pb-8">
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--np-gold)] hover:opacity-80"
+            className="inline-flex min-h-11 items-center text-[14px] font-semibold text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)]"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to homepage
           </Link>
           <h1
-            className="mt-3 font-display leading-none tracking-tight text-[var(--np-gold)]"
-            style={{ fontSize: "var(--type-display-lg)" }}
+            className="mt-4 font-display font-extrabold text-[var(--ink)]"
+            style={{
+              fontSize: "var(--type-section)",
+              lineHeight: 0.92,
+              letterSpacing: 0,
+            }}
           >
             North Pole Stations &amp; Experiences
           </h1>
-          <p className="prose-measure mt-3 text-sm text-[var(--np-snow-muted)] md:text-base">
+          <p className="prose-measure mt-4 text-[17px] leading-[1.55] text-[var(--muted)]">
             Open studios and playable activities available today alongside
-            upcoming Phase 6–7 stations on the 2026 roadmap.
+            upcoming Phase 6 and 7 stations on the 2026 roadmap.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {available.map((exp) => (
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-12">
+          {available.map((exp, idx) => (
             <article
               key={exp.slug}
-              className="flex flex-col justify-between rounded-[var(--radius-feature)] border border-[var(--color-gold-border)] bg-[var(--np-surface)] p-7"
+              className={`flex flex-col justify-between rounded-[4px] border border-[var(--line)] p-7 ${
+                idx === 0 ? "md:col-span-7" : "md:col-span-5"
+              }`}
             >
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[var(--np-evergreen-bright)]">
-                    {exp.coordinates}
-                  </span>
-                  <span className="rounded-full bg-[var(--np-crimson)] px-3 py-1 text-xs font-semibold text-white">
+                <div className="flex items-center justify-between text-[14px]">
+                  <span className="text-[var(--muted)]">{exp.coordinates}</span>
+                  <span className="rounded-[4px] border border-[var(--line)] px-2.5 py-0.5 font-semibold text-[var(--ink)]">
                     Open
                   </span>
                 </div>
-                <h2 className="mt-4 font-display text-3xl text-[var(--np-snow)]">
+                <h2 className="mt-4 font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)]">
                   {exp.title}
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[var(--np-snow-muted)]">
+                <p className="mt-3 text-[17px] leading-[1.55] text-[var(--muted)]">
                   {exp.description}
                 </p>
               </div>
               <div className="mt-6">
                 <Link
                   href={exp.href}
-                  className="snow-cta inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--np-crimson)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--np-crimson-hover)]"
+                  className="np-btn-outline inline-flex min-h-11 items-center px-5 py-2.5 text-[14px] font-semibold"
                 >
                   {exp.actionLabel}
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </article>
           ))}
         </div>
 
-        <div id="upcoming" className="border-t border-[var(--color-border)] pt-12">
-          <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[var(--np-gold)]">
-            <Compass className="h-4 w-4" aria-hidden="true" />
-            Upcoming Roadmap (Phases 6–7)
-          </div>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div id="upcoming" className="border-t border-[var(--line)] pt-12">
+          <h2 className="font-display text-4xl font-extrabold text-[var(--ink)]">
+            Upcoming Roadmap (Phases 6 to 7)
+          </h2>
+          <div className="mt-6 divide-y divide-[var(--line)] border-y border-[var(--line)]">
             {upcoming.map((exp) => (
               <article
                 key={exp.slug}
-                className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--np-surface)]/55 p-6"
+                className="flex flex-col justify-between gap-3 py-5 sm:flex-row sm:items-baseline"
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs text-[var(--np-snow-muted)]">
-                    {exp.coordinates}
-                  </span>
-                  <span className="font-mono text-xs text-[var(--np-gold)]">
-                    {exp.actionLabel}
-                  </span>
+                <div className="space-y-1">
+                  <h3 className="font-display text-3xl font-extrabold text-[var(--ink)]">
+                    {exp.title}
+                  </h3>
+                  <p className="max-w-prose text-[17px] leading-[1.55] text-[var(--muted)]">
+                    {exp.description}
+                  </p>
                 </div>
-                <h3 className="mt-3 font-display text-2xl text-[var(--np-snow)]">
-                  {exp.title}
-                </h3>
-                <p className="mt-2 text-sm text-[var(--np-snow-muted)]">
-                  {exp.description}
-                </p>
+                <div className="shrink-0 text-[14px] text-[var(--muted)] sm:text-right">
+                  <p className="font-semibold text-[var(--ink)]">
+                    {exp.actionLabel}
+                  </p>
+                  <p>{exp.coordinates}</p>
+                </div>
               </article>
             ))}
           </div>

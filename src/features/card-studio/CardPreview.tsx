@@ -1,5 +1,4 @@
 import React from "react";
-import { Sparkles } from "lucide-react";
 import {
   getCardTemplate,
   type CardDraft,
@@ -19,7 +18,7 @@ export function CardPreview({ draft }: CardPreviewProps) {
       aria-label="Card preview"
       data-template={template.id}
       data-layout={draft.layoutId}
-      className="mx-auto aspect-[4/5] w-full max-w-[460px] p-5 shadow-2xl sm:p-7"
+      className="mx-auto aspect-[4/5] w-full max-w-[460px] rounded-[4px] border border-[var(--line)] p-5 sm:p-7"
       style={{
         backgroundColor: template.bgHex,
         color: template.textHex,
@@ -32,7 +31,6 @@ export function CardPreview({ draft }: CardPreviewProps) {
           border: `1px solid ${template.borderHex}`,
         }}
       >
-        {/* Inner registration frame */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-2"
@@ -52,20 +50,15 @@ export function CardPreview({ draft }: CardPreviewProps) {
             isEditorial ? "items-start pl-4 text-left" : "items-center text-center"
           }`}
         >
-          <Sparkles
-            className="h-4 w-4"
-            style={{ color: template.accentHex }}
-            aria-hidden="true"
-          />
           <p
-            className="mt-4 font-mono text-[9px] uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.2em]"
+            className="mt-2 text-[14px]"
             style={{ color: template.mutedHex }}
           >
-            Winter Wonder 2026 · 68.42° N
+            Winter Wonder 2026, 68.42° N
           </p>
 
           <h2
-            className="mt-6 break-words font-display text-3xl leading-tight sm:text-4xl"
+            className="mt-6 break-words font-display text-4xl font-extrabold leading-[0.95] sm:text-5xl"
             style={{ color: template.accentHex }}
           >
             {draft.recipient.trim() || "Dear Friend,"}
@@ -77,7 +70,7 @@ export function CardPreview({ draft }: CardPreviewProps) {
             style={{ backgroundColor: template.borderHex }}
           />
 
-          <p className="whitespace-pre-line break-words text-sm leading-relaxed sm:text-base">
+          <p className="whitespace-pre-line break-words text-[17px] leading-[1.55]">
             {draft.message.trim() ||
               "Wishing you quiet snowfall and warm hearthlight this winter."}
           </p>
@@ -89,16 +82,16 @@ export function CardPreview({ draft }: CardPreviewProps) {
           }`}
         >
           <p
-            className="break-words font-display text-xl italic sm:text-2xl"
+            className="break-words font-display text-3xl font-extrabold"
             style={{ color: template.accentHex }}
           >
             {draft.signature.trim() || "Warmly, Winter Wonder"}
           </p>
           <p
-            className="mt-3 font-mono text-[10px] uppercase tracking-widest"
+            className="mt-2 text-[14px]"
             style={{ color: template.mutedHex }}
           >
-            The Winter Atlas · Print Edition
+            The Winter Atlas, Print Edition
           </p>
         </div>
       </div>

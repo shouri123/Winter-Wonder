@@ -4,7 +4,7 @@ export const RECIPES: RecipeItem[] = [
   {
     id: "gingerbread",
     title: "Spiced Gingerbread Latte",
-    note: "Warm & Spicy · 10 min",
+    note: "Warm & Spicy, 10 min",
     summary:
       "Dark espresso folded into steamed milk, molasses-ginger syrup, and freshly grated nutmeg.",
     image: "/images/recipes/gingerbread-latte.webp",
@@ -27,7 +27,7 @@ export const RECIPES: RecipeItem[] = [
   {
     id: "macarons",
     title: "Snowy Peppermint Macarons",
-    note: "Crisp & Delicate · 45 min",
+    note: "Crisp & Delicate, 45 min",
     summary:
       "Almond meringue shells sandwiching cool white-chocolate peppermint ganache and crushed candy flakes.",
     image: "/images/recipes/snowy-macarons.webp",

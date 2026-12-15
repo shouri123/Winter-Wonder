@@ -2,7 +2,6 @@
 
 import React, { useId, useState } from "react";
 import Link from "next/link";
-import { Feather, Mail, MapPin, MessageSquarePlus, Send } from "lucide-react";
 import type { MemoryPostcard } from "@/types/content";
 import { useStoredState } from "@/lib/useStoredState";
 import { Dialog } from "@/components/ui/Dialog";
@@ -99,135 +98,113 @@ export function MemoriesWall({
   };
 
   const allEntries = [...localMemories, ...initialMemories];
+  const [leadEntry, ...otherEntries] = allEntries;
 
   return (
     <section
       id="memories"
-      className="border-t border-[var(--color-border)] bg-[var(--np-midnight)] py-16 text-[var(--np-snow)] md:py-24"
+      className="border-b border-[var(--line)] bg-[var(--ground)] pt-20 pb-16 text-[var(--ink)] md:pt-28 md:pb-24"
     >
       <div className="atlas-container space-y-12">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <span className="font-mono text-xs uppercase tracking-widest text-[var(--np-gold)]">
-              Community &amp; Postcards
-            </span>
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
             <h2
-              className="mt-2 font-display leading-tight text-[var(--np-snow)]"
-              style={{ fontSize: "var(--type-display-md)" }}
+              className="font-display font-extrabold text-[var(--ink)]"
+              style={{
+                fontSize: "var(--type-section)",
+                lineHeight: 0.92,
+                letterSpacing: 0,
+              }}
             >
               Shared Memories &amp; North Pole Wall
             </h2>
-            <p className="mt-2 max-w-prose text-sm text-[var(--np-snow-muted)] md:text-base">
-              Read winter postcards from around the map, or add your own
-              memory or Santa letter locally on this device.
+            <p className="mt-4 max-w-prose text-[17px] leading-[1.55] text-[var(--muted)]">
+              Read winter postcards from readers across six cities, or pin your
+              own seasonal memory and Santa letter privately on this device.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
             <button
               type="button"
               onClick={() => openModal("memory")}
-              className="snow-cta inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--np-crimson)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--np-crimson-hover)]"
+              className="np-btn-outline inline-flex min-h-11 items-center px-5 py-2.5 text-[14px] font-semibold"
             >
-              <MessageSquarePlus className="h-4 w-4" aria-hidden="true" />
               Share Your Experience
             </button>
 
             <Link
               href="/experiences/card-studio"
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--np-gold)]/60 bg-[var(--np-surface)] px-5 py-3 text-sm font-semibold text-[var(--np-gold)] hover:bg-[var(--np-surface-high)]"
+              className="np-btn-outline inline-flex min-h-11 items-center px-5 py-2.5 text-[14px] font-semibold"
             >
-              <Feather className="h-4 w-4" aria-hidden="true" />
               Design a Printable Card
             </Link>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {allEntries.map((item) => {
-            const isLetter = item.kind === "letter";
-            return (
+        {/* Asymmetric Lead Dispatch (5 cols) + Divided Ledger List (7 cols) */}
+        <div className="grid grid-cols-1 gap-10 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
+          {leadEntry ? (
+            <article className="flex flex-col justify-between gap-6 rounded-[4px] border border-[var(--line)] p-6 sm:p-8 lg:col-span-5">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[var(--muted)]">
+                  <span className="font-semibold text-[var(--ink)]">
+                    {leadEntry.city}
+                  </span>
+                  <span>{leadEntry.timestampLabel}</span>
+                </div>
+
+                <h3 className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)]">
+                  {leadEntry.kind === "letter" ? "Dear Santa..." : leadEntry.name}
+                </h3>
+
+                <p className="text-[17px] leading-[1.55] text-[var(--muted)]">
+                  &ldquo;{leadEntry.story}&rdquo;
+                </p>
+              </div>
+
+              <footer className="flex items-center justify-between border-t border-[var(--line)] pt-4 text-[14px]">
+                <span className="font-semibold text-[var(--ink)]">
+                  {leadEntry.name}
+                </span>
+                <span className="text-[var(--muted)]">
+                  {leadEntry.kind === "letter"
+                    ? "Santa Mail"
+                    : leadEntry.kind === "tradition"
+                    ? "Tradition"
+                    : "Memory"}
+                </span>
+              </footer>
+            </article>
+          ) : null}
+
+          <div className="divide-y divide-[var(--line)] border-y border-[var(--line)] lg:col-span-7">
+            {otherEntries.map((item) => (
               <article
                 key={item.id}
-                className={`flex flex-col justify-between gap-5 rounded-[var(--radius-feature)] border p-6 shadow-xl ${
-                  isLetter
-                    ? "border-[var(--np-gold)]/50 bg-[var(--np-parchment)] text-[var(--np-parchment-ink)]"
-                    : "border-[var(--color-border)] bg-[var(--np-surface)]/85 text-[var(--np-snow)] backdrop-blur-md"
-                }`}
+                className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`inline-flex items-center gap-1.5 text-xs font-semibold ${
-                        isLetter
-                          ? "text-[var(--np-crimson)]"
-                          : "text-[var(--np-gold)]"
-                      }`}
-                    >
-                      {isLetter ? (
-                        <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      ) : (
-                        <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                      )}
+                <div className="space-y-1.5 sm:max-w-[75%]">
+                  <div className="flex flex-wrap items-baseline gap-3 text-[14px]">
+                    <span className="font-bold text-[var(--ink)]">
                       {item.city}
                     </span>
-                    <span
-                      className={`font-mono text-[11px] ${
-                        isLetter
-                          ? "text-[var(--np-parchment-muted)]"
-                          : "text-[var(--np-snow-muted)]"
-                      }`}
-                    >
-                      {item.timestampLabel}
+                    <span className="text-[var(--muted)]">
+                      {item.kind === "letter" ? "Dear Santa..." : item.name}
                     </span>
                   </div>
-
-                  <h3
-                    className={`font-display text-xl ${
-                      isLetter
-                        ? "text-[var(--np-crimson)]"
-                        : "text-[var(--np-snow)]"
-                    }`}
-                  >
-                    {isLetter ? "Dear Santa..." : item.name}
-                  </h3>
-
-                  <p
-                    className={`text-sm leading-relaxed ${
-                      isLetter
-                        ? "text-[var(--np-parchment-ink)]"
-                        : "text-[var(--np-snow-muted)]"
-                    }`}
-                  >
+                  <p className="text-[17px] leading-[1.55] text-[var(--muted)]">
                     &ldquo;{item.story}&rdquo;
                   </p>
                 </div>
 
-                <footer
-                  className={`flex items-center justify-between border-t pt-3 text-xs ${
-                    isLetter
-                      ? "border-[var(--np-parchment-muted)]/20 text-[var(--np-parchment-muted)]"
-                      : "border-[var(--color-border)] text-[var(--np-snow-muted)]"
-                  }`}
-                >
-                  <span className="font-semibold">{item.name}</span>
-                  <span
-                    className={`font-mono ${
-                      isLetter
-                        ? "text-[var(--np-crimson)]"
-                        : "text-[var(--np-evergreen-bright)]"
-                    }`}
-                  >
-                    {item.kind === "letter"
-                      ? "Santa Mail"
-                      : item.kind === "tradition"
-                      ? "Tradition"
-                      : "Memory"}
-                  </span>
-                </footer>
+                <div className="shrink-0 text-[14px] text-[var(--muted)] sm:text-right">
+                  <p className="font-semibold text-[var(--ink)]">{item.name}</p>
+                  <p>{item.timestampLabel}</p>
+                </div>
               </article>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
 
@@ -239,14 +216,14 @@ export function MemoriesWall({
             ? "Write a Letter to Santa"
             : "Share Your Holiday Experience"
         }
-        description="Saved privately on your device only — never transmitted to an external server."
+        description="Saved privately on your device only, never transmitted to an external server."
         maxWidthClass="max-w-lg"
       >
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label
               htmlFor={nameId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[var(--np-snow)]"
+              className="block text-[14px] font-semibold text-[var(--ink)]"
             >
               Your Name
             </label>
@@ -257,14 +234,14 @@ export function MemoriesWall({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Maya from Montreal"
-              className="mt-1.5 min-h-11 w-full rounded-[var(--radius-tight)] border border-[var(--color-border)] bg-[var(--np-midnight-deep)] px-3.5 py-2 text-sm text-[var(--np-snow)]"
+              className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3.5 py-2 text-[17px] text-[var(--ink)]"
             />
           </div>
 
           <div>
             <label
               htmlFor={cityId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[var(--np-snow)]"
+              className="block text-[14px] font-semibold text-[var(--ink)]"
             >
               City or Region
             </label>
@@ -275,14 +252,14 @@ export function MemoriesWall({
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="Montreal, Canada"
-              className="mt-1.5 min-h-11 w-full rounded-[var(--radius-tight)] border border-[var(--color-border)] bg-[var(--np-midnight-deep)] px-3.5 py-2 text-sm text-[var(--np-snow)]"
+              className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3.5 py-2 text-[17px] text-[var(--ink)]"
             />
           </div>
 
           <div>
             <label
               htmlFor={storyId}
-              className="block text-xs font-semibold uppercase tracking-wider text-[var(--np-snow)]"
+              className="block text-[14px] font-semibold text-[var(--ink)]"
             >
               Your Holiday Story or Wish
             </label>
@@ -293,12 +270,12 @@ export function MemoriesWall({
               value={story}
               onChange={(e) => setStory(e.target.value)}
               placeholder="Share a favorite winter tradition or seasonal wish..."
-              className="mt-1.5 w-full rounded-[var(--radius-tight)] border border-[var(--color-border)] bg-[var(--np-midnight-deep)] px-3.5 py-2 text-sm text-[var(--np-snow)]"
+              className="mt-1.5 w-full rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3.5 py-2 text-[17px] text-[var(--ink)]"
             />
           </div>
 
           {formError ? (
-            <p role="alert" className="text-xs text-[var(--color-danger)]">
+            <p role="alert" className="text-[14px] text-[var(--color-danger)]">
               {formError}
             </p>
           ) : null}
@@ -307,15 +284,14 @@ export function MemoriesWall({
             <button
               type="button"
               onClick={closeModal}
-              className="min-h-11 rounded-full border border-[var(--color-border)] px-4 py-2 text-xs font-semibold text-[var(--np-snow-muted)] hover:text-[var(--np-snow)]"
+              className="np-btn-outline min-h-11 px-4 py-2 text-[14px] font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="snow-cta inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--np-crimson)] px-5 py-2 text-xs font-semibold text-white hover:bg-[var(--np-crimson-hover)]"
+              className="np-btn-outline min-h-11 border-[var(--ink)] bg-[var(--ink)] px-5 py-2 text-[14px] font-semibold text-[var(--ground)]"
             >
-              <Send className="h-3.5 w-3.5" aria-hidden="true" />
               Save to Wall
             </button>
           </div>

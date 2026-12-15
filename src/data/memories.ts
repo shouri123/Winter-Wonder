@@ -8,7 +8,7 @@ export const INITIAL_MEMORIES: MemoryPostcard[] = [
     story:
       "We baked spiced gingerbread with our grandparents and walked down to the fjord carrying paper lanterns in fresh snow.",
     kind: "memory",
-    timestampLabel: "Archive Note · Dec 14",
+    timestampLabel: "Archive Note, Dec 14",
   },
   {
     id: "mem-kyoto",
@@ -17,7 +17,7 @@ export const INITIAL_MEMORIES: MemoryPostcard[] = [
     story:
       "Picked up winter illumination photos along the river and shared a classic strawberry sponge cake at home.",
     kind: "tradition",
-    timestampLabel: "Archive Note · Dec 14",
+    timestampLabel: "Archive Note, Dec 14",
   },
   {
     id: "mem-chicago",
@@ -26,7 +26,7 @@ export const INITIAL_MEMORIES: MemoryPostcard[] = [
     story:
       "Dear Santa, we left extra carrots for Dasher and Dancer! Wishing everyone a cozy, peaceful winter.",
     kind: "letter",
-    timestampLabel: "North Pole Post · Dec 15",
+    timestampLabel: "North Pole Post, Dec 15",
   },
   {
     id: "mem-bergen",
@@ -35,7 +35,7 @@ export const INITIAL_MEMORIES: MemoryPostcard[] = [
     story:
       "Hot cardamom buns after sledding down Fløyen—nothing beats crisp mountain air and warm wool.",
     kind: "memory",
-    timestampLabel: "Archive Note · Dec 14",
+    timestampLabel: "Archive Note, Dec 14",
   },
   {
     id: "mem-zurich",
@@ -44,7 +44,7 @@ export const INITIAL_MEMORIES: MemoryPostcard[] = [
     story:
       "Reading mystery novels by the tiled stove while the scent of roasted chestnuts drifts across the square.",
     kind: "tradition",
-    timestampLabel: "Archive Note · Dec 14",
+    timestampLabel: "Archive Note, Dec 14",
   },
   {
     id: "mem-portland",
@@ -53,6 +53,6 @@ export const INITIAL_MEMORIES: MemoryPostcard[] = [
     story:
       "Our kids folded forty paper stars for the dining window and wrote thank-you notes to our mail carrier.",
     kind: "letter",
-    timestampLabel: "North Pole Post · Dec 15",
+    timestampLabel: "North Pole Post, Dec 15",
   },
 ];

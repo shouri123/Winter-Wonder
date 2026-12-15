@@ -1,140 +1,128 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import gsap from "gsap";
-import { ArrowRight, PlayCircle, Sparkles } from "lucide-react";
-import { useMotionPreferences } from "@/lib/preferences";
+import React from "react";
 
 export function HeroSection() {
-  const heroRef = useRef<HTMLElement>(null);
-  const { reducedMotion } = useMotionPreferences();
-
-  useEffect(() => {
-    if (reducedMotion || !heroRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-animate", {
-        y: 16,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.09,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
   return (
     <section
       id="home"
-      ref={heroRef}
-      className="relative overflow-hidden border-b border-[var(--color-border)] bg-[var(--np-midnight)] py-6 md:py-10"
+      className="border-b border-[var(--line)] bg-[var(--ground)] pt-10 pb-12 text-[var(--ink)] md:pt-14 md:pb-16"
     >
       <div className="atlas-container">
-        <div className="relative flex min-h-[520px] items-end justify-between overflow-hidden rounded-[var(--radius-feature)] border border-[var(--color-gold-border)] shadow-2xl md:min-h-[580px] md:items-center">
-          {/* Desktop Moonlit Sleigh & Village Illustration */}
-          <div className="pointer-events-none absolute inset-0 hidden md:block">
-            <Image
-              src="/images/hero/north-pole-hero.webp"
-              alt="Santa's sleigh flying across a luminous full moon above a glowing snow-covered North Pole village"
-              fill
-              priority
-              sizes="(max-width: 1360px) 95vw, 1360px"
-              className="object-cover object-center"
-            />
-          </div>
-
-          {/* Mobile Crop Focusing Village & Moon */}
-          <div className="pointer-events-none absolute inset-0 block md:hidden">
-            <Image
-              src="/images/hero/north-pole-hero-mobile.webp"
-              alt="Moonlit North Pole village and sleigh trailing golden stardust"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-          </div>
-
-          {/* Atmospheric Left Scrim for Crisp Text Contrast */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#050E1F]/95 via-[#0A1324]/75 to-[#0A1324]/15"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050E1F]/80 via-transparent to-transparent md:hidden"
-          />
-
-          {/* Left Hero Story & CTAs */}
-          <div className="relative z-10 flex max-w-2xl flex-col gap-5 p-6 sm:p-10 md:p-12">
-            <div className="hero-animate inline-flex items-center gap-2 self-start rounded-full border border-[var(--np-gold)]/45 bg-[var(--np-surface)]/90 px-3.5 py-1.5 backdrop-blur-sm">
-              <Sparkles
-                className="h-3.5 w-3.5 text-[var(--np-gold)]"
-                aria-hidden="true"
-              />
-              <span className="text-xs font-medium tracking-wide text-[var(--np-gold)]">
-                All-Ages Christmas Wonderland · 2026
-              </span>
-            </div>
-
+        <div className="grid grid-cols-1 gap-x-6 gap-y-8 lg:grid-cols-12">
+          {/* Left-aligned Display Headline (One color, one style, no eyebrow badge) */}
+          <div className="lg:col-span-11">
             <h1
-              className="hero-animate font-display leading-[1.04] tracking-tight text-[var(--np-gold)]"
+              className="font-display font-extrabold text-[var(--ink)]"
               style={{
-                fontSize: "var(--type-display-xl)",
-                textWrap: "balance",
+                fontSize: "var(--type-hero)",
+                lineHeight: 0.92,
+                letterSpacing: 0,
               }}
             >
-              Believe in the Magic
+              North Pole Gift Catcher
             </h1>
+          </div>
 
-            <p className="hero-animate max-w-prose text-base leading-relaxed text-[var(--np-snow)] md:text-lg">
-              Explore centuries of global Christmas traditions, play workshop
-              mini-games, log a winter good deed, and mail your family&apos;s
-              holiday memories.
+          {/* Lead Summary & Primary Action */}
+          <div className="space-y-6 lg:col-span-7">
+            <p className="prose-measure text-[17px] leading-[1.55] text-[var(--muted)]">
+              Play a 20-second round inside the North Pole workshop, earn 10
+              points for each falling gift caught before it fades, explore six
+              regional winter traditions, and bake Warm &amp; Spicy drinks in 10
+              min or Crisp &amp; Delicate macarons in 45 min.
             </p>
 
-            <div className="hero-animate flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-6">
               <a
                 href="#pillars"
-                className="snow-cta inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--np-crimson)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--np-crimson-hover)]"
+                className="np-btn-accent inline-flex min-h-11 items-center justify-center px-6 py-3 text-[14px] font-semibold"
               >
                 Explore the North Pole
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <a
                 href="#arcade"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--np-gold)]/60 bg-[var(--np-surface)]/80 px-5 py-3 text-sm font-semibold text-[var(--np-gold)] backdrop-blur-md transition-colors hover:bg-[var(--np-surface-high)]"
+                className="inline-flex min-h-11 items-center text-[17px] font-semibold text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 transition-[color] duration-150 hover:decoration-[var(--ink)]"
               >
-                <PlayCircle className="h-4 w-4" aria-hidden="true" />
                 Play Mini-Games
               </a>
-
-              <Link
-                href="/experiences/card-studio"
-                className="inline-flex min-h-12 items-center px-3 text-sm font-medium text-[var(--np-snow)] underline decoration-[var(--np-gold)]/60 underline-offset-4 hover:text-[var(--np-gold)]"
-              >
-                Card Studio
-              </Link>
             </div>
           </div>
 
-          {/* Welcome Timber Signpost Badge (Desktop) */}
-          <div className="relative z-10 m-10 hidden flex-col items-center rounded-[var(--radius-card)] border border-[var(--np-gold)]/45 bg-[var(--np-midnight-deep)]/85 px-6 py-4 text-center shadow-2xl backdrop-blur-md lg:flex">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--np-gold)]">
-              Welcome to the
-            </span>
-            <span className="mt-1 font-display text-2xl text-[var(--np-snow)]">
-              North Pole
-            </span>
-            <span className="mt-1 font-mono text-xs text-[var(--np-evergreen-bright)]">
-              66°33&apos;N · Workshop Open
-            </span>
+          <div className="lg:col-span-5 lg:flex lg:flex-col lg:justify-end">
+            <p className="border-l border-[var(--line)] pl-4 text-[14px] leading-[1.55] text-[var(--muted)]">
+              66°33&apos;N, Workshop Open. Everything runs locally in your
+              browser with zero accounts or tracking.
+            </p>
+          </div>
+
+          {/* Uncut Full-Width Frame of the Game (The One Idea on Screen 1, single --field surface) */}
+          <div className="first-screen-idea lg:col-span-12">
+            <div className="rounded-[4px] border border-[var(--line)] bg-[var(--field)] p-4 text-[var(--on-field)] sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--line)] pb-4">
+                <div>
+                  <p className="text-[14px] font-semibold text-[var(--ink)]">
+                    Starlight Gift Catcher live frame
+                  </p>
+                  <p className="text-[14px] text-[var(--muted)]">
+                    Tap Open Arcade Board to launch the 20-second game, or
+                    review the round rules below.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-4 text-[14px]">
+                  <span className="tabular-nums text-[var(--muted)]">
+                    20s round, +10 pts per gift
+                  </span>
+                  <a
+                    href="#arcade"
+                    className="np-btn-outline inline-flex min-h-11 shrink-0 whitespace-nowrap items-center px-4 text-[14px] font-semibold"
+                  >
+                    Open Arcade Board
+                  </a>
+                </div>
+              </div>
+
+              {/* Plain Proportional Capture Frame Until Real Owner Screen Capture Arrives */}
+              <div className="mt-4 flex min-h-[240px] flex-col items-start justify-between rounded-[4px] border border-[var(--line)] bg-[var(--ground)] p-6 sm:min-h-[300px]">
+                <div className="grid w-full grid-cols-1 gap-6 md:grid-cols-12">
+                  <div className="space-y-2 md:col-span-7">
+                    <p className="text-[14px] font-semibold text-[var(--ink)]">
+                      Gap: Full-width uncut capture of an active round
+                    </p>
+                    <p className="max-w-prose text-[14px] leading-[1.55] text-[var(--muted)]">
+                      Awaiting your desktop or phone screenshot of Starlight Gift
+                      Catcher mid-round with the board, live score, and 20s
+                      clock in one uncut frame. Use Open Arcade Board to run the
+                      live round in your browser now.
+                    </p>
+                  </div>
+
+                  <div className="space-y-1 border-t border-[var(--line)] pt-4 text-[14px] text-[var(--muted)] md:col-span-5 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+                    <p className="font-semibold text-[var(--ink)]">
+                      Confirmed mechanics from the page
+                    </p>
+                    <p>1. Tap Play Round to start the 20s clock</p>
+                    <p>2. Catch glowing gifts within 1,500ms (+10 pts each)</p>
+                    <p>3. Answer Christmas Lore Trivia (+5 bonus pts)</p>
+                  </div>
+                </div>
+
+                <div className="mt-6 flex w-full flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] pt-4 text-[14px]">
+                  <span className="text-[var(--muted)]">
+                    Unconfirmed details marked as gaps: round-to-round variety,
+                    multiplayer/seat count, target hardware.
+                  </span>
+                  <a
+                    href="#arcade"
+                    className="font-semibold text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)]"
+                  >
+                    Play the live board now
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

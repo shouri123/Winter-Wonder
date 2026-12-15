@@ -1,20 +1,14 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import {
-  CheckCircle2,
-  Gamepad2,
-  Gift,
-  HelpCircle,
-  Play,
-  RotateCcw,
-  Snowflake,
-  Star,
-  Trees,
-  Trophy,
-} from "lucide-react";
 import { useStoredState } from "@/lib/useStoredState";
 import { useToast } from "@/components/ui/ToastProvider";
+
+interface SpawnedGift {
+  id: number;
+  leftPct: number;
+  topPct: number;
+}
 
 type OrnamentKind = "tree" | "snowflake" | "star" | "gift";
 
@@ -24,11 +18,12 @@ interface OrnamentTile {
   matched: boolean;
 }
 
-interface SpawnedGift {
-  id: number;
-  leftPct: number;
-  topPct: number;
-}
+const ORNAMENT_LABEL: Record<OrnamentKind, string> = {
+  tree: "Tree",
+  snowflake: "Flake",
+  star: "Star",
+  gift: "Gift",
+};
 
 const BASE_ORNAMENTS: OrnamentKind[] = [
   "tree",
@@ -218,64 +213,56 @@ export function ArcadeSection() {
     }
   };
 
-  const renderOrnamentIcon = (kind: OrnamentKind) => {
-    if (kind === "tree") return <Trees className="h-6 w-6 text-[var(--np-evergreen-bright)]" aria-hidden="true" />;
-    if (kind === "snowflake") return <Snowflake className="h-6 w-6 text-[var(--np-snow)]" aria-hidden="true" />;
-    if (kind === "star") return <Star className="h-6 w-6 text-[var(--np-gold)]" aria-hidden="true" />;
-    return <Gift className="h-6 w-6 text-[#FFB3AD]" aria-hidden="true" />;
-  };
-
   return (
     <section
       id="arcade"
-      className="border-t border-[var(--color-border)] bg-[var(--np-midnight)] py-16 text-[var(--np-snow)] md:py-24"
+      className="border-b border-[var(--line)] bg-[var(--ground)] pt-20 pb-16 text-[var(--ink)] md:pt-28 md:pb-24"
     >
-      <div className="atlas-container">
-        <div className="rounded-[var(--radius-feature)] border border-[var(--color-gold-border)] bg-[var(--np-surface)]/85 p-6 shadow-2xl backdrop-blur-md md:p-10">
-          {/* Header & Score Readout */}
-          <div className="mb-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--np-crimson)]/60 bg-[var(--np-crimson)]/20 px-3 py-1">
-                <Gamepad2
-                  className="h-4 w-4 text-[var(--np-gold)]"
-                  aria-hidden="true"
-                />
-                <span className="font-mono text-xs uppercase tracking-wider text-[var(--np-gold)]">
-                  Playable Workshop Arcade
-                </span>
-              </div>
-              <h2
-                className="mt-3 font-display leading-tight text-[var(--np-snow)]"
-                style={{ fontSize: "var(--type-display-md)" }}
-              >
-                Starlight Gift Catcher &amp; Winter Parlour Games
-              </h2>
-              <p className="mt-2 max-w-prose text-sm text-[var(--np-snow-muted)]">
-                Catch glowing workshop gifts, match Nordic ornaments, and answer
-                holiday lore trivia to build your sleigh score.
-              </p>
-            </div>
+      <div className="atlas-container space-y-12">
+        {/* Heading in left 4 cols, 60-70ch rules and strongest line in right 7 cols */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2
+              className="font-display font-extrabold text-[var(--ink)]"
+              style={{
+                fontSize: "var(--type-section)",
+                lineHeight: 0.92,
+                letterSpacing: 0,
+              }}
+            >
+              Starlight Gift Catcher &amp; Winter Parlour Games
+            </h2>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-3 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--np-midnight-deep)] px-4 py-2.5">
-                <span className="text-xs font-medium text-[var(--np-snow-muted)]">
-                  Score
-                </span>
+          <div className="space-y-5 lg:col-span-7 lg:col-start-6">
+            <p className="max-w-[65ch] text-3xl font-bold leading-snug text-[var(--ink)] sm:text-4xl">
+              Press and tap glowing gifts (+10 pts each) before they fade!
+            </p>
+            <p className="max-w-[65ch] text-[17px] leading-[1.55] text-[var(--muted)]">
+              Every 20-second workshop round drops parcel buttons for 1,500 ms.
+              Pair the timed board with Christmas lore trivia and four-pair
+              ornament matching, saved locally on this device.
+            </p>
+            <p className="max-w-[65ch] text-[14px] text-[var(--muted)]">
+              Gap: Owner confirmation pending on what varies between rounds,
+              player count support, and primary play devices.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-2 tabular-nums">
+              <div className="flex items-center gap-2 rounded-[4px] border border-[var(--line)] px-4 py-2 text-[14px]">
+                <span className="text-[var(--muted)]">Score</span>
                 <span
                   data-testid="arcade-score"
-                  className="font-mono text-2xl font-bold tabular-nums text-[var(--np-gold)]"
+                  className="font-sans text-xl font-bold tabular-nums text-[var(--ink)]"
                 >
                   {score}
                 </span>
               </div>
 
-              <div className="flex items-center gap-2 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--np-midnight-deep)] px-3.5 py-2.5">
-                <Trophy
-                  className="h-4 w-4 text-[var(--np-gold)]"
-                  aria-hidden="true"
-                />
-                <span className="font-mono text-xs tabular-nums text-[var(--np-snow-muted)]">
-                  Best: {bestScore}
+              <div className="flex items-center gap-2 rounded-[4px] border border-[var(--line)] px-4 py-2 text-[14px]">
+                <span className="text-[var(--muted)]">Best:</span>
+                <span className="font-sans font-bold tabular-nums text-[var(--ink)]">
+                  {bestScore}
                 </span>
               </div>
 
@@ -283,163 +270,136 @@ export function ArcadeSection() {
                 type="button"
                 onClick={startGiftRound}
                 disabled={gameActive}
-                className="snow-cta inline-flex min-h-12 items-center gap-2 rounded-full bg-[var(--np-crimson)] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--np-crimson-hover)] disabled:cursor-not-allowed disabled:opacity-60"
+                className="np-btn-outline inline-flex min-h-11 items-center px-5 py-2 text-[14px] font-semibold disabled:cursor-not-allowed disabled:opacity-50"
               >
-                <Play className="h-4 w-4" aria-hidden="true" />
                 {gameActive ? `Playing (${timeLeft}s)` : "Play Round"}
               </button>
             </div>
           </div>
+        </div>
 
-          {/* Row 1: Gift Catcher Arena + Lore Trivia */}
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div
-              aria-label="Starlight Gift Catcher Arena"
-              className="relative flex h-64 items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--np-midnight-deep)] lg:col-span-7"
-            >
-              {!gameActive ? (
-                <div className="flex flex-col items-center gap-2 px-6 text-center">
-                  <Gift
-                    className="h-10 w-10 text-[var(--np-gold)]"
-                    aria-hidden="true"
-                  />
-                  <p className="text-sm text-[var(--np-snow-muted)]">
-                    Press <strong className="text-[var(--np-gold)]">Play Round</strong>{" "}
-                    and tap glowing gifts (+10 pts each) before they fade!
-                  </p>
-                </div>
-              ) : null}
+        {/* Live Play Arena (8 cols) + Trivia (4 cols) */}
+        <div className="grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
+          <div
+            aria-label="Starlight Gift Catcher Arena"
+            className="relative flex h-72 items-center justify-center overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--ground)] lg:col-span-8"
+          >
+            {!gameActive ? (
+              <div className="max-w-md space-y-2 px-6 text-left">
+                <p className="text-[17px] font-semibold text-[var(--ink)]">
+                  Starlight Gift Catcher Arena ready
+                </p>
+                <p className="text-[14px] leading-[1.55] text-[var(--muted)]">
+                  Press Play Round to launch the 20s timer and tap falling
+                  targets before they clear at 1.5s.
+                </p>
+              </div>
+            ) : null}
 
-              {gameActive ? (
-                <span className="absolute right-3 top-3 rounded-full border border-[var(--np-gold)]/45 bg-[var(--np-surface)] px-3 py-1 font-mono text-xs font-semibold tabular-nums text-[var(--np-gold)]">
-                  {timeLeft}s
-                </span>
-              ) : null}
+            {gameActive ? (
+              <span className="absolute right-3 top-3 rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3 py-1 text-[14px] font-medium tabular-nums text-[var(--ink)]">
+                {timeLeft}s
+              </span>
+            ) : null}
 
-              {gifts.map((gift) => (
+            {gifts.map((gift) => (
+              <button
+                key={gift.id}
+                type="button"
+                aria-label="Catch gift"
+                onClick={() => catchGift(gift.id)}
+                style={{ left: `${gift.leftPct}%`, top: `${gift.topPct}%` }}
+                className="absolute inline-flex h-12 min-w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[4px] border border-[var(--ink)] bg-[var(--accent)] px-2.5 text-[14px] font-bold text-white transition-[transform] duration-150 active:scale-95"
+              >
+                +10
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-col justify-between gap-4 border-t border-[var(--line)] pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <div>
+              <p className="text-[14px] text-[var(--muted)]">
+                Learn &amp; Play Trivia
+              </p>
+              <h3 className="mt-2 font-display text-3xl font-extrabold leading-[0.98] text-[var(--ink)]">
+                Which country started decorating evergreen Christmas trees
+                indoors?
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2.5">
+              {[
+                { label: "Germany (16th century)", correct: true },
+                { label: "Norway (19th century)", correct: false },
+                { label: "Scotland (18th century)", correct: false },
+              ].map((opt) => (
                 <button
-                  key={gift.id}
+                  key={opt.label}
                   type="button"
-                  aria-label="Catch gift"
-                  onClick={() => catchGift(gift.id)}
-                  style={{ left: `${gift.leftPct}%`, top: `${gift.topPct}%` }}
-                  className="absolute inline-flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[var(--np-gold)] bg-[var(--np-crimson)] text-[var(--np-gold)] shadow-lg transition-transform hover:scale-110"
+                  onClick={() => answerTrivia(opt.correct)}
+                  className={`min-h-11 rounded-[4px] border px-4 py-2 text-left text-[14px] font-semibold transition-[border-color,background-color] duration-150 ${
+                    triviaStatus === "correct" && opt.correct
+                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]"
+                      : "border-[var(--line)] bg-[var(--ground)] text-[var(--ink)] hover:border-[var(--ink)]"
+                  }`}
                 >
-                  <Gift className="h-5 w-5" aria-hidden="true" />
+                  {opt.label}
                 </button>
               ))}
             </div>
 
-            {/* Lore Trivia */}
-            <div className="flex flex-col justify-between gap-4 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--np-midnight-deep)]/75 p-5 lg:col-span-5">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-[var(--np-evergreen-bright)]">
-                  Learn &amp; Play Trivia
-                </span>
-                <h3 className="mt-1.5 text-base font-semibold text-[var(--np-snow)]">
-                  Which country started the tradition of decorating evergreen
-                  Christmas trees indoors?
-                </h3>
-              </div>
+            <p className="text-[14px] text-[var(--muted)]">
+              {triviaStatus === "correct"
+                ? "Correct! 16th-century German families brought decorated fir trees indoors (+5 pts)."
+                : triviaStatus === "wrong"
+                ? "Close! That tradition began in 16th-century Germany."
+                : "Pick an answer to earn +5 bonus starlight points."}
+            </p>
+          </div>
+        </div>
 
-              <div className="grid grid-cols-1 gap-2">
-                {[
-                  { label: "Germany (16th century)", correct: true },
-                  { label: "Norway (19th century)", correct: false },
-                  { label: "Scotland (18th century)", correct: false },
-                ].map((opt) => (
-                  <button
-                    key={opt.label}
-                    type="button"
-                    onClick={() => answerTrivia(opt.correct)}
-                    className={`min-h-11 rounded-[var(--radius-tight)] border px-4 py-2 text-left text-sm transition-colors ${
-                      triviaStatus === "correct" && opt.correct
-                        ? "border-[var(--np-evergreen-bright)] bg-[var(--np-evergreen)] text-white"
-                        : "border-[var(--color-border)] bg-[var(--np-surface)] text-[var(--np-snow)] hover:border-[var(--np-gold)]"
-                    }`}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
-
-              <p className="text-xs font-medium text-[var(--np-snow-muted)]">
-                {triviaStatus === "correct"
-                  ? "Correct! 16th-century German families brought decorated fir trees indoors (+5 pts)."
-                  : triviaStatus === "wrong"
-                  ? "Close! That tradition began in 16th-century Germany."
-                  : "Pick an answer to earn +5 bonus starlight points."}
-              </p>
-            </div>
+        {/* Row 2: Nordic Ornament Memory Match (4 col instructions + 8 col board) */}
+        <div className="grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-4">
+            <p className="text-[14px] text-[var(--muted)]">Parlour Mini-Game</p>
+            <h3 className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)]">
+              Nordic Ornament Memory Match
+            </h3>
+            <p className="text-[14px] tabular-nums text-[var(--ink)]">
+              Pairs Found: <strong>{pairsFound} / 4</strong>
+            </p>
+            <button
+              type="button"
+              onClick={resetMemoryMatch}
+              className="np-btn-outline inline-flex min-h-11 items-center px-4 py-2 text-[14px] font-semibold"
+            >
+              Shuffle Tiles
+            </button>
           </div>
 
-          {/* Row 2: Nordic Ornament Memory Match (from Reference #2) */}
-          <div className="mt-8 border-t border-[var(--color-border)] pt-8">
-            <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-[var(--np-gold)]">
-                  Parlour Mini-Game
-                </span>
-                <h3 className="mt-1 font-display text-2xl text-[var(--np-snow)]">
-                  Nordic Ornament Memory Match
-                </h3>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <span className="font-mono text-sm tabular-nums text-[var(--np-snow)]">
-                  Pairs Found: <strong>{pairsFound} / 4</strong>
-                </span>
+          <div className="grid grid-cols-4 gap-3 lg:col-span-8">
+            {tiles.map((tile, idx) => {
+              const isRevealed = tile.matched || flippedIds.includes(tile.id);
+              return (
                 <button
+                  key={tile.id}
                   type="button"
-                  onClick={resetMemoryMatch}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--color-border)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[var(--np-snow)] hover:border-[var(--np-gold)] hover:text-[var(--np-gold)]"
+                  data-ornament={tile.kind}
+                  aria-label={`Ornament tile ${idx + 1}`}
+                  aria-pressed={isRevealed}
+                  onClick={() => handleTileClick(tile)}
+                  className={`flex h-20 items-center justify-center rounded-[4px] border text-[14px] font-semibold transition-[border-color,background-color] duration-150 sm:h-24 ${
+                    tile.matched
+                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]"
+                      : isRevealed
+                      ? "border-[var(--ink)] bg-[var(--ground)] text-[var(--ink)]"
+                      : "border-[var(--line)] bg-[var(--ground)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                  }`}
                 >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                  Shuffle Tiles
+                  {isRevealed ? ORNAMENT_LABEL[tile.kind] : "?"}
                 </button>
-              </div>
-            </div>
-
-            <div className="grid max-w-2xl grid-cols-4 gap-3">
-              {tiles.map((tile, idx) => {
-                const isRevealed =
-                  tile.matched || flippedIds.includes(tile.id);
-                return (
-                  <button
-                    key={tile.id}
-                    type="button"
-                    data-ornament={tile.kind}
-                    aria-label={`Ornament tile ${idx + 1}`}
-                    aria-pressed={isRevealed}
-                    onClick={() => handleTileClick(tile)}
-                    className={`flex h-20 items-center justify-center rounded-[var(--radius-card)] border transition-colors sm:h-24 ${
-                      tile.matched
-                        ? "border-[var(--np-evergreen-bright)] bg-[var(--np-evergreen)]/60"
-                        : isRevealed
-                        ? "border-[var(--np-gold)] bg-[var(--np-surface-high)]"
-                        : "border-[var(--color-border)] bg-[var(--np-midnight-deep)] hover:border-[var(--np-gold)]/70"
-                    }`}
-                  >
-                    {isRevealed ? (
-                      <span className="flex items-center gap-1">
-                        {renderOrnamentIcon(tile.kind)}
-                        {tile.matched ? (
-                          <CheckCircle2
-                            className="h-3.5 w-3.5 text-[var(--np-evergreen-bright)]"
-                            aria-hidden="true"
-                          />
-                        ) : null}
-                      </span>
-                    ) : (
-                      <HelpCircle
-                        className="h-5 w-5 text-[var(--np-snow-muted)]"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
