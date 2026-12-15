@@ -124,12 +124,12 @@ export function CardStudio() {
   return (
     <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
       {/* Live Preview Stage */}
-      <div className="rounded-[4px] border border-[var(--line)] bg-[var(--ground)] p-5 sm:p-8 lg:col-span-7">
-        <div className="mb-5 flex items-center justify-between gap-2 text-[14px]">
-          <span className="font-semibold text-[var(--ink)]">
-            Live Print Proof, 4:5 Ratio
+      <div className="wonder-card bg-[var(--color-surface-warm)] p-5 sm:p-8 lg:col-span-7">
+        <div className="mb-5 flex items-center justify-between gap-2 text-xs font-semibold">
+          <span className="uppercase tracking-wider text-[var(--color-green)]">
+            Live Print Proof · 4:5 Ratio
           </span>
-          <span className="tabular-nums text-[var(--muted)]">
+          <span className="font-mono tabular-nums text-[var(--color-muted)]">
             1200 × 1500 px PNG
           </span>
         </div>
@@ -137,9 +137,9 @@ export function CardStudio() {
       </div>
 
       {/* Editor Control Rail */}
-      <div className="space-y-6 rounded-[4px] border border-[var(--line)] bg-[var(--ground)] p-6 lg:col-span-5">
+      <div className="wonder-card space-y-6 p-6 lg:col-span-5">
         <div>
-          <p className="text-[14px] font-bold text-[var(--ink)]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
             1. Paper &amp; Palette
           </p>
           <div className="mt-3 grid grid-cols-1 gap-2.5">
@@ -153,21 +153,21 @@ export function CardStudio() {
                   onClick={() =>
                     updateDraft({ templateId: tpl.id as CardTemplateId })
                   }
-                  className={`flex min-h-12 items-center justify-between rounded-[4px] border px-4 py-2.5 text-left transition-colors ${
+                  className={`flex min-h-12 items-center justify-between rounded-[var(--radius-input)] border px-4 py-2.5 text-left transition-colors ${
                     active
-                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]"
-                      : "border-[var(--line)] bg-[var(--ground)] text-[var(--ink)] hover:border-[var(--ink)]"
+                      ? "border-[var(--color-green)] bg-[var(--color-green-soft)] text-[var(--color-green)]"
+                      : "border-[var(--color-border-strong)] bg-[var(--color-page)] text-[var(--color-ink)] hover:border-[var(--color-green)]"
                   }`}
                 >
                   <div>
-                    <span className="block text-[14px] font-semibold">{tpl.name}</span>
-                    <span className={`block text-[14px] ${active ? "text-[var(--ground)]/80" : "text-[var(--muted)]"}`}>
+                    <span className="block text-sm font-semibold">{tpl.name}</span>
+                    <span className="block text-xs text-[var(--color-muted)]">
                       {tpl.subtitle}
                     </span>
                   </div>
                   <span
                     aria-hidden="true"
-                    className="h-5 w-5 rounded-[4px] border border-[var(--line)]"
+                    className="h-5 w-5 rounded-full border border-[var(--color-border-strong)]"
                     style={{ backgroundColor: tpl.bgHex }}
                   />
                 </button>
@@ -177,7 +177,7 @@ export function CardStudio() {
         </div>
 
         <div>
-          <p className="text-[14px] font-bold text-[var(--ink)]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
             2. Layout Variant
           </p>
           <div className="mt-3 grid grid-cols-2 gap-2.5">
@@ -191,13 +191,13 @@ export function CardStudio() {
                   onClick={() =>
                     updateDraft({ layoutId: layout.id as CardLayoutId })
                   }
-                  className={`min-h-11 rounded-[4px] border px-3 py-2 text-left text-[14px] transition-colors ${
+                  className={`min-h-11 rounded-[var(--radius-input)] border px-3 py-2 text-left text-xs transition-colors ${
                     active
-                      ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]"
-                      : "border-[var(--line)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                      ? "border-[var(--color-green)] bg-[var(--color-green-soft)] text-[var(--color-green)]"
+                      : "border-[var(--color-border-strong)] bg-[var(--color-page)] text-[var(--color-muted)] hover:border-[var(--color-green)] hover:text-[var(--color-ink)]"
                   }`}
                 >
-                  <span className="block font-semibold">
+                  <span className="block font-semibold text-[var(--color-ink)]">
                     {layout.name}
                   </span>
                   <span className="mt-0.5 block opacity-85">
@@ -210,16 +210,16 @@ export function CardStudio() {
         </div>
 
         <div className="space-y-4">
-          <p className="text-[14px] font-bold text-[var(--ink)]">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
             3. Personalize Text
           </p>
 
           <div>
-            <div className="flex justify-between text-[14px]">
-              <label htmlFor={recipientId} className="font-semibold text-[var(--ink)]">
+            <div className="flex justify-between text-xs">
+              <label htmlFor={recipientId} className="font-semibold text-[var(--color-green)]">
                 Recipient
               </label>
-              <span className="tabular-nums text-[var(--muted)]">
+              <span className="tabular-nums text-[var(--color-muted)]">
                 {draft.recipient.length}/{CARD_MAX_LENGTHS.recipient}
               </span>
             </div>
@@ -229,16 +229,16 @@ export function CardStudio() {
               maxLength={CARD_MAX_LENGTHS.recipient}
               value={draft.recipient}
               onChange={(e) => updateDraft({ recipient: e.target.value })}
-              className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3 py-2 text-[17px] text-[var(--ink)]"
+              className="mt-1.5 min-h-11 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3 py-2 text-base text-[var(--color-ink)]"
             />
           </div>
 
           <div>
-            <div className="flex justify-between text-[14px]">
-              <label htmlFor={messageId} className="font-semibold text-[var(--ink)]">
+            <div className="flex justify-between text-xs">
+              <label htmlFor={messageId} className="font-semibold text-[var(--color-green)]">
                 Message
               </label>
-              <span className="tabular-nums text-[var(--muted)]">
+              <span className="tabular-nums text-[var(--color-muted)]">
                 {draft.message.length}/{CARD_MAX_LENGTHS.message}
               </span>
             </div>
@@ -248,16 +248,16 @@ export function CardStudio() {
               maxLength={CARD_MAX_LENGTHS.message}
               value={draft.message}
               onChange={(e) => updateDraft({ message: e.target.value })}
-              className="mt-1.5 w-full rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3 py-2 text-[17px] text-[var(--ink)]"
+              className="mt-1.5 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3 py-2 text-base text-[var(--color-ink)]"
             />
           </div>
 
           <div>
-            <div className="flex justify-between text-[14px]">
-              <label htmlFor={signatureId} className="font-semibold text-[var(--ink)]">
+            <div className="flex justify-between text-xs">
+              <label htmlFor={signatureId} className="font-semibold text-[var(--color-green)]">
                 Signature
               </label>
-              <span className="tabular-nums text-[var(--muted)]">
+              <span className="tabular-nums text-[var(--color-muted)]">
                 {draft.signature.length}/{CARD_MAX_LENGTHS.signature}
               </span>
             </div>
@@ -267,19 +267,19 @@ export function CardStudio() {
               maxLength={CARD_MAX_LENGTHS.signature}
               value={draft.signature}
               onChange={(e) => updateDraft({ signature: e.target.value })}
-              className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3 py-2 text-[17px] text-[var(--ink)]"
+              className="mt-1.5 min-h-11 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3 py-2 text-base text-[var(--color-ink)]"
             />
           </div>
         </div>
 
         {/* Actions */}
-        <div className="space-y-3 border-t border-[var(--line)] pt-5">
+        <div className="space-y-3 border-t border-[var(--color-border)] pt-5">
           <div className="flex flex-col gap-3 sm:flex-row">
             <button
               type="button"
               onClick={handleDownload}
               disabled={exporting}
-              className="np-btn-outline inline-flex min-h-12 flex-1 items-center justify-center border-[var(--ink)] bg-[var(--ink)] px-5 py-3 text-[14px] font-semibold text-[var(--ground)] disabled:opacity-60"
+              className="btn-wonder-primary inline-flex min-h-12 flex-1 items-center justify-center px-5 py-3 text-sm font-semibold disabled:opacity-60"
             >
               {exporting ? "Rendering PNG..." : "Download PNG"}
             </button>
@@ -287,20 +287,20 @@ export function CardStudio() {
             <button
               type="button"
               onClick={handleShare}
-              className="np-btn-outline inline-flex min-h-12 items-center justify-center px-4 py-3 text-[14px] font-semibold"
+              className="btn-wonder-secondary inline-flex min-h-12 items-center justify-center px-4 py-3 text-sm font-semibold"
             >
               Share text
             </button>
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[14px] text-[var(--muted)]">
+            <p className="text-xs text-[var(--color-muted)]">
               Saved as a local draft. Downloads directly to your device; no email is sent.
             </p>
             <button
               type="button"
               onClick={resetDraft}
-              className="np-btn-outline inline-flex min-h-11 shrink-0 items-center px-3 text-[14px] font-semibold"
+              className="inline-flex min-h-11 shrink-0 items-center text-xs font-semibold text-[var(--color-green)] hover:text-[var(--color-red)]"
             >
               Reset
             </button>

@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { Clock } from "lucide-react";
 import { Dialog } from "@/components/ui/Dialog";
 import type { RecipeItem } from "@/types/content";
 
@@ -20,7 +21,7 @@ export function RecipeDialog({ recipe, onClose }: RecipeDialogProps) {
     >
       {recipe ? (
         <div className="space-y-6">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--ground)]">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface-warm)]">
             <Image
               src={recipe.image}
               alt={recipe.alt}
@@ -30,16 +31,17 @@ export function RecipeDialog({ recipe, onClose }: RecipeDialogProps) {
             />
           </div>
 
-          <p className="text-[14px] font-semibold tabular-nums text-[var(--muted)]">
+          <div className="flex items-center gap-2 text-sm font-semibold tabular-nums text-[var(--color-green)]">
+            <Clock className="h-4 w-4 text-[var(--color-red)]" aria-hidden="true" />
             Prep time: {recipe.prepTime}
-          </p>
+          </div>
 
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
             <div>
-              <h3 className="border-b border-[var(--line)] pb-2 font-sans text-[14px] font-bold text-[var(--ink)]">
+              <h3 className="border-b border-[var(--color-border)] pb-2 font-sans text-xs font-bold uppercase tracking-wider text-[var(--color-red)]">
                 Ingredients
               </h3>
-              <ul className="mt-3 list-disc space-y-2 pl-5 text-[14px] text-[var(--muted)]">
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-[var(--color-ink)]">
                 {recipe.ingredients.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
@@ -47,10 +49,10 @@ export function RecipeDialog({ recipe, onClose }: RecipeDialogProps) {
             </div>
 
             <div>
-              <h3 className="border-b border-[var(--line)] pb-2 font-sans text-[14px] font-bold text-[var(--ink)]">
+              <h3 className="border-b border-[var(--color-border)] pb-2 font-sans text-xs font-bold uppercase tracking-wider text-[var(--color-red)]">
                 Method
               </h3>
-              <ol className="mt-3 list-decimal space-y-2.5 pl-5 text-[14px] text-[var(--muted)]">
+              <ol className="mt-3 list-decimal space-y-2.5 pl-5 text-sm text-[var(--color-ink)]">
                 {recipe.instructions.map((step) => (
                   <li key={step}>{step}</li>
                 ))}

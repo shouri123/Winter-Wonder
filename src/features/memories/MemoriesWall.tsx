@@ -103,24 +103,23 @@ export function MemoriesWall({
   return (
     <section
       id="memories"
-      className="border-b border-[var(--line)] bg-[var(--ground)] pt-20 pb-16 text-[var(--ink)] md:pt-28 md:pb-24"
+      className="border-t border-[var(--color-border)] bg-[var(--color-page)] py-16 text-[var(--color-ink)] md:py-24"
     >
       <div className="atlas-container space-y-12">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+              Community &amp; Postcards
+            </p>
             <h2
-              className="font-display font-extrabold text-[var(--ink)]"
-              style={{
-                fontSize: "var(--type-section)",
-                lineHeight: 0.92,
-                letterSpacing: 0,
-              }}
+              className="mt-1 font-display text-[var(--color-green)]"
+              style={{ fontSize: "var(--type-section)" }}
             >
               Shared Memories &amp; North Pole Wall
             </h2>
-            <p className="mt-4 max-w-prose text-[17px] leading-[1.55] text-[var(--muted)]">
+            <p className="mt-2 max-w-prose text-base text-[var(--color-muted)]">
               Read winter postcards from readers across six cities, or pin your
-              own seasonal memory and Santa letter privately on this device.
+              own seasonal memory privately on this device.
             </p>
           </div>
 
@@ -128,46 +127,45 @@ export function MemoriesWall({
             <button
               type="button"
               onClick={() => openModal("memory")}
-              className="np-btn-outline inline-flex min-h-11 items-center px-5 py-2.5 text-[14px] font-semibold"
+              className="btn-wonder-primary inline-flex min-h-11 items-center px-5 py-2.5 text-sm font-semibold"
             >
               Share Your Experience
             </button>
 
             <Link
               href="/experiences/card-studio"
-              className="np-btn-outline inline-flex min-h-11 items-center px-5 py-2.5 text-[14px] font-semibold"
+              className="btn-wonder-secondary inline-flex min-h-11 items-center px-5 py-2.5 text-sm font-semibold"
             >
               Design a Printable Card
             </Link>
           </div>
         </div>
 
-        {/* Asymmetric Lead Dispatch (5 cols) + Divided Ledger List (7 cols) */}
-        <div className="grid grid-cols-1 gap-10 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {leadEntry ? (
-            <article className="flex flex-col justify-between gap-6 rounded-[4px] border border-[var(--line)] p-6 sm:p-8 lg:col-span-5">
-              <div className="space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[14px] text-[var(--muted)]">
-                  <span className="font-semibold text-[var(--ink)]">
-                    {leadEntry.city}
+            <article className="wonder-card flex flex-col justify-between gap-6 bg-[var(--color-surface-warm)] p-7 lg:col-span-5">
+              <div className="space-y-3">
+                <div className="flex items-center justify-between text-xs font-medium">
+                  <span className="text-[var(--color-red)]">{leadEntry.city}</span>
+                  <span className="text-[var(--color-muted)]">
+                    {leadEntry.timestampLabel}
                   </span>
-                  <span>{leadEntry.timestampLabel}</span>
                 </div>
 
-                <h3 className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)]">
+                <h3 className="font-display text-3xl text-[var(--color-green)]">
                   {leadEntry.kind === "letter" ? "Dear Santa..." : leadEntry.name}
                 </h3>
 
-                <p className="text-[17px] leading-[1.55] text-[var(--muted)]">
+                <p className="text-base leading-relaxed text-[var(--color-ink)]">
                   &ldquo;{leadEntry.story}&rdquo;
                 </p>
               </div>
 
-              <footer className="flex items-center justify-between border-t border-[var(--line)] pt-4 text-[14px]">
-                <span className="font-semibold text-[var(--ink)]">
+              <footer className="flex items-center justify-between border-t border-[var(--color-border)] pt-4 text-xs">
+                <span className="font-semibold text-[var(--color-green)]">
                   {leadEntry.name}
                 </span>
-                <span className="text-[var(--muted)]">
+                <span className="rounded-full bg-[var(--color-green-soft)] px-2.5 py-1 font-semibold text-[var(--color-green)]">
                   {leadEntry.kind === "letter"
                     ? "Santa Mail"
                     : leadEntry.kind === "tradition"
@@ -178,28 +176,30 @@ export function MemoriesWall({
             </article>
           ) : null}
 
-          <div className="divide-y divide-[var(--line)] border-y border-[var(--line)] lg:col-span-7">
+          <div className="divide-y divide-[var(--color-border)] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] px-6 lg:col-span-7">
             {otherEntries.map((item) => (
               <article
                 key={item.id}
                 className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
               >
-                <div className="space-y-1.5 sm:max-w-[75%]">
-                  <div className="flex flex-wrap items-baseline gap-3 text-[14px]">
-                    <span className="font-bold text-[var(--ink)]">
+                <div className="space-y-1 sm:max-w-[75%]">
+                  <div className="flex flex-wrap items-baseline gap-2.5 text-xs">
+                    <span className="font-semibold text-[var(--color-red)]">
                       {item.city}
                     </span>
-                    <span className="text-[var(--muted)]">
+                    <span className="font-medium text-[var(--color-green)]">
                       {item.kind === "letter" ? "Dear Santa..." : item.name}
                     </span>
                   </div>
-                  <p className="text-[17px] leading-[1.55] text-[var(--muted)]">
+                  <p className="text-sm leading-relaxed text-[var(--color-muted)]">
                     &ldquo;{item.story}&rdquo;
                   </p>
                 </div>
 
-                <div className="shrink-0 text-[14px] text-[var(--muted)] sm:text-right">
-                  <p className="font-semibold text-[var(--ink)]">{item.name}</p>
+                <div className="shrink-0 text-xs text-[var(--color-muted)] sm:text-right">
+                  <p className="font-semibold text-[var(--color-ink)]">
+                    {item.name}
+                  </p>
                   <p>{item.timestampLabel}</p>
                 </div>
               </article>
@@ -223,7 +223,7 @@ export function MemoriesWall({
           <div>
             <label
               htmlFor={nameId}
-              className="block text-[14px] font-semibold text-[var(--ink)]"
+              className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-green)]"
             >
               Your Name
             </label>
@@ -234,14 +234,14 @@ export function MemoriesWall({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Maya from Montreal"
-              className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3.5 py-2 text-[17px] text-[var(--ink)]"
+              className="mt-1.5 min-h-11 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3.5 py-2 text-sm text-[var(--color-ink)]"
             />
           </div>
 
           <div>
             <label
               htmlFor={cityId}
-              className="block text-[14px] font-semibold text-[var(--ink)]"
+              className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-green)]"
             >
               City or Region
             </label>
@@ -252,14 +252,14 @@ export function MemoriesWall({
               value={city}
               onChange={(e) => setCity(e.target.value)}
               placeholder="Montreal, Canada"
-              className="mt-1.5 min-h-11 w-full rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3.5 py-2 text-[17px] text-[var(--ink)]"
+              className="mt-1.5 min-h-11 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3.5 py-2 text-sm text-[var(--color-ink)]"
             />
           </div>
 
           <div>
             <label
               htmlFor={storyId}
-              className="block text-[14px] font-semibold text-[var(--ink)]"
+              className="block text-xs font-semibold uppercase tracking-wider text-[var(--color-green)]"
             >
               Your Holiday Story or Wish
             </label>
@@ -270,12 +270,12 @@ export function MemoriesWall({
               value={story}
               onChange={(e) => setStory(e.target.value)}
               placeholder="Share a favorite winter tradition or seasonal wish..."
-              className="mt-1.5 w-full rounded-[4px] border border-[var(--line)] bg-[var(--ground)] px-3.5 py-2 text-[17px] text-[var(--ink)]"
+              className="mt-1.5 w-full rounded-[var(--radius-input)] border border-[var(--color-border-strong)] bg-[var(--color-page)] px-3.5 py-2 text-sm text-[var(--color-ink)]"
             />
           </div>
 
           {formError ? (
-            <p role="alert" className="text-[14px] text-[var(--color-danger)]">
+            <p role="alert" className="text-xs font-medium text-[var(--color-danger)]">
               {formError}
             </p>
           ) : null}
@@ -284,13 +284,13 @@ export function MemoriesWall({
             <button
               type="button"
               onClick={closeModal}
-              className="np-btn-outline min-h-11 px-4 py-2 text-[14px] font-semibold"
+              className="btn-wonder-secondary min-h-11 px-4 py-2 text-sm font-semibold"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="np-btn-outline min-h-11 border-[var(--ink)] bg-[var(--ink)] px-5 py-2 text-[14px] font-semibold text-[var(--ground)]"
+              className="btn-wonder-primary min-h-11 px-5 py-2 text-sm font-semibold"
             >
               Save to Wall
             </button>

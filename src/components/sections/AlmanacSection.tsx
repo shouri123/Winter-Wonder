@@ -41,41 +41,42 @@ export function AlmanacSection({
   return (
     <section
       id="almanac"
-      className="border-b border-[var(--line)] bg-[var(--ground)] pt-20 pb-16 text-[var(--ink)] md:pt-28 md:pb-24"
+      className="bg-[var(--color-page)] py-16 text-[var(--color-ink)] md:py-24"
     >
-      <div className="atlas-container space-y-16">
-        {/* Heading + Prominence for the Strongest Question */}
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+      <div className="atlas-container space-y-14">
+        <div className="grid grid-cols-1 items-start gap-8 border-b border-[var(--color-border)] pb-10 lg:grid-cols-12">
+          <div className="space-y-2 lg:col-span-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+              The Winter Almanac
+            </p>
             <h2
-              className="font-display font-extrabold text-[var(--ink)]"
-              style={{
-                fontSize: "var(--type-section)",
-                lineHeight: 0.92,
-                letterSpacing: 0,
-              }}
+              className="font-display text-[var(--color-green)]"
+              style={{ fontSize: "var(--type-section)" }}
             >
               How the World Keeps Midwinter
             </h2>
-            <p className="mt-3 text-[14px] text-[var(--muted)]">
-              The Winter Almanac, Vol. 24, December 2026
+            <p className="text-sm text-[var(--color-muted)]">
+              Global holiday customs, historical notes, reindeer crew, and warm
+              kitchen staples.
             </p>
           </div>
 
-          <div className="space-y-4 border-t border-[var(--line)] pt-5 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-            <p className="text-[14px] text-[var(--muted)]">Quick Fact Check</p>
-            <p className="text-2xl font-bold leading-snug text-[var(--ink)] sm:text-3xl">
+          <div className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface-warm)] p-6 lg:col-span-7">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-green)]">
+              Quick Fact Check
+            </p>
+            <p className="mt-2 font-display text-2xl text-[var(--color-ink)]">
               What Icelandic word means &ldquo;Christmas Book Flood&rdquo; — the
               custom of gifting books on December 24?
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => setFactStatus("correct")}
-                className={`np-btn-outline min-h-11 px-4 py-2 text-[14px] font-semibold ${
+                className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
                   factStatus === "correct"
-                    ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]"
-                    : ""
+                    ? "border-[var(--color-green)] bg-[var(--color-green)] text-white"
+                    : "border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-green)]"
                 }`}
               >
                 Jolabokaflod
@@ -83,12 +84,12 @@ export function AlmanacSection({
               <button
                 type="button"
                 onClick={() => setFactStatus("wrong")}
-                className="np-btn-outline min-h-11 px-4 py-2 text-[14px] font-semibold"
+                className="min-h-11 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-ink)] hover:border-[var(--color-green)]"
               >
                 Fika Winter
               </button>
             </div>
-            <p className="text-[14px] text-[var(--muted)]">
+            <p className="mt-3 text-xs font-medium text-[var(--color-muted)]">
               {factStatus === "correct"
                 ? "Correct! Jolabokaflod means Christmas Book Flood."
                 : factStatus === "wrong"
@@ -98,8 +99,8 @@ export function AlmanacSection({
           </div>
         </div>
 
-        {/* 2/3 Featured Tradition (16th-Century Tannenbaum) + 1/3 Plain Factual List */}
-        <div className="grid grid-cols-1 gap-10 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
+        {/* Regional Traditions + Midwinter Notes & Reindeer Roster */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-8">
             <div
               role="tablist"
@@ -115,10 +116,10 @@ export function AlmanacSection({
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveTraditionId(item.id)}
-                    className={`min-h-11 rounded-[4px] border px-3.5 py-2 text-[14px] font-semibold transition-[border-color,background-color,color] duration-150 ${
+                    className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
                       selected
-                        ? "border-[var(--ink)] bg-[var(--ink)] text-[var(--ground)]"
-                        : "border-[var(--line)] bg-[var(--ground)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                        ? "border-[var(--color-green)] bg-[var(--color-green)] text-white"
+                        : "border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-green)]"
                     }`}
                   >
                     {item.regionLabel}
@@ -127,8 +128,8 @@ export function AlmanacSection({
               })}
             </div>
 
-            <article role="tabpanel" className="space-y-5">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[4px] border border-[var(--line)]">
+            <article role="tabpanel" className="wonder-card space-y-5 p-6 md:p-8">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-input)] border border-[var(--color-border)]">
                 <Image
                   src="/images/gallery/hearth-study.webp"
                   alt="Candlelit wooden cabin study overlooking evergreen pines in winter dusk"
@@ -137,55 +138,56 @@ export function AlmanacSection({
                   className="object-cover"
                 />
               </div>
-              <p className="text-[14px] text-[var(--muted)]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
                 {activeTradition.origin}
               </p>
-              <h3 className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)] sm:text-5xl">
+              <h3 className="font-display text-3xl text-[var(--color-green)] md:text-4xl">
                 {activeTradition.title}
               </h3>
-              <p className="prose-measure text-[17px] leading-[1.55] text-[var(--muted)]">
+              <p className="prose-measure text-base leading-relaxed text-[var(--color-muted)]">
                 {activeTradition.body}
               </p>
-              <p className="border-t border-[var(--line)] pt-4 text-[14px] text-[var(--ink)]">
-                <strong className="font-semibold">Festive Note:</strong>{" "}
+              <p className="border-t border-[var(--color-border)] pt-4 text-sm text-[var(--color-ink)]">
+                <strong className="font-semibold text-[var(--color-green)]">
+                  Festive Note:
+                </strong>{" "}
                 {activeTradition.fact}
               </p>
             </article>
           </div>
 
-          {/* 1/3 Plain List: One Line and One Fact Each (Stories + Flight Crew) */}
-          <aside className="space-y-6 lg:col-span-4 lg:border-l lg:border-[var(--line)] lg:pl-8">
-            <h3 className="font-display text-3xl font-extrabold text-[var(--ink)]">
+          <aside className="space-y-6 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface-warm)] p-6 lg:col-span-4">
+            <h3 className="font-display text-3xl text-[var(--color-green)]">
               Midwinter Notes &amp; Flight Crew
             </h3>
 
-            <dl className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            <dl className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
               {stories.map((story) => (
                 <div key={story.id} className="py-4">
-                  <dt className="text-[17px] font-bold text-[var(--ink)]">
+                  <dt className="font-display text-xl text-[var(--color-ink)]">
                     {story.title}
                   </dt>
-                  <dd className="mt-1 text-[14px] leading-[1.55] text-[var(--muted)]">
+                  <dd className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">
                     {story.excerpt} ({story.sourceNote})
                   </dd>
                 </div>
               ))}
 
               <div className="py-4">
-                <dt className="text-[17px] font-bold text-[var(--ink)]">
+                <dt className="font-display text-xl text-[var(--color-red)]">
                   The North Pole Flight Crew
                 </dt>
-                <dd className="mt-1 text-[14px] leading-[1.55] text-[var(--muted)]">
-                  December 24 dispatch roster led by {reindeer.map((r) => r.name).join(", ")}.
+                <dd className="mt-1 text-sm leading-relaxed text-[var(--color-muted)]">
+                  Lead reindeer roster: {reindeer.map((r) => r.name).join(", ")}.
                 </dd>
               </div>
 
               {reindeer.map((member) => (
                 <div key={member.id} className="py-3">
-                  <dt className="text-[14px] font-semibold text-[var(--ink)]">
-                    {member.name}, {member.role}
+                  <dt className="text-sm font-semibold text-[var(--color-green)]">
+                    {member.name} — {member.role}
                   </dt>
-                  <dd className="mt-0.5 text-[14px] text-[var(--muted)]">
+                  <dd className="mt-0.5 text-xs text-[var(--color-muted)]">
                     {member.quote}
                   </dd>
                 </div>
@@ -194,40 +196,54 @@ export function AlmanacSection({
           </aside>
         </div>
 
-        {/* Hearth Kitchen: Asymmetric Ledger Row without Generated Recipe Clutter */}
-        <div className="grid grid-cols-1 gap-8 border-t border-[var(--line)] pt-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h3 className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)]">
+        {/* Hearth Kitchen */}
+        <div className="grid grid-cols-1 gap-8 border-t border-[var(--color-border)] pt-12 lg:grid-cols-12">
+          <div className="space-y-2 lg:col-span-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+              Seasonal Kitchen
+            </p>
+            <h3 className="font-display text-3xl text-[var(--color-green)]">
               Hearth Kitchen
             </h3>
-            <p className="mt-3 text-[17px] leading-[1.55] text-[var(--muted)]">
-              Two verified workshop kitchen recipes with exact prep times and
-              complete ingredients.
+            <p className="text-sm text-[var(--color-muted)]">
+              Two verified workshop kitchen recipes with prep times and full
+              method dialogs.
             </p>
           </div>
 
-          <div className="divide-y divide-[var(--line)] border-y border-[var(--line)] lg:col-span-8">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:col-span-8">
             {recipes.map((recipe) => (
               <article
                 key={recipe.id}
-                className="flex flex-col justify-between gap-4 py-6 sm:flex-row sm:items-center"
+                className="wonder-card flex flex-col justify-between gap-4 p-5"
               >
-                <div className="space-y-1.5">
-                  <p className="text-[14px] tabular-nums text-[var(--muted)]">
-                    {recipe.note}
-                  </p>
-                  <h4 className="font-display text-3xl font-extrabold text-[var(--ink)]">
-                    {recipe.title}
-                  </h4>
-                  <p className="max-w-prose text-[17px] leading-[1.55] text-[var(--muted)]">
-                    {recipe.summary}
-                  </p>
+                <div className="flex items-start gap-4">
+                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[var(--radius-input)] border border-[var(--color-border)]">
+                    <Image
+                      src={recipe.image}
+                      alt={recipe.alt}
+                      fill
+                      sizes="96px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-xs font-semibold text-[var(--color-red)]">
+                      {recipe.note}
+                    </p>
+                    <h4 className="font-display text-2xl text-[var(--color-green)]">
+                      {recipe.title}
+                    </h4>
+                    <p className="text-xs leading-relaxed text-[var(--color-muted)]">
+                      {recipe.summary}
+                    </p>
+                  </div>
                 </div>
 
                 <button
                   type="button"
                   onClick={() => setSelectedRecipe(recipe)}
-                  className="np-btn-outline min-h-11 shrink-0 whitespace-nowrap px-4 py-2 text-[14px] font-semibold"
+                  className="btn-wonder-secondary min-h-11 self-start px-4 py-2 text-xs font-semibold"
                 >
                   Open Recipe
                 </button>
@@ -236,8 +252,7 @@ export function AlmanacSection({
           </div>
         </div>
 
-        {/* Visual Plates Gallery */}
-        <div className="border-t border-[var(--line)] pt-12">
+        <div className="border-t border-[var(--color-border)] pt-12">
           <GalleryCarousel items={gallery} />
         </div>
       </div>

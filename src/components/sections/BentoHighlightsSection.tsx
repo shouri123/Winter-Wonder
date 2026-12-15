@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Edit3, Gift, Heart, HeartHandshake } from "lucide-react";
 import { useStoredState } from "@/lib/useStoredState";
 import {
   DEFAULT_DEEDS_COUNT,
@@ -54,7 +57,7 @@ export function BentoHighlightsSection({
     showToast({
       title:
         next >= MAX_DEEDS_GOAL
-          ? "The North Pole spire is glowing!"
+          ? "Personal goal of 25 deeds reached!"
           : "Good deed recorded",
       message: `${next} / ${MAX_DEEDS_GOAL} acts saved on this device.`,
       tone: "success",
@@ -67,84 +70,60 @@ export function BentoHighlightsSection({
   return (
     <section
       id="santa-letter"
-      className="border-b border-[var(--line)] bg-[var(--ground)] pt-20 pb-16 text-[var(--ink)] md:pt-28 md:pb-24"
+      className="bg-[var(--color-page)] pb-16 text-[var(--color-ink)] md:pb-24"
     >
-      <div className="atlas-container">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Left 7 columns: North Pole Post Letter */}
-          <article className="flex flex-col justify-between gap-8 border border-[var(--line)] rounded-[4px] p-6 sm:p-8 lg:col-span-7">
-            <div className="space-y-4">
-              <p className="text-[14px] text-[var(--muted)]">North Pole Post</p>
-              <h2
-                className="font-display font-extrabold text-[var(--ink)]"
-                style={{
-                  fontSize: "var(--type-section)",
-                  lineHeight: 0.92,
-                  letterSpacing: 0,
-                }}
-              >
-                A Letter from Santa
+      <div className="atlas-container space-y-8">
+        {/* Dual Spotlight Panels: Christmas Red Wish List + Warm Ivory Good Deeds */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <article className="flex flex-col justify-between gap-6 rounded-[var(--radius-feature)] bg-[var(--color-red)] p-7 text-white shadow-[var(--shadow-soft)] md:p-9 lg:col-span-6">
+            <div className="space-y-3">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/90">
+                <Gift className="h-4 w-4" aria-hidden="true" />
+                Personal Gift List
+              </span>
+              <h2 className="font-display text-3xl text-white md:text-4xl">
+                Create Your Christmas Wish List
               </h2>
-              <p className="max-w-prose text-[17px] leading-[1.55] text-[var(--ink)]">
-                Ho ho ho! Thank you for visiting the North Pole. Whether you are
-                7 or 77, kindness, curiosity, and shared winter stories keep our
-                lanterns lit all season long.
-              </p>
-              <p className="text-[17px] font-semibold text-[var(--muted)]">
-                Signed, Santa Claus
+              <p className="max-w-md text-sm leading-relaxed text-white/90 md:text-base">
+                Add gifts across toys, books, clothes, or electronics, edit any
+                note, and keep your list organised privately on this device.
               </p>
             </div>
 
-            <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-5">
-              {onOpenWishModal ? (
-                <button
-                  type="button"
-                  onClick={onOpenWishModal}
-                  className="np-btn-outline inline-flex min-h-11 items-center px-5 py-2.5 text-[14px] font-semibold"
-                >
-                  Write Your Wish
-                </button>
-              ) : (
-                <a
-                  href="#memories"
-                  className="np-btn-outline inline-flex min-h-11 items-center px-5 py-2.5 text-[14px] font-semibold"
-                >
-                  Write Your Wish
-                </a>
-              )}
-              <span className="text-[14px] text-[var(--muted)]">
-                Saved on this device
-              </span>
-            </footer>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/wish-list"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[var(--color-red)] transition-colors hover:bg-[var(--color-surface-warm)]"
+              >
+                Create Your Wish List
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </article>
 
-          {/* Right 5 columns: Good Deeds Tracker & Christmas Countdown Ledger */}
-          <div className="flex flex-col justify-between gap-8 lg:col-span-5">
-            {/* Good Deeds Tracker */}
-            <article className="space-y-5 border-t border-[var(--line)] pt-6">
-              <div>
-                <p className="text-[14px] text-[var(--muted)]">
-                  Community Spirit
+          <article className="flex flex-col justify-between gap-6 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface-warm)] p-7 shadow-[var(--shadow-soft)] md:p-9 lg:col-span-6">
+            <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-12">
+              <div className="space-y-3 sm:col-span-7">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                  <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+                  Kindness Tracker
+                </span>
+                <h2 className="font-display text-3xl text-[var(--color-green)] md:text-4xl">
+                  Give the Gift of Kindness
+                </h2>
+                <p className="text-sm text-[var(--color-muted)]">
+                  Log a seasonal deed toward your personal winter milestone:
                 </p>
-                <h3 className="mt-1 font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)]">
-                  Good Deeds Tracker
-                </h3>
-                <p className="mt-2 text-[17px] leading-[1.55] text-[var(--muted)]">
-                  Log a small act of warmth to brighten someone&apos;s winter
-                  day.
-                </p>
-              </div>
 
-              <div className="space-y-3">
-                <div className="flex items-baseline gap-2 tabular-nums">
+                <div className="flex items-baseline gap-2 pt-1 tabular-nums">
                   <span
                     data-testid="deed-count"
-                    className="text-3xl font-bold tabular-nums text-[var(--ink)]"
+                    className="font-display text-4xl text-[var(--color-green)]"
                   >
                     {deeds}
                   </span>
-                  <span className="text-[14px] text-[var(--muted)]">
-                    / {MAX_DEEDS_GOAL}
+                  <span className="text-sm font-medium text-[var(--color-muted)]">
+                    / {MAX_DEEDS_GOAL} personal deeds
                   </span>
                 </div>
 
@@ -153,85 +132,157 @@ export function BentoHighlightsSection({
                   aria-valuenow={deeds}
                   aria-valuemin={0}
                   aria-valuemax={MAX_DEEDS_GOAL}
-                  aria-label="Good deeds progress toward lighting the North Pole spire"
-                  className="h-2.5 w-full overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--ground)]"
+                  aria-label="Personal good deeds progress"
+                  className="h-2.5 w-full overflow-hidden rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)]"
                 >
                   <div
-                    className="h-full bg-[var(--ink)] transition-[width] duration-200"
+                    className="h-full rounded-full bg-[var(--color-green)] transition-[width] duration-300"
                     style={{ width: `${progressPct}%` }}
                   />
                 </div>
-
-                <p className="text-[14px] text-[var(--muted)]">{deedFeedback}</p>
+                <p className="text-xs font-medium text-[var(--color-muted)]">
+                  {deedFeedback}
+                </p>
               </div>
 
+              <div className="relative mx-auto aspect-square w-40 overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-white sm:col-span-5 sm:w-full">
+                <Image
+                  src="/images/wonderland/good-deeds-tree.webp"
+                  alt="Children hanging red and gold ornaments onto a snowy Christmas tree"
+                  fill
+                  sizes="220px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"
                 onClick={handleLogDeed}
-                className="np-btn-outline inline-flex min-h-11 w-full items-center justify-center px-4 py-2.5 text-[14px] font-semibold"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-green)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-green-deep)]"
               >
+                <Heart className="h-4 w-4" aria-hidden="true" />
                 Log a Good Deed
               </button>
-            </article>
+              <Link
+                href="/good-deeds"
+                className="btn-wonder-secondary inline-flex min-h-11 items-center px-5 py-2.5 text-sm font-semibold"
+              >
+                Open Kindness Page
+              </Link>
+            </div>
+          </article>
+        </div>
 
-            {/* Christmas Countdown Tabular Data */}
-            <article className="space-y-4 border-t border-[var(--line)] pt-6">
-              <div>
-                <p className="text-[14px] text-[var(--muted)]">Sleigh Launch</p>
-                <h3 className="mt-1 font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)]">
-                  Christmas Countdown
+        {/* Evergreen Accent Row: Letter Note & Honest Christmas Countdown */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <article className="stationery-trim rounded-[var(--radius-feature)] shadow-[var(--shadow-soft)] lg:col-span-6">
+            <div className="flex h-full flex-col justify-between gap-5 rounded-[16px] bg-[var(--color-surface-warm)] p-6 md:p-8">
+              <div className="space-y-3">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                  North Pole Post
+                </span>
+                <h3 className="font-display text-3xl text-[var(--color-green)]">
+                  A Letter from Santa
                 </h3>
+                <p className="text-sm leading-relaxed text-[var(--color-ink)] md:text-base">
+                  Whether you are 7 or 77, kindness, curiosity, and shared
+                  stories keep the winter lanterns lit. Write your own holiday
+                  note right on stationery or pin it to the Memories Wall.
+                </p>
+                <p className="font-display text-2xl italic text-[var(--color-red)]">
+                  Signed, Santa Claus
+                </p>
               </div>
 
-              {snapshot.status === "celebrating" ? (
-                <div
-                  role="status"
-                  className="rounded-[4px] border border-[var(--line)] p-4"
+              <div className="flex flex-wrap items-center gap-3 border-t border-[var(--color-border)] pt-4">
+                {onOpenWishModal ? (
+                  <button
+                    type="button"
+                    onClick={onOpenWishModal}
+                    className="btn-wonder-primary inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-semibold"
+                  >
+                    <Edit3 className="h-4 w-4" aria-hidden="true" />
+                    Write Your Wish
+                  </button>
+                ) : null}
+                <Link
+                  href="/letters"
+                  className="btn-wonder-secondary inline-flex min-h-11 items-center px-5 py-2.5 text-sm font-semibold"
                 >
-                  <p className="font-display text-3xl font-extrabold text-[var(--ink)]">
-                    Merry Christmas 2026
-                  </p>
-                  <p className="mt-1 text-[14px] text-[var(--muted)]">
-                    {snapshot.celebrationMessage}
-                  </p>
-                </div>
-              ) : (
-                <table className="w-full border-collapse text-left">
-                  <thead>
-                    <tr className="border-b border-[var(--line)] text-[14px] text-[var(--muted)]">
-                      <th className="py-2 font-normal">Days</th>
-                      <th className="py-2 font-normal">Hrs</th>
-                      <th className="py-2 font-normal">Mins</th>
-                      <th className="py-2 font-normal">Secs</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr className="font-mono text-2xl font-medium tabular-nums text-[var(--ink)]">
-                      <td suppressHydrationWarning className="py-2">
-                        {pad(snapshot.days)}
-                      </td>
-                      <td suppressHydrationWarning className="py-2">
-                        {pad(snapshot.hours)}
-                      </td>
-                      <td suppressHydrationWarning className="py-2">
-                        {pad(snapshot.minutes)}
-                      </td>
-                      <td suppressHydrationWarning className="py-2">
-                        {pad(snapshot.seconds)}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              )}
+                  Open Stationery Desk
+                </Link>
+                <span className="text-xs text-[var(--color-muted)]">
+                  Saved on this device
+                </span>
+              </div>
+            </div>
+          </article>
 
-              <p
-                suppressHydrationWarning
-                className="text-[14px] text-[var(--muted)]"
+          <article
+            id="countdown"
+            className="flex flex-col justify-between gap-6 rounded-[var(--radius-feature)] bg-[var(--color-green)] p-6 text-white shadow-[var(--shadow-soft)] md:p-8 lg:col-span-6"
+          >
+            <div>
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#F4BE62]">
+                Local Timezone Clock
+              </span>
+              <h3 className="mt-1 font-display text-3xl text-white">
+                Christmas 2026 Countdown
+              </h3>
+            </div>
+
+            {snapshot.status === "celebrating" ? (
+              <div
+                role="status"
+                className="rounded-[var(--radius-card)] bg-white/15 p-5 text-center"
               >
+                <p className="font-display text-3xl text-[#F4BE62]">
+                  Merry Christmas 2026
+                </p>
+                <p className="mt-1 text-sm text-white/90">
+                  {snapshot.celebrationMessage}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-4 gap-3">
+                {[
+                  { label: "Days", value: pad(snapshot.days) },
+                  { label: "Hrs", value: pad(snapshot.hours) },
+                  { label: "Mins", value: pad(snapshot.minutes) },
+                  { label: "Secs", value: pad(snapshot.seconds) },
+                ].map((unit) => (
+                  <div
+                    key={unit.label}
+                    className="flex flex-col items-center justify-center rounded-[var(--radius-card)] bg-white/12 px-2 py-4"
+                  >
+                    <span
+                      suppressHydrationWarning
+                      className="font-mono text-2xl font-bold tabular-nums text-white md:text-3xl"
+                    >
+                      {unit.value}
+                    </span>
+                    <span className="mt-1 text-xs font-medium text-white/80">
+                      {unit.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/20 pt-4 text-xs text-white/90">
+              <span suppressHydrationWarning>
                 Target: {snapshot.targetLabel} ({snapshot.timezoneLabel})
-              </p>
-            </article>
-          </div>
+              </span>
+              <Link
+                href="/track-santa"
+                className="font-semibold text-[#F4BE62] underline underline-offset-4 hover:text-white"
+              >
+                Explore Demo Route Map
+              </Link>
+            </div>
+          </article>
         </div>
       </div>
     </section>

@@ -1,170 +1,205 @@
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Compass,
+  Gamepad2,
+  Gift,
+  HeartHandshake,
+  Mail,
+  Palette,
+} from "lucide-react";
+
+const DESTINATIONS = [
+  {
+    id: "village",
+    title: "Santa's Village",
+    description:
+      "Tour Elf Quarters, the Toy Workshop, Reindeer Barn, and Santa's Office on our interactive village map.",
+    href: "/village",
+    image: "/images/wonderland/village-panorama.webp",
+    alt: "Sunlit snowy North Pole village with cozy wooden workshops and evergreen pines",
+    accentBg: "bg-[var(--color-green)] text-white",
+  },
+  {
+    id: "letters",
+    title: "Write a Letter to Santa",
+    description:
+      "Compose on warm cream stationery with Christmas wax seals, preview your note, and seal your envelope.",
+    href: "/letters",
+    image: "/images/wonderland/letters-stationery.webp",
+    alt: "Red North Pole cast-iron mailbox holding cream parchment letters with red wax seals",
+    accentBg: "bg-[var(--color-red)] text-white",
+  },
+  {
+    id: "wishlist",
+    title: "Christmas Wish List",
+    description:
+      "Organise toys, books, clothes, and keepsakes by category with instant local saving on your device.",
+    href: "/wish-list",
+    image: "/images/wonderland/wishlist-santa.webp",
+    alt: "Cheerful Santa Claus reading an evergreen leather-bound wishlist beside a lit Christmas tree",
+    accentBg: "bg-[var(--color-green)] text-white",
+  },
+] as const;
+
+const MAGIC_LINKS = [
+  {
+    label: "Track Santa",
+    hint: "Interactive demo route",
+    href: "/track-santa",
+    icon: Compass,
+    badge: "bg-[var(--color-red-soft)] text-[var(--color-red)]",
+  },
+  {
+    label: "Good Deeds",
+    hint: "Small deeds, big magic",
+    href: "/good-deeds",
+    icon: HeartHandshake,
+    badge: "bg-[var(--color-green-soft)] text-[var(--color-green)]",
+  },
+  {
+    label: "Fun & Games",
+    hint: "2 mini-games live",
+    href: "#arcade",
+    icon: Gamepad2,
+    badge: "bg-[var(--color-red-soft)] text-[var(--color-red)]",
+  },
+  {
+    label: "Letters Studio",
+    hint: "Stationery preview",
+    href: "/letters",
+    icon: Mail,
+    badge: "bg-[var(--color-green-soft)] text-[var(--color-green)]",
+  },
+  {
+    label: "Card Studio",
+    hint: "Download 4:5 PNG",
+    href: "/experiences/card-studio",
+    icon: Palette,
+    badge: "bg-[var(--color-surface)] text-[var(--color-gold)] border border-[var(--color-border-strong)]",
+  },
+] as const;
 
 export function PillarsSection() {
   return (
     <section
       id="pillars"
-      className="border-b border-[var(--line)] bg-[var(--ground)] pt-20 pb-16 text-[var(--ink)] md:pt-28 md:pb-24"
+      className="bg-[var(--color-page)] py-16 text-[var(--color-ink)] md:py-20"
     >
       <div className="atlas-container space-y-14">
-        {/* Heading Band: Gives "6 Global Traditions & 2 Mini-Games Live" primary prominence */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
-            <h2
-              className="font-display font-extrabold text-[var(--ink)]"
-              style={{
-                fontSize: "var(--type-section)",
-                lineHeight: 0.92,
-                letterSpacing: 0,
-              }}
-            >
-              Three Ways to Celebrate
-            </h2>
+        {/* Three Quick Destinations */}
+        <div>
+          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                Explore Destinations
+              </p>
+              <h2
+                className="mt-1 font-display text-[var(--color-green)]"
+                style={{ fontSize: "var(--type-section)" }}
+              >
+                Three Places to Visit First
+              </h2>
+            </div>
+            <p className="max-w-md text-sm text-[var(--color-muted)]">
+              Every route opens an illustrated corner of the wonderland built
+              on shared tokens and device-private storage.
+            </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <p
-              role="status"
-              className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)] sm:text-5xl"
-            >
-              6 Global Traditions &amp; 2 Mini-Games Live
-            </p>
-            <p className="mt-3 max-w-prose text-[17px] leading-[1.55] text-[var(--muted)]">
-              Read documented winter customs across six regions, play workshop
-              arcade rounds right in the browser, or save a seasonal memory on
-              this device.
-            </p>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {DESTINATIONS.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                className="wonder-card wonder-card-interactive group flex flex-col justify-between p-5"
+              >
+                <div className="space-y-4">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-surface-warm)]">
+                    <Image
+                      src={item.image}
+                      alt={item.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-2xl text-[var(--color-green)]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex items-center justify-between border-t border-[var(--color-border)] pt-4">
+                  <span className="text-sm font-semibold text-[var(--color-green)]">
+                    Explore destination
+                  </span>
+                  <span
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-0.5 ${item.accentBg}`}
+                  >
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
 
-        {/* Pair 1: 7 columns (Traditions & Lore) + 5 columns (Workshop Dash & Trivia), unboxed */}
-        <div className="grid grid-cols-1 gap-10 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
-          <article className="space-y-4 lg:col-span-7">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[4px] border border-[var(--line)]">
-              <Image
-                src="/images/pillars/cottage.webp"
-                alt="Timber winter cabin glowing under spruce trees at dusk"
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-cover"
-              />
-            </div>
-            <p className="text-[14px] text-[var(--muted)]">
-              Learn Christmas History
-            </p>
-            <h3 className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)] sm:text-5xl">
-              Traditions &amp; Lore
-            </h3>
-            <p className="max-w-prose text-[17px] leading-[1.55] text-[var(--muted)]">
-              Explore how evergreen firs, St. Lucia saffron buns, Las Posadas
-              processions, and Icelandic book-giving took shape across six
-              countries.
-            </p>
-            <div>
-              <a
-                href="#almanac"
-                className="inline-flex min-h-11 items-center text-[17px] font-semibold text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)]"
-              >
-                Explore Stories
-              </a>
-            </div>
-          </article>
-
-          <article className="space-y-4 lg:col-span-5">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-[var(--line)]">
-              <Image
-                src="/images/pillars/gifts.webp"
-                alt="Crimson gift parcel tied with gold ribbon on a dark workshop bench"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-              />
-            </div>
-            <p className="text-[14px] text-[var(--muted)]">Mini-Game Arcade</p>
-            <h3 className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)] sm:text-5xl">
-              Workshop Dash &amp; Trivia
-            </h3>
-            <p className="max-w-prose text-[17px] leading-[1.55] text-[var(--muted)]">
-              Score 10 points per gift during 20-second Starlight Gift Catcher
-              rounds, match Nordic ornament pairs, and answer winter trivia.
-            </p>
-            <div>
-              <a
-                href="#arcade"
-                className="inline-flex min-h-11 items-center text-[17px] font-semibold text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)]"
-              >
-                Play Now
-              </a>
-            </div>
-          </article>
-        </div>
-
-        {/* Pair 2: Reversed 5 columns (Share Your Experience) + 7 columns (Verified Facts Ledger), unboxed */}
-        <div className="grid grid-cols-1 gap-10 border-t border-[var(--line)] pt-10 lg:grid-cols-12">
-          <article className="space-y-4 lg:col-span-5">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[4px] border border-[var(--line)]">
-              <Image
-                src="/images/pillars/snowglobe.webp"
-                alt="Glass globe containing a small snow-dusted evergreen tree"
-                fill
-                sizes="(max-width: 1024px) 100vw, 42vw"
-                className="object-cover"
-              />
-            </div>
-            <p className="text-[14px] text-[var(--muted)]">Community &amp; Map</p>
-            <h3 className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)] sm:text-5xl">
-              Share Your Experience
-            </h3>
-            <p className="max-w-prose text-[17px] leading-[1.55] text-[var(--muted)]">
-              Pin a seasonal memory or write a North Pole wish saved privately in
-              your browser, or export a custom greeting card as a 4:5 PNG.
-            </p>
-            <div>
-              <a
-                href="#memories"
-                className="inline-flex min-h-11 items-center text-[17px] font-semibold text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4 hover:decoration-[var(--ink)]"
-              >
-                Open Story Wall
-              </a>
-            </div>
-          </article>
-
-          <div className="flex flex-col justify-between gap-6 border-t border-[var(--line)] pt-6 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
-            <div className="space-y-4">
-              <p className="text-[14px] text-[var(--muted)]">
-                Workshop Kitchen &amp; Stationery Facts
+        {/* The Magic of Christmas Activity Strip */}
+        <div className="rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface-warm)] p-6 shadow-[var(--shadow-soft)] md:p-8">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                Experience the Joy
               </p>
-              <h3 className="font-display text-4xl font-extrabold leading-[0.95] text-[var(--ink)] sm:text-5xl">
-                Warm &amp; Spicy in 10 Min, Crisp &amp; Delicate in 45 Min
-              </h3>
-              <p className="max-w-prose text-[17px] leading-[1.55] text-[var(--muted)]">
-                Every interactive panel works without accounts: high scores,
-                good deeds toward 25 acts, seasonal recipes, and 1200x1500 px
-                keepsake print downloads stay locally on your device.
+              <h2 className="font-display text-3xl text-[var(--color-green)] md:text-4xl">
+                The Magic of Christmas
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                Jump straight to Santa&apos;s demo flight route, log kindness
+                acts, write keepsake cards, or challenge the parlour arcade.
               </p>
+              <div className="pt-1">
+                <Link
+                  href="/about"
+                  className="btn-wonder-secondary inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold"
+                >
+                  <Gift className="h-4 w-4" aria-hidden="true" />
+                  About This Wonderland
+                </Link>
+              </div>
             </div>
 
-            <dl className="grid grid-cols-2 gap-6 border-t border-[var(--line)] pt-6 text-[14px] sm:grid-cols-3">
-              <div>
-                <dt className="text-[var(--muted)]">Spiced Latte Prep</dt>
-                <dd className="mt-1 text-[17px] font-bold tabular-nums text-[var(--ink)]">
-                  Warm &amp; Spicy, 10 min
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[var(--muted)]">Peppermint Macarons</dt>
-                <dd className="mt-1 text-[17px] font-bold tabular-nums text-[var(--ink)]">
-                  Crisp &amp; Delicate, 45 min
-                </dd>
-              </div>
-              <div>
-                <dt className="text-[var(--muted)]">Workshop Location</dt>
-                <dd className="mt-1 text-[17px] font-bold tabular-nums text-[var(--ink)]">
-                  66°33&apos;N, Open
-                </dd>
-              </div>
-            </dl>
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-5 lg:col-span-8">
+              {MAGIC_LINKS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="group flex flex-col items-center rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-green)]"
+                  >
+                    <span
+                      className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${item.badge}`}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="mt-3 text-sm font-semibold text-[var(--color-green)] group-hover:text-[var(--color-red)]">
+                      {item.label}
+                    </span>
+                    <span className="mt-0.5 text-xs text-[var(--color-muted)]">
+                      {item.hint}
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
