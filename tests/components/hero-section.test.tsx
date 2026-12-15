@@ -108,6 +108,7 @@ describe("HeroSection intro video to static image with snow", () => {
       name: /crystal christmas snowglobe/i,
     });
     expect(heroImage.className).toContain("opacity-100");
+    expect(screen.queryByRole("link", { name: /explore the wonderland/i })).not.toBeInTheDocument();
   });
 });
 

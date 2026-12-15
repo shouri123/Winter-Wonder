@@ -54,6 +54,9 @@ export function SiteHeader() {
     return undefined;
   }, [menuOpen]);
 
+  const isHome = pathname === "/";
+  const isTransparent = isHome && !scrolled;
+
   const checkActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
@@ -61,14 +64,25 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-md transition-shadow duration-200 ${
-        scrolled ? "shadow-[var(--shadow-soft)]" : ""
+      data-transparent={isTransparent ? "true" : "false"}
+      className={`${
+        isHome ? "fixed inset-x-0 top-0" : "sticky top-0"
+      } z-40 border-b transition-all duration-200 ${
+        isTransparent
+          ? "border-transparent bg-transparent"
+          : `border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-md ${
+              scrolled ? "shadow-[var(--shadow-soft)]" : ""
+            }`
       }`}
     >
       <div className="atlas-container flex h-16 items-center justify-between gap-3 md:h-20">
         <Link
           href="/"
-          className="inline-flex min-h-11 shrink-0 items-center gap-2.5 text-[var(--color-green)]"
+          className={`inline-flex min-h-11 shrink-0 items-center gap-2.5 text-[var(--color-green)] transition-all duration-200 ${
+            isTransparent
+              ? "lg:rounded-full lg:border lg:border-[var(--color-border)]/75 lg:bg-[var(--color-page)]/90 lg:px-3.5 lg:py-1 lg:shadow-[var(--shadow-soft)] lg:backdrop-blur-sm"
+              : ""
+          }`}
         >
           <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-red)] text-white">
             <TreePine className="h-4 w-4" aria-hidden="true" />

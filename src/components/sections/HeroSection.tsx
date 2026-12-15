@@ -2,9 +2,6 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import gsap from "gsap";
-import { ArrowRight, PlayCircle } from "lucide-react";
 import { useMotionPreferences } from "@/lib/preferences";
 import { HeroSnowOverlay } from "@/features/snowfall/HeroSnowOverlay";
 
@@ -21,7 +18,6 @@ export function resetHeroIntroForTest() {
 }
 
 export function HeroSection() {
-  const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const fadeTimerRef = useRef<number | null>(null);
   const { reducedMotion, snowEnabled } = useMotionPreferences();
@@ -78,35 +74,21 @@ export function HeroSection() {
     }
   }, [effectivePhase, transitionToStatic]);
 
-  useEffect(() => {
-    if (reducedMotion || !heroRef.current) return;
-
-    const ctx = gsap.context(() => {
-      gsap.from(".hero-animate", {
-        y: 14,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, [reducedMotion]);
-
   const showStaticScene = effectivePhase !== "playing";
   const showSnow = showStaticScene && !reducedMotion && snowEnabled;
 
   return (
     <section
       id="home"
-      ref={heroRef}
+      aria-label="North Pole Snowglobe Hero"
       data-hero-phase={effectivePhase}
-      className="relative w-full overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-page)] lg:h-[min(56.25vw,760px)] lg:min-h-[580px]"
+      className="relative w-full overflow-hidden border-b border-[var(--color-border)] bg-[#f7f3ea] pt-16 md:pt-20 lg:pt-0"
     >
-      {/* Visual Hero Stage: full-width 16:9 on mobile/tablet, full-bleed stage on desktop */}
-      <div className="relative aspect-video w-full overflow-hidden border-b border-[var(--color-border)] bg-[#f7f3ea] lg:absolute lg:inset-0 lg:aspect-auto lg:h-full lg:border-b-0">
+      <h1 className="sr-only">
+        Believe in the Magic — North Pole Christmas Wonderland
+      </h1>
+
+      <div className="relative aspect-video w-full overflow-hidden bg-[#f7f3ea] lg:max-h-[min(100svh,840px)]">
         <Image
           src={HERO_IMAGE_SRC}
           alt="Crystal Christmas snowglobe holding a snowy timber North Pole village with glowing cottages, Santa's sleigh flying overhead, evergreen pine boughs, a gingerbread cottage, and wrapped gifts"
@@ -136,49 +118,6 @@ export function HeroSection() {
         ) : null}
 
         <HeroSnowOverlay active={showSnow} />
-      </div>
-
-      {/* Editorial Hero Content: stacked below visual on < lg, left-aligned over open winter sky on lg+ */}
-      <div className="relative z-20 py-8 sm:py-10 lg:flex lg:h-full lg:items-center lg:py-10">
-        <div className="atlas-container">
-          <div className="max-w-[520px] space-y-5 lg:max-w-[460px] lg:rounded-[var(--radius-feature)] lg:border lg:border-[var(--color-border)]/70 lg:bg-[var(--color-page)]/80 lg:p-6 lg:shadow-[var(--shadow-soft)] lg:backdrop-blur-[8px] xl:max-w-[520px] xl:p-7">
-            <span className="hero-animate inline-flex items-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-4 py-1.5 text-xs font-semibold text-[var(--color-green)]">
-              Welcome to the North Pole
-            </span>
-
-            <h1
-              className="hero-animate font-display text-[var(--color-green)]"
-              style={{ fontSize: "var(--type-hero)" }}
-            >
-              Believe in the{" "}
-              <span className="text-[var(--color-red)]">Magic</span>
-            </h1>
-
-            <p className="hero-animate prose-measure text-base leading-relaxed text-[var(--color-ink-warm)] md:text-lg">
-              Where every snowfall tells a story, Santa&apos;s village lanterns
-              glow bright, and families explore traditions, keep a personal Wish
-              List, track Good Deeds, and play workshop games together.
-            </p>
-
-            <div className="hero-animate flex flex-wrap items-center gap-3 pt-1 sm:gap-4">
-              <Link
-                href="/village"
-                className="btn-wonder-primary inline-flex min-h-12 items-center gap-2 px-6 py-3 text-sm font-semibold"
-              >
-                <span>Explore the Wonderland</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-
-              <a
-                href="#arcade"
-                className="btn-wonder-secondary inline-flex min-h-12 items-center gap-2 px-5 py-3 text-sm font-semibold"
-              >
-                <PlayCircle className="h-4 w-4" aria-hidden="true" />
-                <span>Play Mini-Games</span>
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

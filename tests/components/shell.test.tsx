@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { AppShell } from "@/components/layout/AppShell";
 import { Dialog } from "@/components/ui/Dialog";
@@ -126,5 +126,33 @@ describe("global shell, navigation, audio, and dialog accessibility", () => {
       ).not.toBeInTheDocument();
     });
     expect(document.activeElement).toBe(trigger);
+  });
+
+  it("renders SiteHeader transparent at top of home route and solid when scrolled", () => {
+    render(
+      <AppShell>
+        <div>Page body</div>
+      </AppShell>
+    );
+
+    const header = screen.getByRole("banner");
+    expect(header).toHaveAttribute("data-transparent", "true");
+
+    act(() => {
+      Object.defineProperty(window, "scrollY", {
+        writable: true,
+        configurable: true,
+        value: 80,
+      });
+      fireEvent.scroll(window);
+    });
+
+    expect(header).toHaveAttribute("data-transparent", "false");
+
+    Object.defineProperty(window, "scrollY", {
+      writable: true,
+      configurable: true,
+      value: 0,
+    });
   });
 });
