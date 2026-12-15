@@ -198,7 +198,7 @@ export function SnowfallCanvas() {
       ref={containerRef}
       aria-hidden="true"
       data-webgl-fallback={!webglSupported ? "true" : "false"}
-      className="pointer-events-none fixed inset-0 z-10 overflow-hidden"
+      className="pointer-events-none fixed inset-0 z-30 overflow-hidden"
     >
       {!webglSupported ? (
         <div

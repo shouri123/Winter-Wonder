@@ -5,6 +5,7 @@ import path from "node:path";
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 
 const REQUIRED_IMAGES: Array<{ relPath: string; maxBytes: number }> = [
+  { relPath: "images/hero/hero-snowglobe-scene.webp", maxBytes: 300 * 1024 },
   { relPath: "images/hero/north-pole-hero.webp", maxBytes: 450 * 1024 },
   { relPath: "images/hero/north-pole-hero-mobile.webp", maxBytes: 300 * 1024 },
   { relPath: "images/pillars/cottage.webp", maxBytes: 250 * 1024 },
@@ -46,5 +47,11 @@ describe("public assets budget and existence", () => {
     const audioPath = path.join(PUBLIC_DIR, "audio/jingle-bells.mp3");
     expect(fs.existsSync(audioPath)).toBe(true);
     expect(fs.statSync(audioPath).size).toBeGreaterThan(0);
+  });
+
+  it("contains hero intro video", () => {
+    const videoPath = path.join(PUBLIC_DIR, "video/hero-snowglobe.mp4");
+    expect(fs.existsSync(videoPath)).toBe(true);
+    expect(fs.statSync(videoPath).size).toBeGreaterThan(0);
   });
 });
