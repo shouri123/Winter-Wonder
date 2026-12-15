@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-playfair-display",
+  display: "swap",
+});
 
 const instrumentSerif = localFont({
   src: [
@@ -88,7 +96,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSerif.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
+      className={`${instrumentSerif.variable} ${playfairDisplay.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
     >
       <body className="min-h-screen bg-[var(--color-page)] text-[var(--color-ink)] antialiased">
         <AppShell>{children}</AppShell>

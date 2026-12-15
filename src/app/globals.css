@@ -3,6 +3,7 @@
 
 @theme inline {
   --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-hero-display: var(--font-playfair-display), "Playfair Display", Georgia, serif;
   --font-editorial: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
   --font-body: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
@@ -24,14 +25,16 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1,
-h2,
-h3 {
-  font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
 }
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {

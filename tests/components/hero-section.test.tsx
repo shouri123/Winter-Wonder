@@ -1,5 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import { act, fireEvent, render, screen } from "@testing-library/react";
+import gsap from "gsap";
 import {
   HeroSection,
   resetHeroIntroForTest,
@@ -108,7 +109,45 @@ describe("HeroSection intro video to static image with snow", () => {
       name: /crystal christmas snowglobe/i,
     });
     expect(heroImage.className).toContain("opacity-100");
-    expect(screen.queryByRole("link", { name: /explore the wonderland/i })).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 1, name: /believe in the magic/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /explore the wonderland/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /watch the story/i })
+    ).toBeInTheDocument();
+  });
+
+  it("marks video ready on loadedData and reveals hero text and buttons", () => {
+    const { container } = render(
+      <MotionPreferenceProvider>
+        <HeroSection />
+      </MotionPreferenceProvider>
+    );
+
+    const section = container.querySelector("#home");
+    expect(section).toHaveAttribute("data-video-ready", "false");
+
+    const video = container.querySelector("video");
+    expect(video).not.toBeNull();
+    fireEvent.loadedData(video!);
+
+    expect(section).toHaveAttribute("data-video-ready", "true");
+
+    act(() => {
+      gsap.globalTimeline
+        .getChildren(true, true, false)
+        .forEach((tween) => tween.progress(1));
+    });
+
+    expect(
+      screen.getByRole("link", { name: /explore the wonderland/i })
+    ).toBeVisible();
+    expect(
+      screen.getByRole("button", { name: /watch the story/i })
+    ).toBeVisible();
   });
 });
 
