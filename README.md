@@ -4,10 +4,10 @@ A festive, local-first holiday storytelling and interactive web experience built
 
 ## Overview
 
-Winter Wonder 2026 unites two visual registers into a cohesive seasonal web experience:
+Winter Wonder 2026 combines a `#0D131A` dark interface with **North Pole crimson (`#A41E22`)**, `4px` corners, crisp `1px` borders, and asymmetric 12-column grids:
 
-- **North Pole Midnight (`#0A1324`, `#A41E22`, `#1A4331`, `#F2BE6A`, `#EFE1C6`):** Framed nocturnal moonlit sleigh hero, three illustrated celebration pillars (*Traditions & Lore*, *Workshop Dash & Trivia*, *Share Your Experience*), tactile *A Letter from Santa* airmail parchment card, *Good Deeds Tracker*, live *Christmas Countdown*, playable *Workshop Arcade*, *Shared Memories & North Pole Wall*, and *Christmas Magic Radio*.
-- **The Winter Almanac (`#FBF9F5`):** Daylight editorial dispatch featuring the *Global Traditions Storybook* across six regions, an interactive quiz, seasonal folklore articles, *The North Pole Flight Crew*, *Hearth Kitchen* recipes, and the *Scenes along the ridge* gallery.
+- **First Screen & Starlight Gift Catcher:** Left-aligned `Sofia Sans Extra Condensed` headline (`North Pole Gift Catcher`), single `#A41E22` **Explore the North Pole** action, **Play Mini-Games** link, and full-width `#161F28` workshop board frame.
+- **Asymmetric Story & Ledger Sections:** Alternating `7/5` and `5/7` *Three Ways to Celebrate* blocks, *A Letter from Santa*, *Good Deeds Tracker*, tabular *Christmas Countdown*, *Workshop Arcade* (`20s` gift catcher, Lore Trivia, Nordic Ornament Memory Match), *How the World Keeps Midwinter* (`16th-Century Tannenbaum & Candlelight` 2/3 feature beside plain-list folklore & Flight Crew dispatch notes), *Hearth Kitchen* recipes (`Warm & Spicy, 10 min`, `Crisp & Delicate, 45 min`), *Scenes along the ridge* gallery, and *Shared Memories & North Pole Wall*.
 - **Keepsake Card Studio (`/experiences/card-studio`):** Browser-only 4:5 printable greeting card designer (`1200 × 1500 px` PNG export) with local draft persistence.
 
 All interactive state (good deeds, arcade best score, wish letters, shared postcards, card drafts, and snowfall toggle) is persisted privately in browser `localStorage` with zero accounts, tracking, or external transmission.
@@ -15,9 +15,9 @@ All interactive state (good deeds, arcade best score, wish letters, shared postc
 ## Tech Stack
 
 - **Framework:** Next.js 16 (App Router, Turbopack), React 19, TypeScript
-- **Styling & Typography:** Tailwind CSS v4, semantic CSS custom properties (`src/styles/tokens.css`), self-hosted `@fontsource/fjord-one`, `@fontsource/instrument-serif`, `@fontsource/plus-jakarta-sans`, and `@fontsource/ibm-plex-mono` via `next/font/local`
-- **Icons & Motion:** Lucide icons (`lucide-react`), CSS micro-transitions, GSAP hero reveal, and DPR-capped Three.js snowfall with `prefers-reduced-motion` and tab-visibility support
-- **Testing & QA:** Vitest + React Testing Library + Playwright
+- **Styling & Typography:** Tailwind CSS v4, semantic CSS custom properties (`src/styles/tokens.css`), self-hosted `@fontsource/sofia-sans-extra-condensed`, `@fontsource/sofia-sans`, and `@fontsource/ibm-plex-mono` via `next/font/local`
+- **Motion & Canvas:** Focused first-screen entrance, `cubic-bezier(0.23, 1, 0.32, 1)` CSS micro-interactions, and DPR-capped Three.js snowfall with `prefers-reduced-motion` and tab-visibility support
+- **Testing & QA:** Vitest + React Testing Library + Playwright + Sitepeel (`5/100` Human touch)
 
 ## Getting Started
 
