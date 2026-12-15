@@ -94,7 +94,7 @@ export function Dialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-black/70 backdrop-blur-sm"
+        className="fixed inset-0 bg-black/75"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -105,21 +105,18 @@ export function Dialog({
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
-        className={`relative z-10 max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--ww-night-raised)] p-6 text-[var(--ww-snow)] shadow-2xl md:p-8`}
+        className={`relative z-10 max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto rounded-[4px] border border-[var(--line)] bg-[var(--ground)] p-6 text-[var(--ink)] shadow-xl md:p-8`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border)] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-4">
           <div>
             <h2
               id={titleId}
-              className="font-display text-2xl leading-tight md:text-3xl"
+              className="font-display text-3xl font-extrabold leading-[0.95] text-[var(--ink)] md:text-4xl"
             >
               {title}
             </h2>
             {description ? (
-              <p
-                id={descId}
-                className="mt-1 text-sm text-[var(--ww-muted-light)]"
-              >
+              <p id={descId} className="mt-2 text-[14px] text-[var(--muted)]">
                 {description}
               </p>
             ) : null}
@@ -128,7 +125,7 @@ export function Dialog({
             type="button"
             onClick={onClose}
             aria-label={`Close ${title}`}
-            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--ww-snow)] transition-colors hover:bg-white/10"
+            className="np-btn-outline inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

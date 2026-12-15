@@ -3,59 +3,37 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { AppShell } from "@/components/layout/AppShell";
 
-const fjordOne = localFont({
+const sofiaSansExtraCondensed = localFont({
   src: [
     {
-      path: "../../node_modules/@fontsource/fjord-one/files/fjord-one-latin-400-normal.woff2",
-      weight: "400",
+      path: "../../node_modules/@fontsource/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-800-normal.woff2",
+      weight: "800",
       style: "normal",
     },
   ],
-  variable: "--font-fjord-one",
+  variable: "--font-sofia-condensed",
   display: "swap",
 });
 
-const instrumentSerif = localFont({
+const sofiaSans = localFont({
   src: [
     {
-      path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+      path: "../../node_modules/@fontsource/sofia-sans/files/sofia-sans-latin-400-normal.woff2",
       weight: "400",
       style: "normal",
     },
     {
-      path: "../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2",
-      weight: "400",
-      style: "italic",
-    },
-  ],
-  variable: "--font-instrument-serif",
-  display: "swap",
-});
-
-const plusJakartaSans = localFont({
-  src: [
-    {
-      path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2",
+      path: "../../node_modules/@fontsource/sofia-sans/files/sofia-sans-latin-600-normal.woff2",
       weight: "600",
       style: "normal",
     },
     {
-      path: "../../node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2",
+      path: "../../node_modules/@fontsource/sofia-sans/files/sofia-sans-latin-700-normal.woff2",
       weight: "700",
       style: "normal",
     },
   ],
-  variable: "--font-plus-jakarta",
+  variable: "--font-sofia",
   display: "swap",
 });
 
@@ -79,24 +57,16 @@ const ibmPlexMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://christmas-theme-website.vercel.app"),
   title: {
-    default: "North Pole — Winter Wonder 2026 | Believe in the Magic",
-    template: "%s | Winter Wonder 2026",
+    default: "North Pole — Starlight Gift Catcher & Winter Workshop",
+    template: "%s | North Pole",
   },
   description:
-    "Explore global Christmas traditions, play festive workshop mini-games, log good deeds, share holiday memories, and craft a keepsake Christmas card.",
+    "Play Starlight Gift Catcher, answer winter lore trivia, read six regional Christmas traditions, and design a printable greeting card.",
   openGraph: {
-    title: "North Pole — Winter Wonder 2026",
+    title: "North Pole — Starlight Gift Catcher & Winter Workshop",
     description:
-      "Discover global winter lore, play North Pole mini-games, and craft a keepsake Christmas card.",
+      "Play Starlight Gift Catcher in ten seconds, read six regional traditions, and export a 4:5 holiday card.",
     type: "website",
-    images: [
-      {
-        url: "/images/hero/north-pole-hero.webp",
-        width: 1440,
-        height: 810,
-        alt: "Santa's sleigh flying across a luminous moon over a glowing North Pole village",
-      },
-    ],
   },
 };
 
@@ -108,9 +78,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fjordOne.variable} ${instrumentSerif.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
+      className={`${sofiaSansExtraCondensed.variable} ${sofiaSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body>
+      <body className="min-h-screen bg-[var(--ground)] text-[var(--ink)] antialiased">
         <AppShell>{children}</AppShell>
       </body>
     </html>

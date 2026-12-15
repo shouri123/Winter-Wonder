@@ -1,107 +1,92 @@
 :root {
   color-scheme: dark;
 
-  /* North Pole Midnight & Almanac Parchment Palette */
-  --np-midnight: #0a1324;
-  --np-midnight-deep: #050e1f;
-  --np-surface: #131c2d;
-  --np-surface-mid: #172031;
-  --np-surface-high: #212a3c;
-  --np-crimson: #a41e22;
-  --np-crimson-hover: #b2292b;
-  --np-evergreen: #1a4331;
-  --np-evergreen-bright: #a1d1b7;
-  --np-gold: #f2be6a;
-  --np-gold-ink: #281900;
-  --np-parchment: #efe1c6;
-  --np-parchment-ink: #3a2315;
-  --np-parchment-muted: #6b4e37;
-  --np-paper: #fbf9f5;
-  --np-paper-alt: #f2ede4;
-  --np-pine-ink: #14291e;
-  --np-pine-muted: #4a6355;
-  --np-sage: #e5efe8;
-  --np-rule: #d8d0c3;
-  --np-snow: #dae2fa;
-  --np-snow-muted: #bec6de;
-  --np-outline: #8891a6;
-
-  /* Semantic Aliases */
-  --color-canvas: var(--np-midnight);
-  --color-surface: var(--np-surface);
-  --color-surface-raised: var(--np-surface-high);
-  --color-text: var(--np-snow);
-  --color-text-muted: var(--np-snow-muted);
-  --color-border: rgba(218, 226, 250, 0.16);
-  --color-gold-border: rgba(242, 190, 106, 0.38);
-  --color-accent: var(--np-gold);
-  --color-accent-ink: var(--np-gold-ink);
-  --color-primary: var(--np-crimson);
-  --color-danger: #ffb4ab;
-
-  /* Back-compatibility aliases for existing tokens */
-  --ww-night: var(--np-midnight);
-  --ww-night-raised: var(--np-surface);
-  --ww-pine: var(--np-evergreen);
-  --ww-ink: var(--np-pine-ink);
-  --ww-paper: var(--np-paper);
-  --ww-snow: #fafbf8;
-  --ww-frost: #d4dedc;
-  --ww-glacier: var(--np-evergreen-bright);
-  --ww-glacier-ink: var(--np-evergreen);
-  --ww-hearth: var(--np-gold);
-  --ww-hearth-ink: var(--np-parchment-muted);
-  --ww-berry: var(--np-crimson);
-  --ww-muted-light: var(--np-snow-muted);
-  --ww-muted-dark: var(--np-pine-muted);
+  /* Core Sitepeel-Audited North Pole System */
+  --ground: #0d131a;
+  --surface: #161f28;
+  --line: #333e4a;
+  --ink: #eaeff6;
+  --muted: #a9b2bc;
+  --accent: #a41e22;
+  --on-accent: #ffffff;
+  --field: #161f28;
+  --on-field: #ffffff;
 
   /* Typography */
-  --font-display: var(--font-fjord-one), var(--font-instrument-serif), Georgia, serif;
-  --font-serif-editorial: var(--font-instrument-serif), Georgia, serif;
-  --font-body: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sofia-condensed), "Sofia Sans Extra Condensed", sans-serif;
+  --font-body: var(--font-sofia), "Sofia Sans", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 
   /* Fluid Type Scale */
-  --type-display-xl: clamp(2.85rem, 6.2vw, 5.25rem);
-  --type-display-lg: clamp(2.15rem, 4.2vw, 3.65rem);
-  --type-display-md: clamp(1.75rem, 3vw, 2.75rem);
-  --type-heading-lg: clamp(1.5rem, 2.2vw, 2.15rem);
-  --type-heading-md: clamp(1.2rem, 1.6vw, 1.5rem);
-  --type-body-lg: 1.0625rem;
-  --type-body: 1rem;
-  --type-caption: 0.875rem;
-  --type-micro: 0.75rem;
+  --type-hero: clamp(74px, 11.7vw, 168px);
+  --type-section: clamp(44px, 5.2vw, 70px);
+  --type-body: 17px;
+  --type-small: 14px;
 
-  /* Layout */
+  /* Geometry & Grid */
+  --radius: 4px;
   --content-max: 1360px;
   --reading-max: 68ch;
-  --page-gutter: clamp(1.125rem, 3.8vw, 3.5rem);
+  --page-gutter: clamp(16px, 3.6vw, 48px);
 
-  /* Geometry */
-  --radius-tight: 8px;
-  --radius-card: 14px;
-  --radius-feature: 20px;
-  --radius-pill: 9999px;
-}
+  /* Motion */
+  --ease-enter: cubic-bezier(0.23, 1, 0.32, 1);
 
-.surface-parchment {
-  color-scheme: light;
-  --color-canvas: var(--np-parchment);
-  --color-surface: var(--np-parchment);
-  --color-text: var(--np-parchment-ink);
-  --color-text-muted: var(--np-parchment-muted);
-  --color-border: rgba(58, 35, 21, 0.2);
-  --color-accent: var(--np-crimson);
-}
+  /* Semantic Aliases for Internal App Routes & Tests */
+  --color-canvas: var(--ground);
+  --color-surface: var(--ground);
+  --color-surface-raised: var(--surface);
+  --color-text: var(--ink);
+  --color-text-muted: var(--muted);
+  --color-border: var(--line);
+  --color-gold-border: var(--line);
+  --color-accent: var(--ink);
+  --color-accent-ink: var(--ground);
+  --color-primary: var(--accent);
+  --color-danger: #ffb4ab;
 
-.surface-almanac {
-  color-scheme: light;
-  --color-canvas: var(--np-paper);
-  --color-surface: var(--np-paper-alt);
-  --color-surface-raised: #ffffff;
-  --color-text: var(--np-pine-ink);
-  --color-text-muted: var(--np-pine-muted);
-  --color-border: var(--np-rule);
-  --color-accent: var(--np-crimson);
-  --color-accent-ink: #ffffff;
+  /* Legacy Variable Bridges */
+  --np-midnight: var(--ground);
+  --np-midnight-deep: var(--ground);
+  --np-surface: var(--surface);
+  --np-surface-mid: var(--surface);
+  --np-surface-high: var(--surface);
+  --np-crimson: var(--accent);
+  --np-crimson-hover: #89181b;
+  --np-evergreen: var(--ground);
+  --np-evergreen-bright: var(--muted);
+  --np-gold: var(--ink);
+  --np-gold-ink: var(--ground);
+  --np-parchment: var(--ground);
+  --np-parchment-ink: var(--ink);
+  --np-parchment-muted: var(--muted);
+  --np-paper: var(--ground);
+  --np-paper-alt: var(--ground);
+  --np-pine-ink: var(--ink);
+  --np-pine-muted: var(--muted);
+  --np-sage: var(--ground);
+  --np-rule: var(--line);
+  --np-snow: var(--ink);
+  --np-snow-muted: var(--muted);
+  --np-outline: var(--line);
+
+  --ww-night: var(--ground);
+  --ww-night-raised: var(--surface);
+  --ww-pine: var(--ground);
+  --ww-ink: var(--ink);
+  --ww-paper: var(--ground);
+  --ww-snow: var(--ink);
+  --ww-frost: var(--ink);
+  --ww-glacier: var(--muted);
+  --ww-glacier-ink: var(--ink);
+  --ww-hearth: var(--ink);
+  --ww-hearth-ink: var(--muted);
+  --ww-berry: var(--accent);
+  --ww-muted-light: var(--muted);
+  --ww-muted-dark: var(--muted);
+
+  --radius-tight: var(--radius);
+  --radius-card: var(--radius);
+  --radius-feature: var(--radius);
+  --radius-pill: var(--radius);
 }

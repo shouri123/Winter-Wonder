@@ -1,31 +1,24 @@
 import React from "react";
 import Link from "next/link";
-import { Snowflake } from "lucide-react";
 import { NAV_LINKS } from "@/components/layout/navLinks";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--np-midnight-deep)] py-14 text-[var(--np-snow)]">
+    <footer className="border-t border-[var(--line)] bg-[var(--ground)] py-14 text-[var(--ink)]">
       <div className="atlas-container">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--np-crimson)] text-white">
-                <Snowflake className="h-4 w-4" aria-hidden="true" />
-              </span>
-              <span className="font-display text-2xl text-[var(--np-gold)]">
-                North Pole · Winter Wonder 2026
-              </span>
-            </div>
-            <p className="prose-measure mt-4 text-sm leading-relaxed text-[var(--np-snow-muted)]">
-              An all-ages winter wonderland uniting North Pole storytelling,
-              playable holiday mini-games, global Almanac traditions, and a
-              keepsake Card Studio.
+            <p className="font-display text-3xl font-extrabold text-[var(--ink)]">
+              North Pole, Winter Wonder 2026
+            </p>
+            <p className="prose-measure mt-4 text-[17px] leading-[1.55] text-[var(--muted)]">
+              Workshop mini-games, global Almanac winter customs, and a
+              keepsake Card Studio running locally in your browser.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[var(--np-gold)]">
+            <h2 className="font-sans text-[14px] font-bold text-[var(--ink)]">
               Wonderland Stations
             </h2>
             <ul className="mt-4 space-y-2.5">
@@ -33,7 +26,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-[var(--np-snow-muted)] transition-colors hover:text-[var(--np-gold)]"
+                    className="inline-flex min-h-11 items-center text-[14px] text-[var(--muted)] transition-[color] duration-150 hover:text-[var(--ink)]"
                   >
                     {item.label}
                   </Link>
@@ -42,7 +35,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/experiences"
-                  className="text-sm text-[var(--np-snow-muted)] transition-colors hover:text-[var(--np-gold)]"
+                  className="inline-flex min-h-11 items-center text-[14px] text-[var(--muted)] transition-[color] duration-150 hover:text-[var(--ink)]"
                 >
                   All Experiences
                 </Link>
@@ -51,23 +44,23 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-4">
-            <h2 className="font-mono text-xs uppercase tracking-widest text-[var(--np-gold)]">
+            <h2 className="font-sans text-[14px] font-bold text-[var(--ink)]">
               Local-First Promise
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--np-snow-muted)]">
+            <p className="mt-4 text-[14px] leading-[1.55] text-[var(--muted)]">
               No user accounts, no cloud wish transmission, and no fake checkout.
               Good deeds, arcade high scores, saved wishes, postcards, and card
               drafts remain privately on your device.
             </p>
-            <p className="mt-4 font-mono text-xs text-[var(--np-evergreen-bright)]">
-              66°33&apos;N · North Pole Midnight &amp; Almanac Parchment
+            <p className="mt-4 text-[14px] text-[var(--muted)]">
+              66°33&apos;N, Workshop Open
             </p>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--np-snow-muted)] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--line)] pt-6 text-[14px] text-[var(--muted)] sm:flex-row sm:items-center">
           <p>© 2026 Winter Wonder Atlas. Crafted for warm winter nights.</p>
-          <p>Target milestone: December 25, 2026 · Local timezones respected</p>
+          <p>Target milestone: December 25, 2026, local timezones respected</p>
         </div>
       </div>
     </footer>

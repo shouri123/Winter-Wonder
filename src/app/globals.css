@@ -2,31 +2,42 @@
 @import "../styles/tokens.css";
 
 @theme inline {
-  --font-display: var(--font-fjord-one), var(--font-instrument-serif), Georgia, serif;
-  --font-editorial: var(--font-instrument-serif), Georgia, serif;
-  --font-body: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sofia-condensed), "Sofia Sans Extra Condensed", sans-serif;
+  --font-editorial: var(--font-sofia-condensed), "Sofia Sans Extra Condensed", sans-serif;
+  --font-body: var(--font-sofia), "Sofia Sans", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--np-midnight);
-  color: var(--np-snow);
+  background-color: var(--ground);
+  color: var(--ink);
 }
 
 body {
-  background-color: var(--color-canvas);
-  color: var(--color-text);
+  background-color: var(--ground);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--type-body);
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--np-gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--accent);
 }
 
 .prose-measure {
@@ -40,6 +51,64 @@ body {
   padding-inline: var(--page-gutter);
 }
 
+/* Primary action button: accent fill only, no colored shadow */
+.np-btn-accent {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border-radius: var(--radius);
+  transition:
+    background-color 160ms var(--ease-enter),
+    transform 140ms var(--ease-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .np-btn-accent:hover {
+    background-color: #89181b;
+  }
+}
+
+.np-btn-accent:active {
+  transform: scale(0.97);
+}
+
+/* Ghost/bordered interactive control */
+.np-btn-outline {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background-color: transparent;
+  transition:
+    border-color 160ms var(--ease-enter),
+    background-color 160ms var(--ease-enter),
+    transform 140ms var(--ease-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .np-btn-outline:hover {
+    border-color: var(--ink);
+  }
+}
+
+.np-btn-outline:active {
+  transform: scale(0.97);
+}
+
+/* Single first-screen entry motion */
+@keyframes first-screen-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.first-screen-idea {
+  animation: first-screen-enter 240ms var(--ease-enter) both;
+}
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -48,39 +117,27 @@ body {
   scrollbar-width: none;
 }
 
-/* Tactile Airmail Candy-Stripe Border for North Pole Letter */
-.airmail-frame {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    #a41e22 0px,
-    #a41e22 10px,
-    #fafbf8 10px,
-    #fafbf8 20px,
-    #1a4331 20px,
-    #1a4331 30px,
-    #fafbf8 30px,
-    #fafbf8 40px
-  );
-  padding: 5px;
-}
-
-/* Subtle snow cap pill button highlight */
-.snow-cta {
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.45),
-    0 10px 26px -6px rgba(164, 30, 34, 0.55);
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
+  .first-screen-idea {
+    animation-name: first-screen-fade;
+  }
+
+  @keyframes first-screen-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -89,10 +146,12 @@ html[data-reduced-motion="true"] {
   scroll-behavior: auto;
 }
 
+html[data-reduced-motion="true"] .first-screen-idea {
+  animation-name: first-screen-fade;
+}
+
 html[data-reduced-motion="true"] *,
 html[data-reduced-motion="true"] *::before,
 html[data-reduced-motion="true"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
