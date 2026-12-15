@@ -2,24 +2,24 @@
 @import "../styles/tokens.css";
 
 @theme inline {
-  --font-display: var(--font-sofia-condensed), "Sofia Sans Extra Condensed", sans-serif;
-  --font-editorial: var(--font-sofia-condensed), "Sofia Sans Extra Condensed", sans-serif;
-  --font-body: var(--font-sofia), "Sofia Sans", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-editorial: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-body: var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--ground);
-  color: var(--ink);
+  background-color: var(--color-page);
+  color: var(--color-ink);
 }
 
 body {
-  background-color: var(--ground);
-  color: var(--ink);
+  background-color: var(--color-page);
+  color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--type-body);
-  line-height: 1.55;
+  line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
@@ -28,16 +28,15 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: 0;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--color-red);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--accent);
 }
 
 .prose-measure {
@@ -51,62 +50,85 @@ h3 {
   padding-inline: var(--page-gutter);
 }
 
-/* Primary action button: accent fill only, no colored shadow */
-.np-btn-accent {
-  background-color: var(--accent);
-  color: var(--on-accent);
-  border-radius: var(--radius);
+/* Primary Christmas Red Button */
+.btn-wonder-primary {
+  background-color: var(--color-red);
+  color: #ffffff;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 20px -8px rgba(198, 40, 40, 0.42);
   transition:
-    background-color 160ms var(--ease-enter),
-    transform 140ms var(--ease-enter);
+    background-color 180ms var(--ease-enter),
+    transform 150ms var(--ease-enter),
+    box-shadow 180ms var(--ease-enter);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .np-btn-accent:hover {
-    background-color: #89181b;
+  .btn-wonder-primary:hover {
+    background-color: var(--color-red-deep);
+    transform: translateY(-1px);
   }
 }
 
-.np-btn-accent:active {
+.btn-wonder-primary:active {
   transform: scale(0.97);
 }
 
-/* Ghost/bordered interactive control */
-.np-btn-outline {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--ink);
-  background-color: transparent;
+/* Evergreen Secondary / Outline Control */
+.btn-wonder-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-green);
+  border: 1.5px solid var(--color-green);
+  border-radius: var(--radius-pill);
   transition:
-    border-color 160ms var(--ease-enter),
-    background-color 160ms var(--ease-enter),
-    transform 140ms var(--ease-enter);
+    background-color 180ms var(--ease-enter),
+    color 180ms var(--ease-enter),
+    transform 150ms var(--ease-enter);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .np-btn-outline:hover {
-    border-color: var(--ink);
+  .btn-wonder-secondary:hover {
+    background-color: var(--color-green);
+    color: #ffffff;
   }
 }
 
-.np-btn-outline:active {
+.btn-wonder-secondary:active {
   transform: scale(0.97);
 }
 
-/* Single first-screen entry motion */
-@keyframes first-screen-enter {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+.wonder-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 220ms var(--ease-enter),
+    box-shadow 220ms var(--ease-enter),
+    border-color 220ms var(--ease-enter);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wonder-card-interactive:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--color-border-strong);
   }
 }
 
-.first-screen-idea {
-  animation: first-screen-enter 240ms var(--ease-enter) both;
+/* Warm Christmas Stationery Trim */
+.stationery-trim {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #c62828 0px,
+    #c62828 10px,
+    #fffefa 10px,
+    #fffefa 20px,
+    #145334 20px,
+    #145334 30px,
+    #fffefa 30px,
+    #fffefa 40px
+  );
+  padding: 6px;
 }
 
 .scrollbar-hide::-webkit-scrollbar {
@@ -122,22 +144,11 @@ h3 {
     scroll-behavior: auto;
   }
 
-  .first-screen-idea {
-    animation-name: first-screen-fade;
-  }
-
-  @keyframes first-screen-fade {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
-
   *,
   *::before,
   *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
@@ -146,12 +157,10 @@ html[data-reduced-motion="true"] {
   scroll-behavior: auto;
 }
 
-html[data-reduced-motion="true"] .first-screen-idea {
-  animation-name: first-screen-fade;
-}
-
 html[data-reduced-motion="true"] *,
 html[data-reduced-motion="true"] *::before,
 html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }

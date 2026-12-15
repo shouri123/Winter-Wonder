@@ -94,7 +94,7 @@ export function Dialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-black/75"
+        className="fixed inset-0 bg-[#181818]/45 backdrop-blur-[2px]"
         aria-hidden="true"
         onClick={onClose}
       />
@@ -105,18 +105,18 @@ export function Dialog({
         aria-labelledby={titleId}
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
-        className={`relative z-10 max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto rounded-[4px] border border-[var(--line)] bg-[var(--ground)] p-6 text-[var(--ink)] shadow-xl md:p-8`}
+        className={`relative z-10 max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 text-[var(--color-ink)] shadow-2xl md:p-8`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--color-border)] pb-4">
           <div>
             <h2
               id={titleId}
-              className="font-display text-3xl font-extrabold leading-[0.95] text-[var(--ink)] md:text-4xl"
+              className="font-display text-3xl leading-tight text-[var(--color-green)] md:text-4xl"
             >
               {title}
             </h2>
             {description ? (
-              <p id={descId} className="mt-2 text-[14px] text-[var(--muted)]">
+              <p id={descId} className="mt-1.5 text-sm text-[var(--color-muted)]">
                 {description}
               </p>
             ) : null}
@@ -125,7 +125,7 @@ export function Dialog({
             type="button"
             onClick={onClose}
             aria-label={`Close ${title}`}
-            className="np-btn-outline inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center"
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] text-[var(--color-ink)] transition-colors hover:border-[var(--color-red)] hover:text-[var(--color-red)]"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

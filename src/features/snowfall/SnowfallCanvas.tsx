@@ -26,9 +26,9 @@ function createFlakeTexture(): THREE.CanvasTexture | null {
   if (!ctx) return null;
 
   const grad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-  grad.addColorStop(0, "rgba(250, 251, 248, 0.95)");
-  grad.addColorStop(0.45, "rgba(242, 190, 106, 0.35)");
-  grad.addColorStop(1, "rgba(10, 19, 36, 0)");
+  grad.addColorStop(0, "rgba(180, 200, 218, 0.85)");
+  grad.addColorStop(0.5, "rgba(217, 164, 65, 0.3)");
+  grad.addColorStop(1, "rgba(255, 254, 250, 0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 32, 32);
 
@@ -77,20 +77,20 @@ export function SnowfallCanvas() {
       renderer.setSize(window.innerWidth, window.innerHeight);
       container.appendChild(renderer.domElement);
 
-      const particleCount = window.innerWidth < 768 ? 300 : 700;
+      const particleCount = window.innerWidth < 768 ? 140 : 280;
       const positions = new Float32Array(particleCount * 3);
       const colors = new Float32Array(particleCount * 3);
       const speeds = new Float32Array(particleCount);
 
-      const snowColor = new THREE.Color(0xdae2fa);
-      const goldColor = new THREE.Color(0xf2be6a);
+      const snowColor = new THREE.Color(0x9eb7cf);
+      const goldColor = new THREE.Color(0xd9a441);
 
       for (let i = 0; i < particleCount; i += 1) {
         const idx = i * 3;
         positions[idx] = (Math.random() - 0.5) * 260;
         positions[idx + 1] = (Math.random() - 0.5) * 220;
         positions[idx + 2] = (Math.random() - 0.5) * 200;
-        speeds[i] = Math.random() * 0.14 + 0.05;
+        speeds[i] = Math.random() * 0.11 + 0.04;
 
         const c = i % 7 === 0 ? goldColor : snowColor;
         colors[idx] = c.r;
@@ -107,12 +107,12 @@ export function SnowfallCanvas() {
 
       texture = createFlakeTexture();
       material = new THREE.PointsMaterial({
-        size: 1.15,
+        size: 1.05,
         map: texture ?? undefined,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.45,
         vertexColors: true,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         depthWrite: false,
       });
 

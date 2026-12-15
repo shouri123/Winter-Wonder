@@ -4,9 +4,10 @@ export interface NavLinkItem {
 }
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { label: "Home", href: "/#home" },
-  { label: "Traditions", href: "/#almanac" },
-  { label: "Mini-Games", href: "/#arcade" },
-  { label: "Share & Map", href: "/#memories" },
-  { label: "Card Studio", href: "/experiences/card-studio" },
+  { label: "Home", href: "/" },
+  { label: "Santa's Village", href: "/village" },
+  { label: "Wish List", href: "/wish-list" },
+  { label: "Good Deeds", href: "/good-deeds" },
+  { label: "Letters", href: "/letters" },
+  { label: "About", href: "/about" },
 ];

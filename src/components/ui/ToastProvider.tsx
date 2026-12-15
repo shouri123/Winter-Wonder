@@ -78,21 +78,21 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toast ? (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-start gap-3 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] px-4 py-3 text-[var(--ink)] shadow-xl"
+            className="pointer-events-auto flex items-start gap-3 rounded-[var(--radius-card)] border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-4 py-3 text-[var(--color-ink)] shadow-xl"
           >
-            <span className="mt-0.5 shrink-0 text-[var(--ink)]" aria-hidden="true">
+            <span className="mt-0.5 shrink-0" aria-hidden="true">
               {toast.tone === "success" ? (
-                <CheckCircle2 className="h-5 w-5" />
+                <CheckCircle2 className="h-5 w-5 text-[var(--color-green)]" />
               ) : toast.tone === "error" ? (
                 <AlertCircle className="h-5 w-5 text-[var(--color-danger)]" />
               ) : (
-                <Info className="h-5 w-5 text-[var(--muted)]" />
+                <Info className="h-5 w-5 text-[var(--color-gold)]" />
               )}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[14px] font-semibold leading-snug">{toast.title}</p>
+              <p className="text-sm font-semibold leading-snug">{toast.title}</p>
               {toast.message ? (
-                <p className="mt-0.5 text-[14px] text-[var(--muted)]">
+                <p className="mt-0.5 text-xs text-[var(--color-muted)]">
                   {toast.message}
                 </p>
               ) : null}

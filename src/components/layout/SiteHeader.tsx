@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, Snowflake, TreePine, X } from "lucide-react";
 import { NAV_LINKS } from "@/components/layout/navLinks";
 import { AudioController } from "@/features/audio/AudioController";
 import { useMotionPreferences } from "@/lib/preferences";
@@ -54,37 +54,47 @@ export function SiteHeader() {
     return undefined;
   }, [menuOpen]);
 
+  const checkActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
   return (
     <header
-      className={`sticky top-0 z-40 border-b border-[var(--line)] transition-[background-color] duration-150 ${
-        scrolled || pathname !== "/"
-          ? "bg-[var(--ground)]/95 backdrop-blur-md"
-          : "bg-[var(--ground)]/90 backdrop-blur-md"
+      className={`sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-md transition-shadow duration-200 ${
+        scrolled ? "shadow-[var(--shadow-soft)]" : ""
       }`}
     >
-      <div className="atlas-container flex h-16 items-center justify-between gap-4">
+      <div className="atlas-container flex h-16 items-center justify-between gap-3 md:h-20">
         <Link
           href="/"
-          className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap font-display text-2xl font-extrabold leading-none text-[var(--ink)]"
+          className="inline-flex min-h-11 shrink-0 items-center gap-2.5 text-[var(--color-green)]"
         >
-          North Pole
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-red)] text-white">
+            <TreePine className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="whitespace-nowrap font-display text-2xl text-[var(--color-green)] sm:text-[26px]">
+              North Pole
+            </span>
+            <span className="hidden text-[11px] font-medium text-[var(--color-muted)] sm:block">
+              Christmas Wonderland
+            </span>
+          </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
           {NAV_LINKS.map((item) => {
-            const isActive =
-              item.href === "/experiences/card-studio"
-                ? pathname.startsWith("/experiences")
-                : pathname === "/" && item.href === "/#home";
+            const isActive = checkActive(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center border-b-2 text-sm font-semibold transition-[color] duration-150 ${
+                className={`inline-flex min-h-11 items-center border-b-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? "border-[var(--accent)] text-[var(--ink)]"
-                    : "border-transparent text-[var(--muted)] hover:text-[var(--ink)]"
+                    ? "border-[var(--color-red)] text-[var(--color-red)]"
+                    : "border-transparent text-[var(--color-ink)] hover:text-[var(--color-green)]"
                 }`}
               >
                 {item.label}
@@ -106,20 +116,22 @@ export function SiteHeader() {
                 ? "Pause ambient snowfall"
                 : "Enable ambient snowfall"
             }
-            className={`np-btn-outline hidden min-h-11 items-center justify-center px-3.5 text-sm font-semibold sm:inline-flex ${
-              snowEnabled ? "text-[var(--ink)]" : "text-[var(--muted)]"
+            className={`hidden min-h-11 min-w-11 items-center justify-center rounded-full border px-3 text-sm transition-colors sm:inline-flex ${
+              snowEnabled
+                ? "border-[var(--color-green)] bg-[var(--color-green-soft)] text-[var(--color-green)]"
+                : "border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-muted)] hover:border-[var(--color-green)]"
             } disabled:cursor-not-allowed disabled:opacity-50`}
           >
-            {snowEnabled ? "Snow On" : "Snow Off"}
+            <Snowflake className="h-4 w-4" aria-hidden="true" />
           </button>
 
           <AudioController />
 
           <Link
-            href="/experiences/card-studio"
-            className="np-btn-outline hidden min-h-11 items-center px-3.5 text-sm font-semibold sm:inline-flex"
+            href="/track-santa"
+            className="btn-wonder-primary hidden min-h-11 items-center px-5 text-sm font-semibold sm:inline-flex"
           >
-            Create a Card
+            Track Santa
           </Link>
 
           <button
@@ -129,7 +141,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="np-btn-outline inline-flex min-h-11 min-w-11 items-center justify-center lg:hidden"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-ink)] lg:hidden"
           >
             {menuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -147,40 +159,54 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 flex flex-col bg-[var(--ground)] px-6 py-6 text-[var(--ink)] lg:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-[var(--color-page)] px-6 py-6 text-[var(--color-ink)] lg:hidden"
         >
-          <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
-            <span className="font-display text-2xl font-extrabold text-[var(--ink)]">
+          <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
+            <span className="font-display text-2xl text-[var(--color-green)]">
               North Pole
             </span>
             <button
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Close navigation menu"
-              className="np-btn-outline inline-flex min-h-11 min-w-11 items-center justify-center"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-ink)]"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
           <nav aria-label="Mobile primary" className="mt-6 flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="flex min-h-12 items-center border-b border-[var(--line)] font-display text-3xl font-extrabold text-[var(--ink)] transition-[color] duration-150 hover:text-[var(--muted)]"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const isActive = checkActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`flex min-h-12 items-center border-b border-[var(--color-border)] px-2 font-display text-3xl ${
+                    isActive
+                      ? "text-[var(--color-red)]"
+                      : "text-[var(--color-green)] hover:text-[var(--color-red)]"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
-          <div className="mt-auto border-t border-[var(--line)] pt-6">
+          <div className="mt-auto space-y-3 border-t border-[var(--color-border)] pt-6">
+            <Link
+              href="/track-santa"
+              onClick={() => setMenuOpen(false)}
+              className="btn-wonder-primary flex min-h-12 w-full items-center justify-center px-5 text-sm font-semibold"
+            >
+              Track Santa
+            </Link>
             <Link
               href="/experiences/card-studio"
               onClick={() => setMenuOpen(false)}
-              className="np-btn-accent flex min-h-12 w-full items-center justify-center px-5 text-sm font-semibold"
+              className="btn-wonder-secondary flex min-h-12 w-full items-center justify-center px-5 text-sm font-semibold"
             >
-              Create a Card
+              Card Studio
             </Link>
           </div>
         </div>
