@@ -107,7 +107,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-11 items-center whitespace-nowrap border-b-2 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap border-b-2 px-1.5 text-sm font-medium transition-colors ${
                   isActive
                     ? "border-[var(--color-red)] text-[var(--color-red)]"
                     : "border-transparent text-[var(--color-ink)] hover:text-[var(--color-green)]"

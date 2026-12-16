@@ -86,6 +86,36 @@ describe("White-First Wonderland inner destinations", () => {
     expect(stored.unlockedBadges).toContain("golden-bell");
   });
 
+  it("VillageExperience directory Visit links meet 44x44 touch target classes and checklist collects presents", async () => {
+    const user = userEvent.setup();
+    render(
+      <ToastProvider>
+        <WonderlandProgressProvider>
+          <VillageExperience />
+        </WonderlandProgressProvider>
+      </ToastProvider>
+    );
+
+    const directoryVisitLinks = screen.getAllByRole("link", { name: /^visit$/i });
+    expect(directoryVisitLinks).toHaveLength(7);
+    for (const link of directoryVisitLinks) {
+      expect(link).toHaveClass("min-h-11", "min-w-11");
+    }
+
+    const checklistButtons = screen.getAllByRole("button", {
+      name: /collect .* in challenge checklist/i,
+    });
+    expect(checklistButtons).toHaveLength(5);
+    await user.click(checklistButtons[0]);
+
+    expect(
+      screen.getByRole("button", {
+        name: /found .* in challenge checklist/i,
+      })
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByText(/1 \/ 5 hidden presents found/i)).toBeInTheDocument();
+  });
+
   it("WishListManager adds, filters, edits, and deletes items with localStorage", async () => {
     const user = userEvent.setup();
     render(

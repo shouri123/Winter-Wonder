@@ -343,4 +343,59 @@ describe("Christmas Games Arcade (/arcade)", () => {
       "game-delivery-mission"
     );
   });
+
+  it("awards +40 XP once for DeliveryMissionGame and saves replay scores without farming XP", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({
+      advanceTimers: vi.advanceTimersByTime,
+    });
+
+    renderWithProviders(<DeliveryMissionGame />);
+
+    // Run 1: deliver a gift over the first chimney
+    await user.click(screen.getByRole("button", { name: /start mission/i }));
+    await act(async () => {
+      vi.advanceTimersByTime(800);
+    });
+    await user.click(screen.getByRole("button", { name: /drop present/i }));
+    await act(async () => {
+      vi.advanceTimersByTime(700);
+    });
+
+    expect(Number(screen.getByTestId("delivery-gifts").textContent)).toBeGreaterThanOrEqual(1);
+    await user.click(screen.getByRole("button", { name: /finish run/i }));
+
+    expect(screen.getByText(/\(\+40 XP\)/i)).toBeInTheDocument();
+
+    const afterFirstRun = JSON.parse(
+      window.localStorage.getItem(EXPLORER_PROGRESS_STORAGE_KEY) ?? "{}"
+    ) as { xp?: number; deliveryBestScore?: number; completedActivities?: string[] };
+    expect(afterFirstRun.xp).toBe(40);
+    expect(afterFirstRun.deliveryBestScore).toBeGreaterThanOrEqual(25);
+    expect(afterFirstRun.completedActivities).toContain("game-delivery-mission");
+
+    // Run 2 (replay): deliver a gift again and confirm XP stays at 40
+    await user.click(screen.getByRole("button", { name: /play again/i }));
+    await act(async () => {
+      vi.advanceTimersByTime(800);
+    });
+    await user.click(screen.getByRole("button", { name: /drop present/i }));
+    await act(async () => {
+      vi.advanceTimersByTime(700);
+    });
+
+    expect(Number(screen.getByTestId("delivery-gifts").textContent)).toBeGreaterThanOrEqual(1);
+    await user.click(screen.getByRole("button", { name: /finish run/i }));
+
+    expect(
+      screen.getByText(/mission complete — replay score saved/i)
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/\(\+40 XP\)/i)).not.toBeInTheDocument();
+
+    const afterReplay = JSON.parse(
+      window.localStorage.getItem(EXPLORER_PROGRESS_STORAGE_KEY) ?? "{}"
+    ) as { xp?: number; deliveryBestScore?: number };
+    expect(afterReplay.xp).toBe(40);
+    expect(afterReplay.deliveryBestScore).toBeGreaterThanOrEqual(25);
+  });
 });

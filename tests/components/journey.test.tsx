@@ -175,4 +175,30 @@ describe("JourneyExperience & Header XP Pill", () => {
     });
     expect(mobileJourneyPill).toHaveAttribute("href", "/journey");
   });
+
+  it("marks all 7 Wonderland stations as Visited (7 / 7) from real activity IDs and progress state", () => {
+    window.localStorage.setItem(
+      EXPLORER_PROGRESS_STORAGE_KEY,
+      JSON.stringify({
+        ...createDefaultProgress(),
+        completedActivities: [
+          "visit-village",
+          "trivia-pass",
+          "card-design",
+          "add-wish-item",
+          "write-letter",
+        ],
+        exploredEras: ["4th-century"],
+        visitedCountries: ["germany"],
+      })
+    );
+
+    renderJourney();
+
+    expect(screen.getByText(/7\s*\/\s*7/)).toBeInTheDocument();
+    expect(screen.getAllByText("Visited")).toHaveLength(
+      WONDERLAND_STATIONS.length
+    );
+    expect(screen.queryByText(/ready to explore/i)).not.toBeInTheDocument();
+  });
 });

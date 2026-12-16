@@ -42,7 +42,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-11 items-center text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
+                    className="inline-flex min-h-11 min-w-11 items-center pr-2 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
                   >
                     {item.label}
                   </Link>
@@ -60,7 +60,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-11 items-center text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
+                    className="inline-flex min-h-11 min-w-11 items-center pr-2 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
                   >
                     {item.label}
                   </Link>

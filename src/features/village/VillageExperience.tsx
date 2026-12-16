@@ -486,7 +486,7 @@ export function VillageExperience() {
                     <Link
                       href={loc.actionHref}
                       onClick={handleVisitActivity}
-                      className="ml-auto inline-flex min-h-11 items-center text-xs font-semibold text-[var(--color-red)] hover:underline"
+                      className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-xs font-semibold text-[var(--color-red)] hover:underline"
                     >
                       Visit
                     </Link>

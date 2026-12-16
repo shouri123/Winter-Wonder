@@ -58,12 +58,17 @@ function isStationVisited(
 
   switch (stationId) {
     case "village":
-      return progress.villagePresentsFound.length > 0;
+      return (
+        progress.villagePresentsFound.length > 0 ||
+        progress.completedActivities.includes("visit-village")
+      );
     case "arcade":
       return (
         progress.deliveryBestScore > 0 ||
         progress.mysteryChapterSolved > 0 ||
-        progress.completedActivities.some((id) => id.startsWith("game-"))
+        progress.completedActivities.some(
+          (id) => id.startsWith("game-") || id === "trivia-pass"
+        )
       );
     case "history":
       return progress.exploredEras.length > 0;
@@ -76,6 +81,10 @@ function isStationVisited(
           (id) => id.startsWith("card") || id.startsWith("snow-globe")
         )
       );
+    case "wish-list":
+      return progress.completedActivities.includes("add-wish-item");
+    case "letters":
+      return progress.completedActivities.includes("write-letter");
     default:
       return false;
   }

@@ -266,6 +266,15 @@ export function DeliveryMissionGame() {
   const { isPlaying } = useAudio();
 
   const [status, setStatus] = useState<MissionStatus>("idle");
+  const [lastRunSummary, setLastRunSummary] = useState<{
+    firstCompletion: boolean;
+    totalXpAwarded: number;
+    newlyUnlockedBadges: string[];
+  }>({
+    firstCompletion: false,
+    totalXpAwarded: 0,
+    newlyUnlockedBadges: [],
+  });
   const [hud, setHud] = useState({
     lane: 1 as AltitudeLane,
     score: 0,
@@ -335,11 +344,22 @@ export function DeliveryMissionGame() {
     setStatus("ended");
 
     const sim = simRef.current;
-    const deliveryXp = sim.giftsDelivered > 0 ? 40 : 0;
-    recordDeliveryScore(sim.score, sim.giftsDelivered, deliveryXp);
-    if (sim.giftsDelivered > 0) {
-      completeActivity("game-delivery-mission", 15);
-    }
+    const scoreResult = recordDeliveryScore(sim.score, sim.giftsDelivered, 0);
+    const activityResult =
+      sim.giftsDelivered > 0
+        ? completeActivity("game-delivery-mission", 40)
+        : { next: scoreResult.next, addedXp: 0, newlyUnlocked: [] };
+
+    const newlyUnlockedBadges = [
+      ...scoreResult.newlyUnlocked.map((badge) => badge.title),
+      ...activityResult.newlyUnlocked.map((badge) => badge.title),
+    ];
+
+    setLastRunSummary({
+      firstCompletion: activityResult.addedXp > 0,
+      totalXpAwarded: scoreResult.addedXp + activityResult.addedXp,
+      newlyUnlockedBadges,
+    });
     syncHudFromSim();
   }, [completeActivity, recordDeliveryScore, syncHudFromSim]);
 
@@ -349,6 +369,11 @@ export function DeliveryMissionGame() {
     simRef.current = createInitialSimulation();
     statusRef.current = "playing";
     setStatus("playing");
+    setLastRunSummary({
+      firstCompletion: false,
+      totalXpAwarded: 0,
+      newlyUnlockedBadges: [],
+    });
     syncHudFromSim();
   }, [syncHudFromSim]);
 
@@ -732,7 +757,12 @@ export function DeliveryMissionGame() {
                     <strong className="font-mono tabular-nums">
                       {hud.score} pts
                     </strong>{" "}
-                    (+40 XP).{" "}
+                    {lastRunSummary.firstCompletion
+                      ? "(+40 XP)."
+                      : "— Mission complete — replay score saved."}{" "}
+                    {lastRunSummary.newlyUnlockedBadges.length > 0
+                      ? `Badge unlocked: ${lastRunSummary.newlyUnlockedBadges.join(" & ")} (+${lastRunSummary.totalXpAwarded} total XP earned). `
+                      : null}
                     {hud.giftsDelivered < 8
                       ? `Deliver ${8 - hud.giftsDelivered} more in a single run to unlock Santa's Helper.`
                       : "Your sleigh run has been recorded in My Christmas Journey."}
