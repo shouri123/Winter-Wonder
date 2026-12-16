@@ -125,10 +125,13 @@ function readThemePalette() {
   };
 }
 
+type ThemePalette = ReturnType<typeof readThemePalette>;
+
 function drawMissionCanvas(
   canvas: HTMLCanvasElement | null,
   sim: SimulationState,
-  status: MissionStatus
+  status: MissionStatus,
+  palette: ThemePalette
 ): void {
   if (!canvas) return;
   let ctx: CanvasRenderingContext2D | null = null;
@@ -141,7 +144,6 @@ function drawMissionCanvas(
 
   const width = canvas.width;
   const height = canvas.height;
-  const palette = readThemePalette();
 
   ctx.clearRect(0, 0, width, height);
 
@@ -277,6 +279,7 @@ export function DeliveryMissionGame() {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const canvasUnsupportedRef = useRef(false);
+  const paletteRef = useRef<ThemePalette | null>(null);
   const simRef = useRef<SimulationState>(createInitialSimulation());
   const statusRef = useRef<MissionStatus>("idle");
   const endedHandledRef = useRef(false);
@@ -300,7 +303,15 @@ export function DeliveryMissionGame() {
       canvasUnsupportedRef.current = true;
       return;
     }
-    drawMissionCanvas(canvas, simRef.current, statusRef.current);
+    if (!paletteRef.current) {
+      paletteRef.current = readThemePalette();
+    }
+    drawMissionCanvas(
+      canvas,
+      simRef.current,
+      statusRef.current,
+      paletteRef.current
+    );
   }, []);
 
   const syncHudFromSim = useCallback(() => {
@@ -324,7 +335,8 @@ export function DeliveryMissionGame() {
     setStatus("ended");
 
     const sim = simRef.current;
-    recordDeliveryScore(sim.score, sim.giftsDelivered, 40);
+    const deliveryXp = sim.giftsDelivered > 0 ? 40 : 0;
+    recordDeliveryScore(sim.score, sim.giftsDelivered, deliveryXp);
     if (sim.giftsDelivered > 0) {
       completeActivity("game-delivery-mission", 15);
     }
@@ -333,6 +345,7 @@ export function DeliveryMissionGame() {
 
   const startMission = useCallback(() => {
     endedHandledRef.current = false;
+    paletteRef.current = readThemePalette();
     simRef.current = createInitialSimulation();
     statusRef.current = "playing";
     setStatus("playing");
@@ -708,14 +721,23 @@ export function DeliveryMissionGame() {
                 </span>
               </p>
               <p className="text-sm text-[var(--color-ink)]">
-                Delivered <strong>{hud.giftsDelivered}</strong> gift(s) for{" "}
-                <strong className="font-mono tabular-nums">
-                  {hud.score} pts
-                </strong>
-                .{" "}
-                {hud.giftsDelivered < 8
-                  ? `Deliver ${8 - hud.giftsDelivered} more in a single run to unlock Santa's Helper.`
-                  : "Your sleigh run has been recorded in My Christmas Journey."}
+                {hud.giftsDelivered === 0 ? (
+                  <>
+                    No gifts were delivered on this run (0 XP awarded). Fly
+                    again and drop presents over glowing chimneys.
+                  </>
+                ) : (
+                  <>
+                    Delivered <strong>{hud.giftsDelivered}</strong> gift(s) for{" "}
+                    <strong className="font-mono tabular-nums">
+                      {hud.score} pts
+                    </strong>{" "}
+                    (+40 XP).{" "}
+                    {hud.giftsDelivered < 8
+                      ? `Deliver ${8 - hud.giftsDelivered} more in a single run to unlock Santa's Helper.`
+                      : "Your sleigh run has been recorded in My Christmas Journey."}
+                  </>
+                )}
               </p>
             </div>
             <button

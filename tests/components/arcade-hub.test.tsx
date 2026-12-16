@@ -325,4 +325,22 @@ describe("Christmas Games Arcade (/arcade)", () => {
     renderWithProviders(<DeliveryMissionGame />);
     expect(screen.getByText(/calm step mode/i)).toBeInTheDocument();
   });
+
+  it("awards 0 XP when DeliveryMissionGame finishes early with 0 gifts delivered", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<DeliveryMissionGame />);
+
+    await user.click(screen.getByRole("button", { name: /start mission/i }));
+    await user.click(screen.getByRole("button", { name: /finish run/i }));
+
+    expect(screen.getByText(/0 xp awarded/i)).toBeInTheDocument();
+
+    const stored = JSON.parse(
+      window.localStorage.getItem(EXPLORER_PROGRESS_STORAGE_KEY) ?? "{}"
+    ) as { xp?: number; completedActivities?: string[] };
+    expect(stored.xp ?? 0).toBe(0);
+    expect(stored.completedActivities ?? []).not.toContain(
+      "game-delivery-mission"
+    );
+  });
 });
