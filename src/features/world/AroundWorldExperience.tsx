@@ -262,18 +262,24 @@ export function AroundWorldExperience() {
               </div>
             </div>
 
-            <div className="relative mx-auto aspect-[2/1] w-full overflow-hidden rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[#FFF8ED]">
+            <div className="relative mx-auto aspect-[2/1] w-full overflow-hidden rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-surface-warm)]">
               <svg
                 viewBox="0 0 1000 500"
                 className="h-full w-full"
                 aria-hidden="true"
               >
                 {/* Warm Ivory Ocean Backdrop */}
-                <rect x="0" y="0" width="1000" height="500" fill="#FFF8ED" />
+                <rect
+                  x="0"
+                  y="0"
+                  width="1000"
+                  height="500"
+                  fill="var(--color-surface-warm)"
+                />
 
                 {/* Graticule Lines */}
                 <g
-                  stroke="#D9A441"
+                  stroke="var(--color-gold)"
                   strokeOpacity="0.28"
                   strokeWidth="1"
                   strokeDasharray="4 6"
@@ -289,8 +295,8 @@ export function AroundWorldExperience() {
 
                 {/* Stylized Vector Continents (Soft Sage Fill + Evergreen Stroke) */}
                 <g
-                  fill="#EAF3EC"
-                  stroke="#145334"
+                  fill="var(--color-green-soft)"
+                  stroke="var(--color-green)"
                   strokeWidth="1.5"
                   strokeLinejoin="round"
                 >
@@ -334,7 +340,7 @@ export function AroundWorldExperience() {
                 <path
                   d={TRAVEL_ARC_PATH}
                   fill="none"
-                  stroke="#D9A441"
+                  stroke="var(--color-gold)"
                   strokeWidth="2"
                   strokeDasharray="6 5"
                   strokeOpacity="0.8"
@@ -346,14 +352,14 @@ export function AroundWorldExperience() {
                     cx="0"
                     cy="0"
                     r="22"
-                    fill="#FFF8ED"
-                    stroke="#145334"
+                    fill="var(--color-surface-warm)"
+                    stroke="var(--color-green)"
                     strokeWidth="1.2"
                   />
-                  <polygon points="0,-16 4,-4 -4,-4" fill="#C62828" />
-                  <polygon points="0,16 4,4 -4,4" fill="#145334" />
-                  <polygon points="-16,0 -4,4 -4,-4" fill="#D9A441" />
-                  <polygon points="16,0 4,4 4,-4" fill="#D9A441" />
+                  <polygon points="0,-16 4,-4 -4,-4" fill="var(--color-red)" />
+                  <polygon points="0,16 4,4 -4,4" fill="var(--color-green)" />
+                  <polygon points="-16,0 -4,4 -4,-4" fill="var(--color-gold)" />
+                  <polygon points="16,0 4,4 4,-4" fill="var(--color-gold)" />
                 </g>
               </svg>
 
@@ -379,10 +385,10 @@ export function AroundWorldExperience() {
                     <span
                       className={`inline-flex h-8 w-8 items-center justify-center rounded-full border-2 shadow-sm ${transitionClass} ${
                         isSelected
-                          ? "scale-110 border-[#FFFFFF] bg-[#C62828] text-[#FFFFFF]"
+                          ? "scale-110 border-[var(--color-surface)] bg-[var(--color-red)] text-[var(--on-accent)]"
                           : isStamped
-                            ? "border-[#D9A441] bg-[#145334] text-[#FFFFFF]"
-                            : "border-[#145334] bg-[#FFFFFF] text-[#C62828] group-hover:scale-105 group-hover:bg-[#FFF8ED]"
+                            ? "border-[var(--color-gold)] bg-[var(--color-green)] text-[var(--color-accent-ink)]"
+                            : "border-[var(--color-green)] bg-[var(--color-surface)] text-[var(--color-red)] group-hover:scale-105 group-hover:bg-[var(--color-surface-warm)]"
                       }`}
                     >
                       {isStamped && !isSelected ? (
@@ -397,8 +403,8 @@ export function AroundWorldExperience() {
                         labelAbove ? "-top-5" : "-bottom-5"
                       } ${
                         isSelected
-                          ? "border-[#C62828] bg-[#C62828] text-[#FFFFFF]"
-                          : "border-[#D8cfc0] bg-[#FFFFFF]/95 text-[#181818]"
+                          ? "border-[var(--color-red)] bg-[var(--color-red)] text-[var(--on-accent)]"
+                          : "border-[var(--color-border-strong)] bg-[var(--color-surface)]/95 text-[var(--color-ink)]"
                       }`}
                     >
                       {country.name}
@@ -524,8 +530,8 @@ export function AroundWorldExperience() {
                     {activeCountry.region}
                   </span>
                   <span className="rounded-full bg-[var(--color-surface-warm)] px-3 py-1 font-mono text-[var(--color-muted)]">
-                    Destination 0{activeCountryIndex + 1} of 0
-                    {totalCountries}
+                    Destination {String(activeCountryIndex + 1).padStart(2, "0")}{" "}
+                    of {String(totalCountries).padStart(2, "0")}
                   </span>
                 </div>
                 <h3 className="font-display text-3xl text-[var(--color-green)] md:text-4xl">
@@ -669,24 +675,24 @@ export function AroundWorldExperience() {
                         : "border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface)]/80 hover:border-[var(--color-green)]"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+                  <span className="flex w-full items-start justify-between gap-3">
+                    <span className="block">
+                      <span className="block text-[11px] font-semibold uppercase tracking-wider text-[var(--color-muted)]">
                         {country.region}
-                      </p>
-                      <h3 className="mt-0.5 font-display text-2xl text-[var(--color-green)]">
+                      </span>
+                      <span className="mt-0.5 block font-display text-2xl text-[var(--color-green)]">
                         {country.name}
-                      </h3>
-                      <p className="mt-1 text-xs font-medium text-[var(--color-muted)]">
+                      </span>
+                      <span className="mt-1 block text-xs font-medium text-[var(--color-muted)]">
                         {country.stampLabel}
-                      </p>
-                    </div>
+                      </span>
+                    </span>
 
                     <span
                       className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 ${
                         isStamped
-                          ? "border-[#D9A441] bg-[#EAF3EC] text-[#145334]"
-                          : "border-dashed border-[#D8CFC0] bg-[#FFF8ED] text-[#5F5B53]"
+                          ? "border-[var(--color-gold)] bg-[var(--color-green-soft)] text-[var(--color-green)]"
+                          : "border-dashed border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] text-[var(--color-muted)]"
                       }`}
                     >
                       {isStamped ? (
@@ -695,9 +701,9 @@ export function AroundWorldExperience() {
                         <Stamp className="h-5 w-5" aria-hidden="true" />
                       )}
                     </span>
-                  </div>
+                  </span>
 
-                  <div className="flex items-center justify-between border-t border-[var(--color-border)] pt-3 text-xs font-semibold">
+                  <span className="flex w-full items-center justify-between border-t border-[var(--color-border)] pt-3 text-xs font-semibold">
                     <span
                       className={
                         isStamped
@@ -710,7 +716,7 @@ export function AroundWorldExperience() {
                     <span className="font-mono text-[var(--color-muted)]">
                       +15 XP
                     </span>
-                  </div>
+                  </span>
                 </button>
               );
             })}
