@@ -7,6 +7,7 @@ import { EmptyState } from "@/components/christmas/EmptyState";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useStoredState } from "@/lib/useStoredState";
+import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 import {
   SAMPLE_INITIAL_WISHES,
   WISH_CATEGORIES,
@@ -44,6 +45,7 @@ export function WishListManager() {
   const [formError, setFormError] = useState<string | null>(null);
   const [giftPulse, setGiftPulse] = useState(false);
   const { showToast } = useToast();
+  const { completeActivity } = useWonderlandProgress();
 
   const filtered =
     filter === "all" ? wishes : wishes.filter((w) => w.category === filter);
@@ -98,6 +100,7 @@ export function WishListManager() {
         createdAt: new Date().toISOString().slice(0, 10),
       };
       setWishes((prev) => [created, ...prev]);
+      completeActivity("add-wish-item", 15);
       setGiftPulse(true);
       window.setTimeout(() => setGiftPulse(false), 900);
       showToast({

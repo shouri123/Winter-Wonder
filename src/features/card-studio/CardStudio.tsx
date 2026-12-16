@@ -18,6 +18,7 @@ import {
 import { CardPreview } from "@/features/card-studio/CardPreview";
 import { useStoredState } from "@/lib/useStoredState";
 import { useToast } from "@/components/ui/ToastProvider";
+import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 
 const isCardDraft = (v: unknown): v is CardDraft => {
   if (typeof v !== "object" || v === null) return false;
@@ -46,6 +47,7 @@ export function CardStudio() {
   const [statusNote, setStatusNote] = useState<string | null>(null);
   const [shareFallbackText, setShareFallbackText] = useState<string | null>(null);
   const { showToast } = useToast();
+  const { unlockBadge, completeActivity } = useWonderlandProgress();
 
   const updateDraft = (patch: Partial<CardDraft>) => {
     setStoredDraft((prev) => sanitizeCardDraft({ ...prev, ...patch }));
@@ -71,6 +73,9 @@ export function CardStudio() {
       link.click();
       link.remove();
       URL.revokeObjectURL(url);
+
+      unlockBadge("christmas-creator");
+      completeActivity("card-studio-export", 25);
 
       const confirmation = "Card downloaded to your device.";
       setStatusNote(confirmation);

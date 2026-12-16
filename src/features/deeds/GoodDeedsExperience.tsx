@@ -17,6 +17,7 @@ import { EmptyState } from "@/components/christmas/EmptyState";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useStoredState } from "@/lib/useStoredState";
+import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 import {
   DEFAULT_DEEDS_COUNT,
   MAX_DEEDS_GOAL,
@@ -96,6 +97,7 @@ export function GoodDeedsExperience() {
   const [formError, setFormError] = useState<string | null>(null);
   const [celebrating, setCelebrating] = useState(false);
   const { showToast } = useToast();
+  const { completeActivity } = useWonderlandProgress();
 
   const totalPersonal = Math.max(deedCount, entries.length);
   const progressPct = getDeedProgressPercent(
@@ -118,6 +120,7 @@ export function GoodDeedsExperience() {
     setEntries((prev) => [newEntry, ...prev]);
     const nextCount = Math.min(totalPersonal + 1, MAX_DEEDS_GOAL);
     setDeedCount(nextCount);
+    completeActivity("log-good-deed", 15);
     setCelebrating(true);
     window.setTimeout(() => setCelebrating(false), 1000);
     showToast({

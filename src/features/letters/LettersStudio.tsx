@@ -6,6 +6,7 @@ import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useStoredState } from "@/lib/useStoredState";
+import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 import type { SantaLetterEntry, WishItem } from "@/data/wonderland";
 
 const EMPTY_LETTERS: SantaLetterEntry[] = [];
@@ -58,6 +59,7 @@ export function LettersStudio() {
     null
   );
   const { showToast } = useToast();
+  const { completeActivity } = useWonderlandProgress();
 
   const handleSaveLetter = (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,6 +82,7 @@ export function LettersStudio() {
     };
 
     setSavedLetters((prev) => [entry, ...prev]);
+    completeActivity("write-letter", 20);
     setSealedBanner(entry);
     setErrorMsg(null);
     setMessage("");

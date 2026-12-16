@@ -28,10 +28,10 @@ export const EXPERIENCES: ExperienceEntry[] = [
     title: "Observatory Snow Globe",
     summary: "Interactive glass snow globe stage with gentle shake physics.",
     description:
-      "Scheduled for Phase 6 of the Winter Atlas roadmap with pointer, touch, button-shake, and static fallback parity.",
-    href: "/experiences#upcoming",
-    status: "planned",
-    actionLabel: "Planned, Phase 6",
+      "Craft an interactive winter snow globe with swirl physics, saved local presets, and 1:1 PNG keepsake export.",
+    href: "/experiences/snow-globe",
+    status: "available",
+    actionLabel: "Open Snow Globe Studio",
     coordinates: "Station 03, Observatory",
   },
   {
