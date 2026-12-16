@@ -6,8 +6,9 @@ export interface NavLinkItem {
 export const NAV_LINKS: NavLinkItem[] = [
   { label: "Home", href: "/" },
   { label: "Santa's Village", href: "/village" },
-  { label: "Wish List", href: "/wish-list" },
-  { label: "Good Deeds", href: "/good-deeds" },
-  { label: "Letters", href: "/letters" },
-  { label: "About", href: "/about" },
+  { label: "Arcade", href: "/arcade" },
+  { label: "History", href: "/history" },
+  { label: "World", href: "/around-the-world" },
+  { label: "Create", href: "/create" },
+  { label: "Journey", href: "/journey" },
 ];

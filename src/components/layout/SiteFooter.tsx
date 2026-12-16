@@ -3,12 +3,21 @@ import Link from "next/link";
 import { TreePine } from "lucide-react";
 import { NAV_LINKS } from "@/components/layout/navLinks";
 
+const KEEPSAKE_LINKS = [
+  { label: "Wish List", href: "/wish-list" },
+  { label: "Good Deeds", href: "/good-deeds" },
+  { label: "Letters to Santa", href: "/letters" },
+  { label: "Track Santa", href: "/track-santa" },
+  { label: "Card Studio", href: "/experiences/card-studio" },
+  { label: "About", href: "/about" },
+] as const;
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface-warm)] py-14 text-[var(--color-ink)]">
       <div className="atlas-container">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+          <div className="md:col-span-4">
             <div className="flex items-center gap-2.5">
               <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-green)] text-white">
                 <TreePine className="h-4 w-4" aria-hidden="true" />
@@ -24,48 +33,50 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h2 className="font-sans text-sm font-semibold text-[var(--color-green)]">
-              Destinations
+              Wonderland
             </h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 space-y-1">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-10 items-center text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
+                    className="inline-flex min-h-11 items-center text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/track-santa"
-                  className="inline-flex min-h-10 items-center text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
-                >
-                  Track Santa
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/experiences/card-studio"
-                  className="inline-flex min-h-10 items-center text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
-                >
-                  Card Studio
-                </Link>
-              </li>
             </ul>
           </div>
 
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
+            <h2 className="font-sans text-sm font-semibold text-[var(--color-green)]">
+              Keepsakes &amp; Routes
+            </h2>
+            <ul className="mt-3 space-y-1">
+              {KEEPSAKE_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="inline-flex min-h-11 items-center text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
             <h2 className="font-sans text-sm font-semibold text-[var(--color-green)]">
               Privacy &amp; Local Storage
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
               Designed cleanly with no accounts, no email collection, and no
-              hidden tracking. Your Wish List, Good Deeds, Letters, and Card
-              Studio drafts remain privately on this device.
+              hidden tracking. Your Wish List, Good Deeds, Letters, Explorer XP,
+              and Card Studio drafts remain privately on this device.
             </p>
             <p className="mt-3 text-xs font-medium text-[var(--color-green)]">
               Route map features clearly label demonstration stops separately from

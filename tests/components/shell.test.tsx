@@ -155,4 +155,39 @@ describe("global shell, navigation, audio, and dialog accessibility", () => {
       value: 0,
     });
   });
+
+  it("exposes the 7 Wonderland nav links and preserves keepsake destinations in SiteFooter and HolidayDock", () => {
+    expect(NAV_LINKS).toEqual([
+      { label: "Home", href: "/" },
+      { label: "Santa's Village", href: "/village" },
+      { label: "Arcade", href: "/arcade" },
+      { label: "History", href: "/history" },
+      { label: "World", href: "/around-the-world" },
+      { label: "Create", href: "/create" },
+      { label: "Journey", href: "/journey" },
+    ]);
+
+    render(
+      <AppShell>
+        <div>Page body</div>
+      </AppShell>
+    );
+
+    const footer = screen.getByRole("contentinfo");
+    const dock = screen.getByRole("complementary", {
+      name: /north pole holiday dock/i,
+    });
+
+    for (const href of [
+      "/wish-list",
+      "/good-deeds",
+      "/letters",
+      "/track-santa",
+      "/experiences/card-studio",
+      "/about",
+    ]) {
+      expect(footer.querySelector(`a[href="${href}"]`)).not.toBeNull();
+      expect(dock.querySelector(`a[href="${href}"]`)).not.toBeNull();
+    }
+  });
 });

@@ -45,13 +45,28 @@ export function HolidayDock() {
           </div>
         </div>
 
-        <nav aria-label="Quick Destinations" className="hidden items-center gap-5 md:flex">
+        <nav
+          aria-label="Quick Destinations"
+          className="hidden flex-wrap items-center gap-x-4 gap-y-1 md:flex"
+        >
           <Link
             href="/village"
             className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--color-green)] hover:text-[var(--color-red)]"
           >
             <MapPin className="h-4 w-4" aria-hidden="true" />
             Santa&apos;s Village
+          </Link>
+          <Link
+            href="/wish-list"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--color-green)] hover:text-[var(--color-red)]"
+          >
+            Wish List
+          </Link>
+          <Link
+            href="/good-deeds"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--color-green)] hover:text-[var(--color-red)]"
+          >
+            Good Deeds
           </Link>
           <Link
             href="/experiences/card-studio"
@@ -64,6 +79,12 @@ export function HolidayDock() {
             className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--color-green)] hover:text-[var(--color-red)]"
           >
             Route Preview
+          </Link>
+          <Link
+            href="/about"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-[var(--color-green)] hover:text-[var(--color-red)]"
+          >
+            About
           </Link>
         </nav>
 
