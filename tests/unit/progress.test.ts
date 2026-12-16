@@ -120,6 +120,12 @@ describe("explorer progression domain logic", () => {
     expect(state.unlockedBadges).toContain("mystery-solver");
     expect(state.unlockedBadges).not.toContain("christmas-champion");
 
+    // Chapters above 3 after chapter 3 is solved must award 0 XP
+    const beyondThree = recordMysteryChapter(state, 4);
+    expect(beyondThree.addedXp).toBe(0);
+    expect(beyondThree.next.mysteryChapterSolved).toBe(3);
+    expect(beyondThree.next.xp).toBe(state.xp);
+
     const xpBeforeFinalBadge = state.xp;
     const creatorResult = recordSnowGlobeSaved(state);
     expect(creatorResult.newlyUnlocked.map((b) => b.id)).toEqual([
@@ -251,5 +257,51 @@ describe("WonderlandProgressProvider", () => {
     expect(window.localStorage.getItem("ww:wishlist")).toBe(
       JSON.stringify(["Wooden Train"])
     );
+  });
+
+  it("keeps action callback references stable across progress updates", () => {
+    const snapshots: Array<ReturnType<typeof useWonderlandProgress>> = [];
+
+    function StabilityProbe() {
+      const ctx = useWonderlandProgress();
+      snapshots.push(ctx);
+      return React.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => ctx.completeActivity("stability-check", 25),
+        },
+        `XP: ${ctx.progress.xp}`
+      );
+    }
+
+    render(
+      React.createElement(
+        ToastProvider,
+        null,
+        React.createElement(
+          WonderlandProgressProvider,
+          null,
+          React.createElement(StabilityProbe)
+        )
+      )
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "XP: 0" }));
+    expect(screen.getByRole("button", { name: "XP: 25" })).toBeInTheDocument();
+    expect(snapshots.length).toBeGreaterThanOrEqual(2);
+
+    const first = snapshots[0];
+    const last = snapshots[snapshots.length - 1];
+    expect(last.progress.xp).toBe(25);
+    expect(last.completeActivity).toBe(first.completeActivity);
+    expect(last.visitCountry).toBe(first.visitCountry);
+    expect(last.exploreEra).toBe(first.exploreEra);
+    expect(last.findVillagePresent).toBe(first.findVillagePresent);
+    expect(last.recordDeliveryScore).toBe(first.recordDeliveryScore);
+    expect(last.solveMysteryChapter).toBe(first.solveMysteryChapter);
+    expect(last.markSnowGlobeSaved).toBe(first.markSnowGlobeSaved);
+    expect(last.unlockBadge).toBe(first.unlockBadge);
+    expect(last.resetProgress).toBe(first.resetProgress);
   });
 });

@@ -437,12 +437,14 @@ export function recordMysteryChapter(
   chapter: number,
   xpGain = 20
 ): ProgressTransitionResult {
-  const normalized = Number.isFinite(chapter) ? Math.floor(chapter) : 0;
+  const normalized = Number.isFinite(chapter)
+    ? Math.min(3, Math.floor(chapter))
+    : 0;
   if (normalized < 1 || normalized <= state.mysteryChapterSolved) {
     return { next: state, addedXp: 0, newlyUnlocked: [] };
   }
 
-  const nextChapter = Math.min(3, Math.max(state.mysteryChapterSolved, normalized));
+  const nextChapter = normalized;
   const baseXp = normalizeXpGain(xpGain);
   const candidates: BadgeId[] =
     nextChapter >= 3 ? ["mystery-solver"] : [];

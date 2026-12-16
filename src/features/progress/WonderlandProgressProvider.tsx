@@ -95,8 +95,9 @@ export function WonderlandProgressProvider({
     (
       transition: (current: ExplorerProgressState) => ProgressTransitionResult
     ): ProgressTransitionResult => {
+      // Relies on useStoredState's synchronous updater semantics so `result` is populated immediately.
       let result: ProgressTransitionResult = {
-        next: progress,
+        next: DEFAULT_PROGRESS,
         addedXp: 0,
         newlyUnlocked: [],
       };
@@ -126,7 +127,7 @@ export function WonderlandProgressProvider({
 
       return result;
     },
-    [progress, setProgress, showToast]
+    [setProgress, showToast]
   );
 
   const completeActivity = useCallback(
