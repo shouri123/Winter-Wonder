@@ -9,38 +9,75 @@ import {
   HeartHandshake,
   Mail,
   Palette,
+  Sparkles,
 } from "lucide-react";
 
 const DESTINATIONS = [
   {
     id: "village",
+    eyebrow: "7 Landmarks · 5 Presents",
     title: "Santa's Village",
     description:
-      "Tour Elf Quarters, the Toy Workshop, Reindeer Barn, and Santa's Office on our interactive village map.",
+      "Tour Elf Quarters, the Toy Workshop, Reindeer Barn, Christmas Museum, and Elf Academy on our interactive map.",
     href: "/village",
     image: "/images/wonderland/village-panorama.webp",
     alt: "Sunlit snowy North Pole village with cozy wooden workshops and evergreen pines",
     accentBg: "bg-[var(--color-green)] text-white",
   },
   {
-    id: "letters",
-    title: "Write a Letter to Santa",
+    id: "arcade",
+    eyebrow: "5 Interactive Challenges",
+    title: "Christmas Arcade",
     description:
-      "Compose on warm cream stationery with Christmas wax seals, preview your note, and seal your envelope.",
-    href: "/letters",
-    image: "/images/wonderland/letters-stationery.webp",
-    alt: "Red North Pole cast-iron mailbox holding cream parchment letters with red wax seals",
+      "Fly Santa's Delivery Mission, crack the 3-chapter Santa's Mystery, play parlour classics, and test Christmas trivia.",
+    href: "/arcade",
+    image: "/images/pillars/gifts.webp",
+    alt: "Festive wrapped Christmas gifts tucked beside warm evergreen garlands",
     accentBg: "bg-[var(--color-red)] text-white",
   },
   {
-    id: "wishlist",
-    title: "Christmas Wish List",
+    id: "history",
+    eyebrow: "Time Machine · 5 Eras",
+    title: "Christmas History",
     description:
-      "Organise toys, books, clothes, and keepsakes by category with instant local saving on your device.",
-    href: "/wish-list",
-    image: "/images/wonderland/wishlist-santa.webp",
-    alt: "Cheerful Santa Claus reading an evergreen leather-bound wishlist beside a lit Christmas tree",
+      "Journey from 4th-century Myra through 1823 and 1843 in the Time Machine and trace the Evolution of Santa Claus.",
+    href: "/history",
+    image: "/images/gallery/hearth-study.webp",
+    alt: "Warm winter study with historic books, brass lamp, and evergreen hearthside details",
     accentBg: "bg-[var(--color-green)] text-white",
+  },
+  {
+    id: "around-the-world",
+    eyebrow: "World Atlas · 6 Stamps",
+    title: "Around the World",
+    description:
+      "Explore winter traditions, dishes, and customs across Germany, Japan, Mexico, Sweden, the Philippines, and India.",
+    href: "/around-the-world",
+    image: "/images/wonderland/track-globe.webp",
+    alt: "Illustrated winter globe charting Christmas traditions and destinations across continents",
+    accentBg: "bg-[var(--color-red)] text-white",
+  },
+  {
+    id: "create",
+    eyebrow: "Snow Globes & Hearth",
+    title: "Create Studio",
+    description:
+      "Build and shake a custom glass snow globe, unwind by the Cozy Fireplace, or jump to cards and Santa letters.",
+    href: "/create",
+    image: "/images/pillars/snowglobe.webp",
+    alt: "Handcrafted glass snow globe resting on a snowy evergreen workshop table",
+    accentBg: "bg-[var(--color-green)] text-white",
+  },
+  {
+    id: "journey",
+    eyebrow: "Elf Rank & 8 Badges",
+    title: "My Christmas Journey",
+    description:
+      "Track your Wonderland XP, Explorer Passport stamps, achievement badges, and Today's Christmas Challenge.",
+    href: "/journey",
+    image: "/images/wonderland/hero-snowglobe.webp",
+    alt: "Gleaming crystal snow globe holding a cozy North Pole winter village",
+    accentBg: "bg-[var(--color-red)] text-white",
   },
 ] as const;
 
@@ -60,18 +97,25 @@ const MAGIC_LINKS = [
     badge: "bg-[var(--color-green-soft)] text-[var(--color-green)]",
   },
   {
+    label: "Wish List",
+    hint: "Device-saved gift list",
+    href: "/wish-list",
+    icon: Gift,
+    badge: "bg-[var(--color-red-soft)] text-[var(--color-red)]",
+  },
+  {
     label: "Fun & Games",
-    hint: "2 mini-games live",
+    hint: "Parlour arcade below",
     href: "#arcade",
     icon: Gamepad2,
-    badge: "bg-[var(--color-red-soft)] text-[var(--color-red)]",
+    badge: "bg-[var(--color-green-soft)] text-[var(--color-green)]",
   },
   {
     label: "Letters Studio",
     hint: "Stationery preview",
     href: "/letters",
     icon: Mail,
-    badge: "bg-[var(--color-green-soft)] text-[var(--color-green)]",
+    badge: "bg-[var(--color-red-soft)] text-[var(--color-red)]",
   },
   {
     label: "Card Studio",
@@ -89,7 +133,7 @@ export function PillarsSection() {
       className="bg-[var(--color-page)] pt-10 pb-16 text-[var(--color-ink)] md:pt-14 md:pb-20"
     >
       <div className="atlas-container space-y-14">
-        {/* Three Quick Destinations */}
+        {/* Six Wonderland Destinations */}
         <div>
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
@@ -100,21 +144,21 @@ export function PillarsSection() {
                 className="mt-1 font-display text-[var(--color-green)]"
                 style={{ fontSize: "var(--type-section)" }}
               >
-                Three Places to Visit First
+                Six Corners of the Wonderland
               </h2>
             </div>
             <p className="max-w-md text-sm text-[var(--color-muted)]">
-              Every route opens an illustrated corner of the wonderland built
-              on shared tokens and device-private storage.
+              Every route opens an illustrated wing of the North Pole built on
+              shared tokens, honest local storage, and device-private progress.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {DESTINATIONS.map((item) => (
               <Link
                 key={item.id}
                 href={item.href}
-                className="wonder-card wonder-card-interactive group flex flex-col justify-between p-5"
+                className="wonder-card wonder-card-interactive group flex min-h-11 flex-col justify-between p-5"
               >
                 <div className="space-y-4">
                   <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-surface-warm)]">
@@ -122,12 +166,15 @@ export function PillarsSection() {
                       src={item.image}
                       alt={item.alt}
                       fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                   </div>
                   <div>
-                    <h3 className="font-display text-2xl text-[var(--color-green)]">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                      {item.eyebrow}
+                    </p>
+                    <h3 className="mt-1 font-display text-2xl text-[var(--color-green)]">
                       {item.title}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-muted)]">
@@ -136,12 +183,12 @@ export function PillarsSection() {
                   </div>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[var(--color-border)] pt-4">
+                <div className="mt-5 flex min-h-11 items-center justify-between border-t border-[var(--color-border)] pt-4">
                   <span className="text-sm font-semibold text-[var(--color-green)]">
                     Explore destination
                   </span>
                   <span
-                    className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-0.5 ${item.accentBg}`}
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition-transform duration-200 group-hover:translate-x-0.5 ${item.accentBg}`}
                   >
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
@@ -163,27 +210,28 @@ export function PillarsSection() {
               </h2>
               <p className="text-sm leading-relaxed text-[var(--color-muted)]">
                 Jump straight to Santa&apos;s demo flight route, log kindness
-                acts, write keepsake cards, or challenge the parlour arcade.
+                acts, organize your wish list, write keepsake cards, or
+                challenge the parlour arcade.
               </p>
               <div className="pt-1">
                 <Link
                   href="/about"
                   className="btn-wonder-secondary inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold"
                 >
-                  <Gift className="h-4 w-4" aria-hidden="true" />
+                  <Sparkles className="h-4 w-4" aria-hidden="true" />
                   About This Wonderland
                 </Link>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-5 lg:col-span-8">
+            <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:col-span-8">
               {MAGIC_LINKS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="group flex flex-col items-center rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-green)]"
+                    className="group flex min-h-11 flex-col items-center justify-center rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--color-green)]"
                   >
                     <span
                       className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${item.badge}`}

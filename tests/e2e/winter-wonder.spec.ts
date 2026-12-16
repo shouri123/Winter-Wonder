@@ -9,18 +9,69 @@ test.beforeAll(() => {
 });
 
 const WONDERLAND_ROUTES = [
-  { slug: "home", route: "/", heading: /believe in the magic/i },
-  { slug: "village", route: "/village", heading: /santa's village/i },
-  { slug: "wish-list", route: "/wish-list", heading: /christmas wish list/i },
-  { slug: "good-deeds", route: "/good-deeds", heading: /small deeds, big magic/i },
-  { slug: "letters", route: "/letters", heading: /letter to santa/i },
-  { slug: "track-santa", route: "/track-santa", heading: /follow santa's journey/i },
+  { slug: "home", route: "/", heading: /believe in the magic/i, hasImg: true },
+  { slug: "village", route: "/village", heading: /santa's village/i, hasImg: true },
+  { slug: "arcade", route: "/arcade", heading: /christmas games arcade/i, hasImg: true },
+  { slug: "history", route: "/history", heading: /interactive christmas history/i, hasImg: true },
+  {
+    slug: "around-the-world",
+    route: "/around-the-world",
+    heading: /christmas around the world/i,
+    hasImg: true,
+  },
+  { slug: "create", route: "/create", heading: /winter create studio/i, hasImg: true },
+  { slug: "journey", route: "/journey", heading: /my christmas journey/i, hasImg: true },
+  {
+    slug: "snow-globe",
+    route: "/experiences/snow-globe",
+    heading: /observatory snow globe studio/i,
+    hasImg: false,
+  },
+  { slug: "wish-list", route: "/wish-list", heading: /christmas wish list/i, hasImg: true },
+  { slug: "good-deeds", route: "/good-deeds", heading: /small deeds, big magic/i, hasImg: true },
+  { slug: "letters", route: "/letters", heading: /letter to santa/i, hasImg: true },
+  { slug: "track-santa", route: "/track-santa", heading: /follow santa's journey/i, hasImg: true },
+] as const;
+
+const RESPONSIVE_ROUTES = [
+  { slug: "home", path: "/", captureTablet: true, captureMobile: true },
+  { slug: "village", path: "/village", captureTablet: true, captureMobile: true },
+  { slug: "arcade", path: "/arcade", captureTablet: true, captureMobile: true },
+  { slug: "history", path: "/history", captureTablet: true, captureMobile: true },
+  {
+    slug: "around-the-world",
+    path: "/around-the-world",
+    captureTablet: true,
+    captureMobile: true,
+  },
+  { slug: "create", path: "/create", captureTablet: true, captureMobile: true },
+  { slug: "journey", path: "/journey", captureTablet: true, captureMobile: true },
+  { slug: "wish-list", path: "/wish-list", captureTablet: false, captureMobile: true },
+  { slug: "good-deeds", path: "/good-deeds", captureTablet: false, captureMobile: true },
+  { slug: "letters", path: "/letters", captureTablet: false, captureMobile: true },
+  { slug: "track-santa", path: "/track-santa", captureTablet: false, captureMobile: true },
+] as const;
+
+const EXPECTED_PILLAR_HREFS = [
+  "/village",
+  "/arcade",
+  "/history",
+  "/around-the-world",
+  "/create",
+  "/journey",
+  "#arcade",
+  "/wish-list",
+  "/good-deeds",
+  "/letters",
+  "/track-santa",
+  "/experiences/card-studio",
 ] as const;
 
 test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", () => {
-  test("E2E-01: All inner destinations load with white/ivory ground, working images, and zero console errors", async ({
+  test("E2E-01: All Wonderland destinations load at 1440x900 with working media, homepage links, and zero console errors", async ({
     page,
   }) => {
+    test.setTimeout(120_000);
     const consoleErrors: string[] = [];
     const pageErrors: string[] = [];
 
@@ -36,14 +87,30 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
     await page.setViewportSize({ width: 1440, height: 900 });
 
     for (const item of WONDERLAND_ROUTES) {
-      await page.goto(item.route, { waitUntil: "networkidle" });
+      await page.goto(item.route, { waitUntil: "load" });
       await expect(
         page.getByRole("heading", { level: 1, name: item.heading })
       ).toBeVisible();
 
+      if (item.route === "/") {
+        const pillars = page.locator("#pillars");
+        for (const href of EXPECTED_PILLAR_HREFS) {
+          const link = pillars.locator(`a[href="${href}"]`).first();
+          await expect(link).toBeVisible();
+          const box = await link.boundingBox();
+          expect(box).not.toBeNull();
+          expect(box!.width).toBeGreaterThanOrEqual(44);
+          expect(box!.height).toBeGreaterThanOrEqual(44);
+        }
+      }
+
       const images = page.locator("img");
       const count = await images.count();
-      expect(count).toBeGreaterThan(0);
+      if (item.hasImg) {
+        expect(count, `Expected at least one image on ${item.route}`).toBeGreaterThan(0);
+      } else {
+        await expect(page.locator("canvas").first()).toBeVisible();
+      }
 
       for (let i = 0; i < count; i += 1) {
         const img = images.nth(i);
@@ -81,53 +148,74 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
     expect(pageErrors).toEqual([]);
   });
 
-  test("E2E-02: Responsive checks across 1280, 768, 390, 375px on key destinations with zero horizontal overflow", async ({
+  test("E2E-02: Responsive checks across 1280, 768, 390, and 375px on key destinations with zero horizontal overflow", async ({
     page,
   }) => {
+    test.setTimeout(180_000);
     const viewports = [
       { name: "desktop-1280", width: 1280, height: 800 },
       { name: "tablet-768", width: 768, height: 1024 },
       { name: "mobile-390", width: 390, height: 844 },
       { name: "mobile-375", width: 375, height: 812 },
-    ];
+    ] as const;
 
     for (const vp of viewports) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
-      await page.goto("/", { waitUntil: "networkidle" });
 
-      const overflowHome = await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth >
-          document.documentElement.clientWidth
-      );
-      expect(overflowHome, `Overflow on / at ${vp.width}px`).toBe(false);
+      for (const routeItem of RESPONSIVE_ROUTES) {
+        await page.goto(routeItem.path, { waitUntil: "load" });
 
-      await page.screenshot({
-        path: path.join(REVIEW_DIR, `wonderland-home-${vp.name}.png`),
-        fullPage: false,
-      });
+        const hasOverflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth
+        );
+        expect(
+          hasOverflow,
+          `Overflow on ${routeItem.path} at ${vp.width}px`
+        ).toBe(false);
 
-      if (vp.width === 390) {
-        for (const innerRoute of [
-          { slug: "village", path: "/village" },
-          { slug: "wish-list", path: "/wish-list" },
-          { slug: "good-deeds", path: "/good-deeds" },
-          { slug: "letters", path: "/letters" },
-          { slug: "track-santa", path: "/track-santa" },
-        ]) {
-          await page.goto(innerRoute.path, { waitUntil: "networkidle" });
-          const innerOverflow = await page.evaluate(
-            () =>
-              document.documentElement.scrollWidth >
-              document.documentElement.clientWidth
-          );
-          expect(
-            innerOverflow,
-            `Overflow on ${innerRoute.path} at 390px`
-          ).toBe(false);
+        if (vp.width === 1280 && routeItem.slug === "home") {
           await page.screenshot({
-            path: path.join(REVIEW_DIR, `wonderland-${innerRoute.slug}-390.png`),
+            path: path.join(REVIEW_DIR, `wonderland-home-${vp.name}.png`),
             fullPage: false,
+          });
+        } else if (
+          (vp.width === 768 && routeItem.captureTablet) ||
+          (vp.width === 390 && routeItem.captureMobile)
+        ) {
+          const images = page.locator("img");
+          const count = await images.count();
+          for (let i = 0; i < count; i += 1) {
+            const img = images.nth(i);
+            if (await img.isVisible()) {
+              await img.scrollIntoViewIfNeeded();
+              await expect
+                .poll(
+                  () =>
+                    img.evaluate(
+                      (el: HTMLImageElement) => el.complete && el.naturalWidth > 0
+                    ),
+                  { timeout: 10000 }
+                )
+                .toBe(true);
+            }
+          }
+          await page.evaluate(
+            () =>
+              new Promise<void>((resolve) => {
+                const track = document.querySelector("#gallery .overflow-x-auto");
+                if (track) track.scrollLeft = 0;
+                window.scrollTo({ top: 0, behavior: "instant" });
+                requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+              })
+          );
+          await page.screenshot({
+            path: path.join(
+              REVIEW_DIR,
+              `wonderland-${routeItem.slug}-${vp.width}.png`
+            ),
+            fullPage: true,
           });
         }
       }
@@ -135,7 +223,7 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
 
     // Verify mobile drawer accessibility
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "networkidle" });
     const menuTrigger = page.getByRole("button", {
       name: /open navigation menu/i,
     });
@@ -150,12 +238,13 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
     await expect(menuTrigger).toBeFocused();
   });
 
-  test("E2E-03: Interactive journeys across Wish List, Good Deeds, Letters, and Card Studio", async ({
+  test("E2E-03: Interactive journeys across Wish List, Letters, Card Studio, Village -> Journey XP, Arcade, Around the World, History, and Snow Globe", async ({
     page,
   }) => {
+    test.setTimeout(120_000);
     await page.setViewportSize({ width: 1280, height: 800 });
 
-    // Wish List CRUD
+    // 1. Wish List CRUD
     await page.goto("/wish-list", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: /add a wish/i }).first().click();
     const wishDialog = page.getByRole("dialog");
@@ -165,7 +254,7 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
       page.getByRole("heading", { name: /porcelain tea pot/i })
     ).toBeVisible();
 
-    // Letters preview + save locally
+    // 2. Letters preview + save locally
     await page.goto("/letters", { waitUntil: "networkidle" });
     await page.getByLabel(/your name or nickname/i).fill("Soren");
     await page.getByLabel(/letter message/i).fill("Happy winter wishes from Bergen!");
@@ -174,13 +263,91 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
       page.getByText(/keepsake sealed cleanly inside a crimson envelope/i)
     ).toBeVisible();
 
-    // Card Studio PNG download
+    // 3. Card Studio PNG download
     await page.goto("/experiences/card-studio", { waitUntil: "networkidle" });
     await page.getByLabel(/recipient/i).fill("Linnea");
     const downloadPromise = page.waitForEvent("download");
     await page.getByRole("button", { name: /download png/i }).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toContain(".png");
+
+    // 4. Village hidden present -> Journey XP
+    await page.goto("/village", { waitUntil: "networkidle" });
+    await expect(page.getByText(/0 \/ 5 hidden presents found/i)).toBeVisible();
+    await page.getByRole("button", { name: /find hidden present/i }).first().click();
+    await expect(page.getByText(/1 \/ 5 hidden presents found/i)).toBeVisible();
+
+    await page.goto("/journey", { waitUntil: "load" });
+    await expect(
+      page.getByRole("heading", { level: 1, name: /my christmas journey/i })
+    ).toBeVisible();
+    await expect(page.getByText(/1 \/ 5/)).toBeVisible();
+    await expect(page.getByText(/present 1 found/i)).toBeVisible();
+    await expect(page.getByText(/\b110 XP\b/i).first()).toBeVisible();
+
+    // 5. Arcade: Delivery Mission HUD, Santa's Mystery, and Christmas History Trivia
+    await page.goto("/arcade", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: /start mission/i }).click();
+    await expect(page.getByTestId("delivery-timer")).toBeVisible();
+    await expect(page.getByTestId("delivery-shields")).toHaveText("3");
+    await expect(page.getByRole("button", { name: /drop present/i })).toBeVisible();
+    await page.getByRole("button", { name: /move up/i }).click();
+    await expect(page.getByTestId("delivery-altitude")).toHaveText(/high/i);
+    await page.getByRole("button", { name: /finish run/i }).click();
+    await expect(page.getByText(/delivery flight complete/i)).toBeVisible();
+
+    // Santa's Mystery Chapter 1 -> Chapter 2
+    await page.getByRole("button", { name: /santa's mystery/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /chapter 1 — the missing brass key/i })
+    ).toBeVisible();
+    await page.getByRole("group", { name: /first notch/i }).getByRole("button", { name: "12" }).click();
+    await page.getByRole("group", { name: /second notch/i }).getByRole("button", { name: "24" }).click();
+    await page.getByRole("group", { name: /third notch/i }).getByRole("button", { name: "25" }).click();
+    await page.getByRole("button", { name: /unlock brass lock/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /chapter 2 — the reindeer flight cipher/i })
+    ).toBeVisible();
+
+    // Christmas History Trivia
+    await page.getByRole("button", { name: /christmas history trivia/i }).click();
+    await expect(page.getByText(/question 1 of 5/i)).toBeVisible();
+    await page.getByRole("button", { name: /a visit from st\. nicholas/i }).click();
+    await expect(page.getByText(/correct!/i)).toBeVisible();
+
+    // 6. Around the World passport stamp
+    await page.goto("/around-the-world", { waitUntil: "networkidle" });
+    const worldMap = page.getByRole("region", { name: /interactive winter world atlas/i });
+    await worldMap.getByRole("button", { name: /explore india/i }).click();
+    const worldPanel = page.getByRole("tabpanel");
+    await expect(worldPanel.getByRole("heading", { name: /^india$/i })).toBeVisible();
+    await expect(page.getByText(/1 \/ 6 stamps collected/i).first()).toBeVisible();
+
+    // 7. History Timeline era + Evolution of Santa
+    await page.goto("/history", { waitUntil: "networkidle" });
+    const historyTabs = page.getByRole("tablist", { name: /christmas timeline eras/i });
+    await historyTabs.getByRole("tab", { name: /1843/i }).click();
+    await expect(
+      page.getByRole("heading", { name: /a christmas carol & first holiday cards/i })
+    ).toBeVisible();
+    await expect(page.getByText(/2 \/ 5 eras explored/i).first()).toBeVisible();
+    await page.getByRole("button", { name: /sinterklaas/i }).click();
+    await expect(page.getByRole("heading", { name: /^sinterklaas$/i })).toBeVisible();
+
+    // 8. Snow Globe Builder save + reload persistence
+    await page.goto("/experiences/snow-globe", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: /starlit pine/i }).click();
+    const plaqueInput = page.getByLabel(/plaque inscription/i);
+    await plaqueInput.clear();
+    await plaqueInput.fill("Evergreen Ridge");
+    await page.getByRole("button", { name: /save to gallery/i }).click();
+    const shelf = page.getByRole("region", { name: /saved snow globes/i });
+    await expect(shelf.getByText("Evergreen Ridge")).toBeVisible();
+
+    await page.reload({ waitUntil: "networkidle" });
+    await expect(
+      page.getByRole("region", { name: /saved snow globes/i }).getByText("Evergreen Ridge")
+    ).toBeVisible();
   });
 
   test("E2E-04: Audio off by default and reduced motion removes WebGL snowfall canvas", async ({

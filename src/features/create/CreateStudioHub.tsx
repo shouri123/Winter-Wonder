@@ -128,7 +128,7 @@ export function CreateStudioHub() {
             description="Continue crafting keepsakes across the rest of the Winter Wonder atelier."
           />
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {COMPANION_STUDIOS.map((studio) => {
               const Icon = studio.icon;
               return (
@@ -156,7 +156,7 @@ export function CreateStudioHub() {
                   <div className="mt-6 border-t border-[var(--color-border)] pt-4">
                     <Link
                       href={studio.href}
-                      className="btn-wonder-primary inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold"
+                      className="btn-wonder-primary inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap px-4 py-2.5 text-sm font-semibold"
                     >
                       <span>{studio.cta}</span>
                       <ArrowRight className="h-4 w-4" aria-hidden="true" />
