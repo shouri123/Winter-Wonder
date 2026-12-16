@@ -9,9 +9,19 @@ export interface VillageLocation {
   alt: string;
   actionLabel: string;
   actionHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
   mapX: number;
   mapY: number;
   status: "open" | "seasonal";
+}
+
+export interface VillageChallengePresent {
+  id: string;
+  label: string;
+  hint: string;
+  mapX: number;
+  mapY: number;
 }
 
 export type WishCategory = "toys" | "books" | "clothes" | "electronics" | "other";
@@ -65,48 +75,54 @@ export const VILLAGE_LOCATIONS: VillageLocation[] = [
     id: "elf-quarters",
     slug: "elf-quarters",
     title: "Elf Quarters",
-    subtitle: "Northern Dormitory & Cocoa Kitchen",
+    subtitle: "Kindness Ledger & Cocoa Kitchen",
     description:
-      "Rows of timber cottages with warm amber shutters where toymakers rest after morning carving shifts.",
-    activity: "Warm & Spicy gingerbread cocoa served at 10 min breaks",
+      "Rows of timber cottages with warm amber shutters where toymakers log seasonal kindness deeds and rest over ginger cocoa.",
+    activity: "Log a kind act in the Good Deeds Tracker or browse Hearth Recipes",
     image: "/images/pillars/cottage.webp",
     alt: "Snow-covered timber cottage glowing softly among pine trees",
-    actionLabel: "Browse Hearth Recipes",
-    actionHref: "/#almanac",
-    mapX: 19,
-    mapY: 57,
+    actionLabel: "Open Good Deeds",
+    actionHref: "/good-deeds",
+    secondaryLabel: "Browse Hearth Recipes",
+    secondaryHref: "/#almanac",
+    mapX: 16,
+    mapY: 58,
     status: "open",
   },
   {
     id: "santa-workshop",
     slug: "santa-workshop",
     title: "Santa's Workshop",
-    subtitle: "Central Woodwork & Wrapping Bench",
+    subtitle: "Toy Factory & Wrapping Bench",
     description:
-      "The main timber hall where wooden trains, puzzle boxes, and ribboned parcels are checked twice before packing.",
-    activity: "Play 20-second Starlight Gift Catcher rounds",
+      "The main timber hall where wooden trains, puzzle boxes, and ribboned parcels are crafted and checked twice before sleigh dispatch.",
+    activity: "Play Santa's Delivery Mission or Starlight Gift Catcher",
     image: "/images/gallery/hearth-study.webp",
     alt: "Warm indoor craft table with beeswax candle and journal overlooking snow",
-    actionLabel: "Play Workshop Arcade",
-    actionHref: "/#arcade",
-    mapX: 49,
-    mapY: 45,
+    actionLabel: "Play Delivery Mission",
+    actionHref: "/arcade?game=delivery",
+    secondaryLabel: "Play Gift Catcher",
+    secondaryHref: "/arcade?game=catcher",
+    mapX: 48,
+    mapY: 44,
     status: "open",
   },
   {
     id: "reindeer-barn",
     slug: "reindeer-barn",
     title: "Reindeer Barn",
-    subtitle: "Paddock & December Dispatch Roster",
+    subtitle: "Winter Atlas & December Dispatch",
     description:
-      "A red timber barn beside snow-draped fences where Dasher, Dancer, Prancer, and Rudolph ready their harnesses.",
-    activity: "View sample flight stops & reindeer notes",
+      "A red timber barn beside snow-draped fences where Dasher, Dancer, Prancer, and Rudolph chart global holiday traditions.",
+    activity: "Stamp your passport Around the World or preview the demo route",
     image: "/images/characters/rudolph.webp",
     alt: "Lead reindeer ready in snowy winter harness",
-    actionLabel: "Explore Demo Route",
-    actionHref: "/track-santa",
-    mapX: 81,
-    mapY: 66,
+    actionLabel: "Around the World",
+    actionHref: "/around-the-world",
+    secondaryLabel: "Follow Demo Route",
+    secondaryHref: "/track-santa",
+    mapX: 82,
+    mapY: 64,
     status: "open",
   },
   {
@@ -122,24 +138,96 @@ export const VILLAGE_LOCATIONS: VillageLocation[] = [
     actionLabel: "Open Wish List",
     actionHref: "/wish-list",
     mapX: 74,
-    mapY: 39,
+    mapY: 33,
     status: "open",
   },
   {
     id: "santa-house",
     slug: "santa-house",
     title: "Santa's House & Office",
-    subtitle: "Postbox & Stationery Study",
+    subtitle: "Mystery Study & Postbox Desk",
     description:
-      "Santa's quiet study desk overlooking pine ridges, filled with letters, brass stamps, and kindness journals.",
-    activity: "Write a keepsake letter or craft a printable card",
+      "Santa's quiet study desk overlooking pine ridges, filled with wax-sealed letters, brass stamps, and the Golden Key mystery clues.",
+    activity: "Solve Santa's Mystery chapters or write a keepsake letter",
     image: "/images/wonderland/letters-stationery.webp",
     alt: "Red North Pole cast-iron postbox with cream parchment letters",
-    actionLabel: "Write to Santa",
-    actionHref: "/letters",
-    mapX: 28,
-    mapY: 34,
+    actionLabel: "Solve Santa's Mystery",
+    actionHref: "/arcade?game=mystery",
+    secondaryLabel: "Write to Santa",
+    secondaryHref: "/letters",
+    mapX: 25,
+    mapY: 28,
     status: "open",
+  },
+  {
+    id: "christmas-museum",
+    slug: "christmas-museum",
+    title: "Christmas Museum",
+    subtitle: "North Pole Archives & Heritage",
+    description:
+      "Lantern-lit timber galleries tracing winter traditions across centuries, from evergreen boughs to the five-stage Evolution of Santa Claus.",
+    activity: "Tour 5 Christmas History eras and pass History Trivia",
+    image: "/images/gallery/winter-outpost.webp",
+    alt: "Snowy timber outpost illuminated by warm lantern light in winter",
+    actionLabel: "Explore Christmas History",
+    actionHref: "/history",
+    mapX: 42,
+    mapY: 74,
+    status: "open",
+  },
+  {
+    id: "elf-academy",
+    slug: "elf-academy",
+    title: "Elf Academy",
+    subtitle: "Snow Globe & Card Craft Studio",
+    description:
+      "Upper-ridge studio benches where apprentice elves hand-paint glass snow globes, fold stationery, and test festive card designs.",
+    activity: "Craft a custom Snow Globe or printable holiday card",
+    image: "/images/pillars/snowglobe.webp",
+    alt: "Handcrafted glass snow globe resting on a snowy pine bench",
+    actionLabel: "Open Create Studio",
+    actionHref: "/create",
+    mapX: 60,
+    mapY: 22,
+    status: "open",
+  },
+];
+
+export const VILLAGE_CHALLENGE_PRESENTS: VillageChallengePresent[] = [
+  {
+    id: "present-1",
+    label: "Pinecone Ribbon Parcel",
+    hint: "Tucked beneath the frosted pines near Elf Quarters.",
+    mapX: 11,
+    mapY: 80,
+  },
+  {
+    id: "present-2",
+    label: "Brass Bell Box",
+    hint: "Resting beside the lantern footbridge along the central path.",
+    mapX: 33,
+    mapY: 51,
+  },
+  {
+    id: "present-3",
+    label: "Peppermint Keepsake",
+    hint: "Half-hidden in fresh snow between the workshop and museum.",
+    mapX: 59,
+    mapY: 62,
+  },
+  {
+    id: "present-4",
+    label: "Starlight Wrapping Tin",
+    hint: "Stacked beside the Gift Factory ribbon steps.",
+    mapX: 88,
+    mapY: 46,
+  },
+  {
+    id: "present-5",
+    label: "Golden Cedar Gift",
+    hint: "Glowing softly beside the southern paddock fence.",
+    mapX: 70,
+    mapY: 82,
   },
 ];
 

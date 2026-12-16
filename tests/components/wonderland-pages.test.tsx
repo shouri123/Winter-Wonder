@@ -2,6 +2,7 @@ import { describe, expect, it, beforeEach } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ToastProvider } from "@/components/ui/ToastProvider";
+import { WonderlandProgressProvider } from "@/features/progress/WonderlandProgressProvider";
 import { VillageExperience } from "@/features/village/VillageExperience";
 import { WishListManager } from "@/features/wishlist/WishListManager";
 import { GoodDeedsExperience } from "@/features/deeds/GoodDeedsExperience";
@@ -26,6 +27,63 @@ describe("White-First Wonderland inner destinations", () => {
       screen.getByRole("button", { name: /select reindeer barn/i })
     ).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByText(/active:\s*reindeer barn/i)).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("button", { name: /select christmas museum/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /select elf academy/i })
+    ).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /select christmas museum/i })
+    );
+    expect(screen.getByText(/active:\s*christmas museum/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /explore christmas history/i })
+    ).toHaveAttribute("href", "/history");
+
+    await user.click(screen.getByRole("button", { name: /select elf academy/i }));
+    expect(screen.getByText(/active:\s*elf academy/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /open create studio/i })
+    ).toHaveAttribute("href", "/create");
+
+    expect(screen.getByText(/0 \/ 5 hidden presents found/i)).toBeInTheDocument();
+    const hiddenPresentButtons = screen.getAllByRole("button", {
+      name: /find hidden present/i,
+    });
+    expect(hiddenPresentButtons).toHaveLength(5);
+
+    await user.click(hiddenPresentButtons[0]);
+    expect(screen.getByText(/1 \/ 5 hidden presents found/i)).toBeInTheDocument();
+  });
+
+  it("VillageExperience persists all 5 hidden presents through WonderlandProgressProvider", async () => {
+    const user = userEvent.setup();
+    render(
+      <ToastProvider>
+        <WonderlandProgressProvider>
+          <VillageExperience />
+        </WonderlandProgressProvider>
+      </ToastProvider>
+    );
+
+    const hiddenPresentButtons = screen.getAllByRole("button", {
+      name: /find hidden present/i,
+    });
+    expect(hiddenPresentButtons).toHaveLength(5);
+
+    for (const button of hiddenPresentButtons) {
+      await user.click(button);
+    }
+
+    expect(screen.getByText(/5 \/ 5 hidden presents found/i)).toBeInTheDocument();
+    const stored = JSON.parse(
+      window.localStorage.getItem("ww:explorer-progress") ?? "{}"
+    ) as { villagePresentsFound?: string[]; unlockedBadges?: string[] };
+    expect(stored.villagePresentsFound).toHaveLength(5);
+    expect(stored.unlockedBadges).toContain("golden-bell");
   });
 
   it("WishListManager adds, filters, edits, and deletes items with localStorage", async () => {

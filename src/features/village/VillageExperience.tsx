@@ -3,20 +3,73 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Compass, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Compass,
+  Gift,
+  MapPin,
+  Sparkles,
+} from "lucide-react";
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
-import { VILLAGE_LOCATIONS, type VillageLocation } from "@/data/wonderland";
+import {
+  VILLAGE_CHALLENGE_PRESENTS,
+  VILLAGE_LOCATIONS,
+  type VillageChallengePresent,
+  type VillageLocation,
+} from "@/data/wonderland";
+import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 
 export function VillageExperience() {
+  const { progress, findVillagePresent, completeActivity } =
+    useWonderlandProgress();
   const [selectedId, setSelectedId] = useState<string>(VILLAGE_LOCATIONS[1].id);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hoveredPresentId, setHoveredPresentId] = useState<string | null>(null);
+  // Standalone fallback state so Vitest renders without WonderlandProgressProvider still reflect present finds.
+  const [fallbackFoundIds, setFallbackFoundIds] = useState<string[]>([]);
+
+  const foundIdSet = new Set<string>([
+    ...progress.villagePresentsFound,
+    ...fallbackFoundIds,
+  ]);
+  const foundCount = VILLAGE_CHALLENGE_PRESENTS.filter((present) =>
+    foundIdSet.has(present.id)
+  ).length;
+  const totalPresents = VILLAGE_CHALLENGE_PRESENTS.length;
+  const challengeComplete = foundCount === totalPresents;
 
   const activeLocation: VillageLocation =
-    VILLAGE_LOCATIONS.find((loc) => loc.id === selectedId) ?? VILLAGE_LOCATIONS[0];
+    VILLAGE_LOCATIONS.find((loc) => loc.id === selectedId) ??
+    VILLAGE_LOCATIONS[0];
   const hoveredLocation = hoveredId
     ? VILLAGE_LOCATIONS.find((loc) => loc.id === hoveredId) ?? null
     : null;
+  const hoveredPresent: VillageChallengePresent | null = hoveredPresentId
+    ? VILLAGE_CHALLENGE_PRESENTS.find((p) => p.id === hoveredPresentId) ?? null
+    : null;
+
+  const handleSelectLocation = (locationId: string) => {
+    setSelectedId(locationId);
+    completeActivity("visit-village", 10);
+  };
+
+  const handleVisitActivity = () => {
+    completeActivity("visit-village", 10);
+  };
+
+  const handleFindPresent = (presentId: string) => {
+    if (foundIdSet.has(presentId)) return;
+    const result = findVillagePresent(presentId);
+    if (!result.next.villagePresentsFound.includes(presentId)) {
+      setFallbackFoundIds((prev) =>
+        prev.includes(presentId) ? prev : [...prev, presentId]
+      );
+    }
+  };
+
+  const progressPercent = Math.round((foundCount / totalPresents) * 100);
 
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
@@ -24,7 +77,7 @@ export function VillageExperience() {
         eyebrow="Explore the North Pole"
         title="Welcome to"
         accentWord="Santa's Village"
-        description="Step inside our snow-covered timber neighborhood. Hover over any landmark on the illustrated map or choose a building below to see daily workshop craft and open its interactive experience."
+        description="Step inside our seven-building timber neighborhood. Click any landmark on the illustrated map to open its activity and spot all five hidden presents for Today's Christmas Challenge."
         imageSrc="/images/wonderland/village-panorama.webp"
         imageAlt="Wide illustrated sunlit Santa's Village surrounded by snowy pines and glowing cottages"
         imageAspectClass="aspect-[16/9]"
@@ -50,21 +103,71 @@ export function VillageExperience() {
 
       {/* Interactive Illustrated Map + Selected Location Inspector */}
       <section id="village-map" className="py-16 md:py-20">
-        <div className="atlas-container space-y-10">
+        <div className="atlas-container space-y-8">
           <SectionHeading
             eyebrow="Interactive Landmark Map"
-            title="Five Corners of the Village"
-            description="Select Elf Quarters, Santa's Workshop, Reindeer Barn, Gift Factory, or Santa's House & Office."
+            title="Seven Corners of the Village"
+            description="Select Elf Quarters, Santa's Workshop, Reindeer Barn, Gift Factory, Santa's House & Office, Christmas Museum, or Elf Academy."
           />
 
+          {/* Today's Christmas Challenge Live Strip */}
+          <div className="wonder-card border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] p-5">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div className="flex items-start gap-3">
+                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-red-soft)] text-[var(--color-red)]">
+                  <Gift className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                    Today&apos;s Christmas Challenge
+                  </p>
+                  <p className="mt-0.5 text-sm text-[var(--color-ink)]">
+                    Find all 5 hidden presents tucked across Santa&apos;s
+                    Village to unlock the Golden Bell badge.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col items-start gap-2 md:items-end">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    aria-live="polite"
+                    className="inline-flex min-h-8 items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1 text-xs font-semibold text-[var(--color-green)]"
+                  >
+                    {foundCount} / {totalPresents} hidden presents found
+                  </span>
+                  {challengeComplete ? (
+                    <span className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[var(--color-green-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--color-green)]">
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                      Golden Bell unlocked
+                    </span>
+                  ) : null}
+                </div>
+                <div
+                  role="progressbar"
+                  aria-label="Hidden presents found"
+                  aria-valuenow={foundCount}
+                  aria-valuemin={0}
+                  aria-valuemax={totalPresents}
+                  className="h-2 w-full overflow-hidden rounded-full bg-[var(--color-border)] md:w-56"
+                >
+                  <div
+                    className="h-full rounded-full bg-[var(--color-green)] transition-all duration-300"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Desktop Interactive Hotspot Board + Mobile Friendly Summary */}
-            <div className="lg:col-span-7">
+            {/* Desktop Interactive Hotspot Board + Mobile Friendly Summary + Present Checklist */}
+            <div className="space-y-5 lg:col-span-7">
               <div className="wonder-card relative hidden overflow-hidden p-3 md:block">
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--radius-input)]">
                   <Image
                     src="/images/wonderland/village-panorama.webp"
-                    alt="Interactive North Pole village map with clickable workshops and cabins"
+                    alt="Interactive North Pole village map with seven clickable buildings and five hidden presents"
                     fill
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="object-cover"
@@ -76,7 +179,7 @@ export function VillageExperience() {
                       <button
                         key={loc.id}
                         type="button"
-                        onClick={() => setSelectedId(loc.id)}
+                        onClick={() => handleSelectLocation(loc.id)}
                         onMouseEnter={() => setHoveredId(loc.id)}
                         onMouseLeave={() => setHoveredId(null)}
                         onFocus={() => setHoveredId(loc.id)}
@@ -84,24 +187,67 @@ export function VillageExperience() {
                         aria-pressed={isSelected}
                         aria-label={`Select ${loc.title}`}
                         style={{ left: `${loc.mapX}%`, top: `${loc.mapY}%` }}
-                        className={`absolute -translate-x-1/2 -translate-y-1/2 inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-3.5 py-1.5 text-xs font-semibold shadow-lg transition-transform duration-150 ${
+                        className={`absolute -translate-x-1/2 -translate-y-1/2 inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-xs font-semibold shadow-lg transition-transform duration-150 ${
                           isSelected
-                            ? "z-20 scale-105 border-white bg-[var(--color-red)] text-white"
-                            : "z-10 border-[var(--color-border)] bg-white/95 text-[var(--color-green)] hover:scale-105 hover:border-[var(--color-red)]"
+                            ? "z-20 scale-105 border-[var(--color-surface)] bg-[var(--color-red)] text-[var(--on-accent)]"
+                            : "z-10 border-[var(--color-border)] bg-[var(--color-surface)]/95 text-[var(--color-green)] hover:scale-105 hover:border-[var(--color-red)]"
                         }`}
                       >
-                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-black/10 text-[11px]">
+                        <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-surface-warm)] text-[11px] font-bold text-[var(--color-green)]">
                           {index + 1}
                         </span>
-                        <span>{loc.title}</span>
+                        <span className="whitespace-nowrap">{loc.title}</span>
+                      </button>
+                    );
+                  })}
+
+                  {VILLAGE_CHALLENGE_PRESENTS.map((present) => {
+                    const isFound = foundIdSet.has(present.id);
+                    return (
+                      <button
+                        key={present.id}
+                        type="button"
+                        onClick={() => handleFindPresent(present.id)}
+                        onMouseEnter={() => setHoveredPresentId(present.id)}
+                        onMouseLeave={() => setHoveredPresentId(null)}
+                        onFocus={() => setHoveredPresentId(present.id)}
+                        onBlur={() => setHoveredPresentId(null)}
+                        aria-pressed={isFound}
+                        aria-label={`Find hidden present: ${present.label}`}
+                        title={present.label}
+                        style={{
+                          left: `${present.mapX}%`,
+                          top: `${present.mapY}%`,
+                        }}
+                        className={`absolute -translate-x-1/2 -translate-y-1/2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border-2 shadow-md transition-transform duration-150 ${
+                          isFound
+                            ? "z-20 border-[var(--color-green)] bg-[var(--color-green-soft)] text-[var(--color-green)]"
+                            : "z-10 border-[var(--color-gold)] bg-[var(--color-surface)]/95 text-[var(--color-red)] hover:scale-110"
+                        }`}
+                      >
+                        {isFound ? (
+                          <CheckCircle2
+                            className="h-5 w-5"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Gift className="h-5 w-5" aria-hidden="true" />
+                        )}
                       </button>
                     );
                   })}
                 </div>
 
                 {/* Hover Live Detail Strip */}
-                <div className="mt-3 flex min-h-11 items-center justify-between rounded-[var(--radius-tight)] bg-[var(--color-surface-warm)] px-4 py-2 text-xs text-[var(--color-ink)]">
-                  {hoveredLocation ? (
+                <div className="mt-3 flex min-h-11 items-center justify-between gap-3 rounded-[var(--radius-tight)] bg-[var(--color-surface-warm)] px-4 py-2 text-xs text-[var(--color-ink)]">
+                  {hoveredPresent ? (
+                    <span>
+                      <strong className="text-[var(--color-red)]">
+                        {hoveredPresent.label}:
+                      </strong>{" "}
+                      {hoveredPresent.hint}
+                    </span>
+                  ) : hoveredLocation ? (
                     <span>
                       <strong className="text-[var(--color-green)]">
                         {hoveredLocation.title}:
@@ -110,11 +256,11 @@ export function VillageExperience() {
                     </span>
                   ) : (
                     <span className="text-[var(--color-muted)]">
-                      Hover or click any numbered marker above to inspect its
-                      workshop station.
+                      Click any numbered building to inspect its station, or tap
+                      the gift markers to collect hidden presents.
                     </span>
                   )}
-                  <span className="font-semibold text-[var(--color-red)]">
+                  <span className="shrink-0 font-semibold text-[var(--color-red)]">
                     Active: {activeLocation.title}
                   </span>
                 </div>
@@ -128,7 +274,7 @@ export function VillageExperience() {
                     <button
                       key={loc.id}
                       type="button"
-                      onClick={() => setSelectedId(loc.id)}
+                      onClick={() => handleSelectLocation(loc.id)}
                       aria-pressed={isSelected}
                       className={`flex min-h-12 items-center justify-between rounded-[var(--radius-card)] border px-4 py-3 text-left transition-colors ${
                         isSelected
@@ -148,6 +294,79 @@ export function VillageExperience() {
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Accessible Keyboard & Mobile Checklist for All 5 Hidden Presents */}
+              <div className="wonder-card p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] pb-3">
+                  <div>
+                    <h3 className="font-display text-2xl text-[var(--color-green)]">
+                      Village Present Hunt Checklist
+                    </h3>
+                    <p className="text-xs text-[var(--color-muted)]">
+                      Follow each clue below or tap the gift markers on the
+                      illustrated map.
+                    </p>
+                  </div>
+                  <span className="font-mono text-xs font-medium text-[var(--color-green)]">
+                    {foundCount}/{totalPresents} found
+                  </span>
+                </div>
+
+                <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {VILLAGE_CHALLENGE_PRESENTS.map((present) => {
+                    const isFound = foundIdSet.has(present.id);
+                    return (
+                      <li key={present.id}>
+                        <button
+                          type="button"
+                          onClick={() => handleFindPresent(present.id)}
+                          aria-pressed={isFound}
+                          aria-label={`${isFound ? "Found" : "Collect"} ${present.label} in challenge checklist`}
+                          className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-[var(--radius-input)] border px-3.5 py-2.5 text-left transition-colors ${
+                            isFound
+                              ? "border-[var(--color-green)] bg-[var(--color-green-soft)] text-[var(--color-green)]"
+                              : "border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-red)]"
+                          }`}
+                        >
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold">
+                              {present.label}
+                            </p>
+                            <p className="text-xs text-[var(--color-muted)]">
+                              {present.hint}
+                            </p>
+                          </div>
+                          <span
+                            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                              isFound
+                                ? "bg-[var(--color-surface)] text-[var(--color-green)]"
+                                : "bg-[var(--color-red-soft)] text-[var(--color-red)]"
+                            }`}
+                          >
+                            {isFound ? (
+                              <>
+                                <CheckCircle2
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                                Found
+                              </>
+                            ) : (
+                              <>
+                                <Gift
+                                  className="h-3.5 w-3.5"
+                                  aria-hidden="true"
+                                />
+                                Collect
+                              </>
+                            )}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             </div>
 
@@ -194,14 +413,27 @@ export function VillageExperience() {
                 </div>
               </div>
 
-              <div className="border-t border-[var(--color-border)] pt-4">
+              <div className="space-y-2.5 border-t border-[var(--color-border)] pt-4">
                 <Link
                   href={activeLocation.actionHref}
+                  onClick={handleVisitActivity}
                   className="btn-wonder-primary inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold"
                 >
                   <span>{activeLocation.actionLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
+
+                {activeLocation.secondaryHref &&
+                activeLocation.secondaryLabel ? (
+                  <Link
+                    href={activeLocation.secondaryHref}
+                    onClick={handleVisitActivity}
+                    className="btn-wonder-secondary inline-flex min-h-11 w-full items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold"
+                  >
+                    <span>{activeLocation.secondaryLabel}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                ) : null}
               </div>
             </aside>
           </div>
@@ -213,11 +445,11 @@ export function VillageExperience() {
         <div className="atlas-container space-y-8">
           <SectionHeading
             eyebrow="Explore Every Landmark"
-            title="All Five Village Stops"
-            description="Jump directly to any building or craft bench from our village directory."
+            title="All Seven Village Stops"
+            description="Jump directly to any building, game bench, or craft studio from our village directory."
           />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {VILLAGE_LOCATIONS.map((loc) => {
               const selected = loc.id === activeLocation.id;
               return (
@@ -238,22 +470,23 @@ export function VillageExperience() {
                       {loc.description}
                     </p>
                   </div>
-                  <div className="mt-4 flex flex-wrap gap-2 pt-3 border-t border-[var(--color-border)]">
+                  <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[var(--color-border)] pt-3">
                     <button
                       type="button"
                       onClick={() => {
-                        setSelectedId(loc.id);
+                        handleSelectLocation(loc.id);
                         document
                           .getElementById("village-map")
                           ?.scrollIntoView({ behavior: "smooth" });
                       }}
-                      className="text-xs font-semibold text-[var(--color-green)] underline underline-offset-4 hover:text-[var(--color-red)]"
+                      className="inline-flex min-h-11 items-center text-xs font-semibold text-[var(--color-green)] underline underline-offset-4 hover:text-[var(--color-red)]"
                     >
                       Inspect stop
                     </button>
                     <Link
                       href={loc.actionHref}
-                      className="ml-auto text-xs font-semibold text-[var(--color-red)] hover:underline"
+                      onClick={handleVisitActivity}
+                      className="ml-auto inline-flex min-h-11 items-center text-xs font-semibold text-[var(--color-red)] hover:underline"
                     >
                       Visit
                     </Link>
