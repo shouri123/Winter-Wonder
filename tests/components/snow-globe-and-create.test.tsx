@@ -1,11 +1,15 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { AudioProvider } from "@/features/audio/AudioProvider";
 import { MotionPreferenceProvider } from "@/lib/preferences";
 import { WonderlandProgressProvider } from "@/features/progress/WonderlandProgressProvider";
 import { SnowGlobeBuilder } from "@/features/snow-globe/SnowGlobeBuilder";
+import {
+  DEFAULT_SNOW_GLOBE_CONFIG,
+  renderSnowGlobeToCanvas,
+} from "@/features/snow-globe/snowGlobeRenderer";
 import { CreateStudioHub } from "@/features/create/CreateStudioHub";
 import { CardStudio } from "@/features/card-studio/CardStudio";
 import * as cardRenderer from "@/features/card-studio/cardRenderer";
@@ -218,5 +222,146 @@ describe("SnowGlobeBuilder & CreateStudioHub", () => {
     );
     // 40 (christmas-creator) + 25 + 20 + 15 + 15 = 115 XP
     expect(progress.xp).toBeGreaterThanOrEqual(115);
+  });
+
+  it("renderSnowGlobeToCanvas passes maxWidth to fillText for plaque inscription", () => {
+    const fillText = vi.fn();
+    const mockCtx = {
+      save: vi.fn(),
+      restore: vi.fn(),
+      translate: vi.fn(),
+      scale: vi.fn(),
+      beginPath: vi.fn(),
+      closePath: vi.fn(),
+      moveTo: vi.fn(),
+      lineTo: vi.fn(),
+      quadraticCurveTo: vi.fn(),
+      arc: vi.fn(),
+      ellipse: vi.fn(),
+      clip: vi.fn(),
+      fill: vi.fn(),
+      stroke: vi.fn(),
+      fillRect: vi.fn(),
+      strokeRect: vi.fn(),
+      fillText,
+      createLinearGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
+      fillStyle: "",
+      strokeStyle: "",
+      lineWidth: 1,
+      lineCap: "butt",
+      globalAlpha: 1,
+      font: "",
+      textAlign: "left",
+      textBaseline: "alphabetic",
+    } as unknown as CanvasRenderingContext2D;
+
+    const canvas = document.createElement("canvas");
+    vi.spyOn(canvas, "getContext").mockReturnValue(mockCtx);
+
+    const plaqueText = "WWWWWWWWWWWWWWWWWWWWWWWW";
+    const rendered = renderSnowGlobeToCanvas(
+      canvas,
+      { ...DEFAULT_SNOW_GLOBE_CONFIG, plaqueText },
+      { size: 960 }
+    );
+
+    expect(rendered).toBe(true);
+    const plaqueCall = fillText.mock.calls.find(
+      (call) => call[0] === plaqueText
+    );
+    expect(plaqueCall).toBeDefined();
+    expect(typeof plaqueCall?.[3]).toBe("number");
+    expect(plaqueCall?.[3]).toBeGreaterThan(0);
+    expect(plaqueCall?.[3]).toBeLessThan(960);
+  });
+
+  it("clears swirl pointer state on pointerLeave and restarts rAF on pointerMove after burst decay", () => {
+    const mockCtx = {
+      save: vi.fn(),
+      restore: vi.fn(),
+      translate: vi.fn(),
+      scale: vi.fn(),
+      beginPath: vi.fn(),
+      closePath: vi.fn(),
+      moveTo: vi.fn(),
+      lineTo: vi.fn(),
+      quadraticCurveTo: vi.fn(),
+      arc: vi.fn(),
+      ellipse: vi.fn(),
+      clip: vi.fn(),
+      fill: vi.fn(),
+      stroke: vi.fn(),
+      fillRect: vi.fn(),
+      strokeRect: vi.fn(),
+      fillText: vi.fn(),
+      createLinearGradient: vi.fn(() => ({ addColorStop: vi.fn() })),
+    } as unknown as CanvasRenderingContext2D;
+
+    const getContextSpy = vi
+      .spyOn(HTMLCanvasElement.prototype, "getContext")
+      .mockReturnValue(mockCtx);
+
+    let nextId = 1;
+    const rafCallbacks = new Map<number, (time: number) => void>();
+    const rafSpy = vi
+      .spyOn(window, "requestAnimationFrame")
+      .mockImplementation((cb) => {
+        const id = nextId++;
+        rafCallbacks.set(id, cb);
+        return id;
+      });
+    const cancelRafSpy = vi
+      .spyOn(window, "cancelAnimationFrame")
+      .mockImplementation((id) => {
+        rafCallbacks.delete(id);
+      });
+
+    renderWithProviders(<SnowGlobeBuilder />);
+    const canvas = screen.getByLabelText(/snow globe preview featuring/i);
+    const stage = canvas.parentElement!;
+
+    // Pointer down starts swirl animation loop
+    fireEvent.pointerDown(stage);
+    expect(rafSpy).toHaveBeenCalled();
+
+    // Simulate ~3 seconds of frames until burst decays and raf loop stops
+    let time = performance.now();
+    for (let i = 0; i < 80 && rafCallbacks.size > 0; i += 1) {
+      const firstEntry = rafCallbacks.entries().next().value as
+        | [number, (time: number) => void]
+        | undefined;
+      if (!firstEntry) break;
+      rafCallbacks.delete(firstEntry[0]);
+      time += 50;
+      firstEntry[1](time);
+    }
+    expect(rafCallbacks.size).toBe(0);
+
+    const callsBeforeDrag = rafSpy.mock.calls.length;
+    // Dragging while pointer is still down restarts rAF loop
+    fireEvent.pointerMove(stage);
+    expect(rafSpy.mock.calls.length).toBeGreaterThan(callsBeforeDrag);
+
+    // Drain rAF loop again
+    for (let i = 0; i < 80 && rafCallbacks.size > 0; i += 1) {
+      const firstEntry = rafCallbacks.entries().next().value as
+        | [number, (time: number) => void]
+        | undefined;
+      if (!firstEntry) break;
+      rafCallbacks.delete(firstEntry[0]);
+      time += 50;
+      firstEntry[1](time);
+    }
+    expect(rafCallbacks.size).toBe(0);
+
+    // Leaving stage clears pointerDown so subsequent pointerMove does not restart rAF
+    fireEvent.pointerLeave(stage);
+    const callsAfterLeave = rafSpy.mock.calls.length;
+    fireEvent.pointerMove(stage);
+    expect(rafSpy.mock.calls.length).toBe(callsAfterLeave);
+
+    getContextSpy.mockRestore();
+    rafSpy.mockRestore();
+    cancelRafSpy.mockRestore();
   });
 });

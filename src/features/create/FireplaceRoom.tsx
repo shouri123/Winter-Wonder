@@ -145,7 +145,7 @@ export function FireplaceRoom() {
                 <button
                   key={item.id}
                   type="button"
-                  aria-pressed={active}
+                  aria-pressed={active && hearthLit}
                   onClick={() => {
                     setMood(item.id);
                     if (!hearthLit) setHearthLit(true);

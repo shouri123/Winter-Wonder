@@ -665,7 +665,7 @@ export function renderSnowGlobeToCanvas(
   ctx.font = `600 ${Math.round(size * 0.028)}px "Instrument Serif", Georgia, serif`;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.fillText(plaqueLabel, cx, plaqueY + plaqueH / 2);
+  ctx.fillText(plaqueLabel, cx, plaqueY + plaqueH / 2, plaqueW * 0.88);
 
   // Subtle colophon
   ctx.fillStyle = PALETTE.muted;

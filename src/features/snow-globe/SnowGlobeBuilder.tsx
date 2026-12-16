@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   BookmarkPlus,
   Download,
@@ -82,25 +82,14 @@ export function SnowGlobeBuilder() {
     setRawConfig((prev) => sanitizeSnowGlobeConfig({ ...prev, ...patch }));
   };
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const rendered = renderSnowGlobeToCanvas(canvas, config, {
-      size: 640,
-      swirlPhase: swirlRef.current.phase,
-      burstIntensity: swirlRef.current.burst,
-      reducedMotion,
-    });
-    setCanvasAvailable(rendered);
-
-    if (!rendered || reducedMotion) {
+  const startAnimationLoop = useCallback(() => {
+    if (reducedMotion || rafRef.current !== null || !canvasRef.current) {
       return;
     }
 
     let lastTime = performance.now();
     const tick = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (now - lastTime) / 1000));
       lastTime = now;
 
       const speed =
@@ -132,8 +121,23 @@ export function SnowGlobeBuilder() {
       }
     };
 
-    if (swirlRef.current.burst > 0.01) {
-      rafRef.current = window.requestAnimationFrame(tick);
+    rafRef.current = window.requestAnimationFrame(tick);
+  }, [config, reducedMotion]);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const rendered = renderSnowGlobeToCanvas(canvas, config, {
+      size: 640,
+      swirlPhase: swirlRef.current.phase,
+      burstIntensity: swirlRef.current.burst,
+      reducedMotion,
+    });
+    setCanvasAvailable(rendered);
+
+    if (rendered && !reducedMotion && swirlRef.current.burst > 0.01) {
+      startAnimationLoop();
     }
 
     return () => {
@@ -142,7 +146,7 @@ export function SnowGlobeBuilder() {
         rafRef.current = null;
       }
     };
-  }, [config, reducedMotion, shakeCount]);
+  }, [config, reducedMotion, shakeCount, startAnimationLoop]);
 
   const triggerShake = (source: "button" | "swirl") => {
     const modeLabel = labelFor(SNOW_GLOBE_MODES, config.snowMode);
@@ -159,6 +163,9 @@ export function SnowGlobeBuilder() {
     swirlRef.current.burst = 1;
     swirlRef.current.phase += 0.4;
     setShakeCount((prev) => prev + 1);
+    if (canvasAvailable) {
+      startAnimationLoop();
+    }
     setLiveMessage(
       source === "swirl"
         ? `Swirled snow inside the glass (${modeLabel}) — flurries settling.`
@@ -175,6 +182,9 @@ export function SnowGlobeBuilder() {
     if (!swirlRef.current.pointerDown || reducedMotion) return;
     swirlRef.current.burst = Math.min(1, swirlRef.current.burst + 0.12);
     swirlRef.current.phase += 0.12;
+    if (canvasAvailable) {
+      startAnimationLoop();
+    }
   };
 
   const handleGlobePointerUp = () => {
@@ -203,7 +213,10 @@ export function SnowGlobeBuilder() {
   const handleExportPng = async () => {
     setExporting(true);
     try {
-      const result = await exportSnowGlobePng(config, { reducedMotion });
+      const result = await exportSnowGlobePng(config, {
+        reducedMotion,
+        swirlPhase: swirlRef.current.phase,
+      });
       if (!result.ok) {
         setLiveMessage(
           "PNG preview prepared locally (direct image encoding is unavailable in this environment)."
@@ -225,7 +238,7 @@ export function SnowGlobeBuilder() {
         document.body.appendChild(link);
         link.click();
         link.remove();
-        URL.revokeObjectURL(url);
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       } else {
         const link = document.createElement("a");
         link.href = result.dataUrl;
@@ -307,6 +320,7 @@ export function SnowGlobeBuilder() {
             onPointerDown={handleGlobePointerDown}
             onPointerMove={handleGlobePointerMove}
             onPointerUp={handleGlobePointerUp}
+            onPointerLeave={handleGlobePointerUp}
             onPointerCancel={handleGlobePointerUp}
             className="relative mx-auto aspect-square w-full max-w-[440px] cursor-grab select-none overflow-hidden rounded-[var(--radius-feature)] border border-[var(--color-border-strong)] bg-[var(--color-page)] active:cursor-grabbing"
           >
