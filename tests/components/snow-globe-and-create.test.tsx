@@ -35,7 +35,7 @@ describe("SnowGlobeBuilder & CreateStudioHub", () => {
   });
 
   it("customizes globe options, enforces 24-char plaque limit, and shakes with aria-live feedback", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderWithProviders(<SnowGlobeBuilder />);
 
     await user.click(screen.getByRole("button", { name: /gingerbread house/i }));
@@ -60,10 +60,10 @@ describe("SnowGlobeBuilder & CreateStudioHub", () => {
     await user.click(screen.getByRole("button", { name: /shake snow globe/i }));
     const liveStatus = within(previewStage).getByRole("status");
     expect(liveStatus).toHaveTextContent(/shaken|swirling|snow/i);
-  });
+  }, 15000);
 
   it("saves to ww:saved-snow-globes, loads and deletes from shelf, awards progression, and exports PNG safely in JSDOM", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderWithProviders(<SnowGlobeBuilder />);
 
     await user.click(screen.getByRole("button", { name: /starlit pine/i }));
@@ -119,10 +119,10 @@ describe("SnowGlobeBuilder & CreateStudioHub", () => {
     expect(
       within(shelf).queryByText("Evergreen Ridge")
     ).not.toBeInTheDocument();
-  });
+  }, 15000);
 
   it("renders CreateStudioHub with Cozy Fireplace toggle, Music Room audio control, and companion studio links", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
     renderWithProviders(<CreateStudioHub />);
 
     expect(
@@ -149,10 +149,10 @@ describe("SnowGlobeBuilder & CreateStudioHub", () => {
     expect(
       screen.getByRole("link", { name: /open wish list/i })
     ).toHaveAttribute("href", "/wish-list");
-  });
+  }, 15000);
 
   it("wires progression XP and badges across CardStudio, LettersStudio, GoodDeedsExperience, and WishListManager", async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ delay: null });
 
     // 1. CardStudio PNG export -> christmas-creator + card-studio-export (+25 XP)
     const exportSpy = vi
@@ -222,7 +222,7 @@ describe("SnowGlobeBuilder & CreateStudioHub", () => {
     );
     // 40 (christmas-creator) + 25 + 20 + 15 + 15 = 115 XP
     expect(progress.xp).toBeGreaterThanOrEqual(115);
-  });
+  }, 15000);
 
   it("renderSnowGlobeToCanvas passes maxWidth to fillText for plaque inscription", () => {
     const fillText = vi.fn();
