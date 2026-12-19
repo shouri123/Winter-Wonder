@@ -113,11 +113,11 @@ describe("HeroSection intro video to static image with snow", () => {
       screen.getByRole("heading", { level: 1, name: /believe in the magic/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: /explore the wonderland/i })
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: /explore wonderland/i })
+    ).toHaveAttribute("href", "/village");
     expect(
-      screen.getByRole("button", { name: /watch the story/i })
-    ).toBeInTheDocument();
+      screen.getByRole("link", { name: /discover the story/i })
+    ).toHaveAttribute("href", "/history");
   });
 
   it("marks video ready on loadedData and reveals hero text and buttons", () => {
@@ -143,10 +143,10 @@ describe("HeroSection intro video to static image with snow", () => {
     });
 
     expect(
-      screen.getByRole("link", { name: /explore the wonderland/i })
+      screen.getByRole("link", { name: /explore wonderland/i })
     ).toBeVisible();
     expect(
-      screen.getByRole("button", { name: /watch the story/i })
+      screen.getByRole("link", { name: /discover the story/i })
     ).toBeVisible();
   });
 });

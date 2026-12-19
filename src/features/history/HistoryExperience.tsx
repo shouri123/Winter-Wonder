@@ -23,6 +23,7 @@ import {
   type HistoryEraId,
   type SantaEvolutionId,
 } from "@/data/history";
+import { FIELD_STORIES } from "@/data/stories";
 import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 import { useMotionPreferences } from "@/lib/preferences";
 
@@ -36,6 +37,9 @@ export function HistoryExperience() {
   const [selectedStageId, setSelectedStageId] = useState<SantaEvolutionId>(
     SANTA_EVOLUTION_STAGES[0].id
   );
+  const [almanacFactStatus, setAlmanacFactStatus] = useState<
+    "idle" | "correct" | "wrong"
+  >("idle");
   // Standalone fallback state so renders outside WonderlandProgressProvider stay fully interactive.
   const [fallbackExploredIds, setFallbackExploredIds] = useState<string[]>([
     HISTORY_ERAS[0].id,
@@ -552,7 +556,94 @@ export function HistoryExperience() {
         </div>
       </section>
 
-      {/* Section 3: History Trivia Callout */}
+      {/* Section 3: Winter Almanac & Field Notes */}
+      <section
+        id="winter-almanac"
+        className="border-t border-[var(--color-border)] bg-[var(--color-surface-warm)] py-16 md:py-20"
+      >
+        <div className="atlas-container space-y-10">
+          <SectionHeading
+            eyebrow="The Winter Almanac"
+            title="Midwinter Field Notes"
+            description="Selected archival essays from European midwinter folklore and the quick Icelandic book-flood fact check."
+          />
+
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:col-span-8">
+              {FIELD_STORIES.map((story) => (
+                <article
+                  key={story.id}
+                  className="wonder-card flex flex-col justify-between gap-4 p-6"
+                >
+                  <div className="space-y-3">
+                    <p className="text-xs font-semibold text-[var(--color-red)]">
+                      {story.category}
+                    </p>
+                    <h3 className="font-display text-2xl text-[var(--color-green)] md:text-3xl">
+                      {story.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[var(--color-ink)]">
+                      {story.excerpt}
+                    </p>
+                    {story.body.map((paragraph) => (
+                      <p
+                        key={paragraph.slice(0, 24)}
+                        className="text-sm leading-relaxed text-[var(--color-muted)]"
+                      >
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+                  <p className="border-t border-[var(--color-border)] pt-3 text-xs text-[var(--color-muted)]">
+                    {story.sourceNote}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <aside className="wonder-card flex flex-col justify-between gap-5 bg-[var(--color-page)] p-6 lg:col-span-4">
+              <div className="space-y-3">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-green)]">
+                  Quick Fact Check
+                </p>
+                <h3 className="font-display text-2xl text-[var(--color-ink)]">
+                  What Icelandic word means &ldquo;Christmas Book Flood&rdquo; —
+                  the custom of gifting books on December 24?
+                </h3>
+                <div className="flex flex-wrap gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setAlmanacFactStatus("correct")}
+                    className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                      almanacFactStatus === "correct"
+                        ? "border-[var(--color-green)] bg-[var(--color-green)] text-white"
+                        : "border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-green)]"
+                    }`}
+                  >
+                    Jolabokaflod
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAlmanacFactStatus("wrong")}
+                    className="min-h-11 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] px-4 py-2 text-sm font-semibold text-[var(--color-ink)] hover:border-[var(--color-green)]"
+                  >
+                    Fika Winter
+                  </button>
+                </div>
+              </div>
+              <p className="border-t border-[var(--color-border)] pt-3 text-xs font-medium text-[var(--color-muted)]">
+                {almanacFactStatus === "correct"
+                  ? "Correct! Jolabokaflod means Christmas Book Flood."
+                  : almanacFactStatus === "wrong"
+                  ? "Not quite, Jolabokaflod is the Icelandic book tradition."
+                  : "Tap an answer to verify."}
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 4: History Trivia Callout */}
       <section className="border-t border-[var(--color-border)] bg-[var(--color-page)] py-14 md:py-16">
         <div className="atlas-container">
           <div className="wonder-card flex flex-col items-start justify-between gap-6 border-[var(--color-border-strong)] bg-[var(--color-surface)] p-6 md:flex-row md:items-center md:p-8">

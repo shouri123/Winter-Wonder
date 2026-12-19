@@ -7,7 +7,7 @@ import { WonderlandProgressProvider } from "@/features/progress/WonderlandProgre
 import { AudioProvider } from "@/features/audio/AudioProvider";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { HolidayDock } from "@/components/layout/HolidayDock";
+import { FloatingRadioPlayer } from "@/components/layout/FloatingRadioPlayer";
 import { SnowfallCanvas } from "@/features/snowfall/SnowfallCanvas";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -28,8 +28,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <main id="main-content" className="flex-1">
                 {children}
               </main>
-              <HolidayDock />
               <SiteFooter />
+              <FloatingRadioPlayer />
             </div>
           </AudioProvider>
         </WonderlandProgressProvider>

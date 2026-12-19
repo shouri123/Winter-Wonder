@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
-import { ArrowRight, Play } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
 import { useMotionPreferences } from "@/lib/preferences";
 import { HeroSnowOverlay } from "@/features/snowfall/HeroSnowOverlay";
 
@@ -129,34 +129,6 @@ export function HeroSection() {
     return () => ctx.revert();
   }, [effectiveVideoReady, reducedMotion]);
 
-  const handleWatchStory = useCallback(() => {
-    if (reducedMotion) {
-      document.getElementById("almanac")?.scrollIntoView({ behavior: "auto" });
-      return;
-    }
-
-    if (fadeTimerRef.current !== null) {
-      window.clearTimeout(fadeTimerRef.current);
-      fadeTimerRef.current = null;
-    }
-
-    hasCompletedIntroThisLoad = false;
-    hasAnimatedTextRef.current = false;
-    setVideoReady(false);
-    setPhase("playing");
-
-    window.requestAnimationFrame(() => {
-      const video = videoRef.current;
-      if (!video) return;
-      video.currentTime = 0;
-      video.muted = true;
-      const playResult = video.play?.();
-      if (playResult && typeof playResult.catch === "function") {
-        playResult.catch(() => transitionToStatic(true));
-      }
-    });
-  }, [reducedMotion, transitionToStatic]);
-
   const showStaticScene = effectivePhase !== "playing";
   const showSnow = showStaticScene && !reducedMotion && snowEnabled;
 
@@ -185,6 +157,7 @@ export function HeroSection() {
           <video
             ref={videoRef}
             src={HERO_VIDEO_SRC}
+            poster={HERO_IMAGE_SRC}
             autoPlay
             muted
             playsInline
@@ -269,20 +242,19 @@ export function HeroSection() {
                 href="/village"
                 className="btn-wonder-primary inline-flex min-h-12 items-center gap-2.5 px-5 py-3 text-sm font-semibold xl:px-6"
               >
-                <span>Explore the Wonderland</span>
+                <span>Explore Wonderland</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <button
-                type="button"
-                onClick={handleWatchStory}
-                className="group inline-flex min-h-12 cursor-pointer items-center gap-2.5 text-sm font-semibold text-[var(--color-ink-warm)] transition-colors hover:text-[var(--color-red)]"
+              <Link
+                href="/history"
+                className="group inline-flex min-h-12 items-center gap-2.5 text-sm font-semibold text-[var(--color-ink-warm)] transition-colors hover:text-[var(--color-red)]"
               >
                 <span className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--color-red)]/35 bg-[var(--color-surface)]/90 text-[var(--color-ink)] shadow-xs transition-transform duration-200 group-hover:scale-105 group-hover:border-[var(--color-red)]">
-                  <Play className="ml-0.5 h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <span>Watch the Story</span>
-              </button>
+                <span>Discover the Story</span>
+              </Link>
             </div>
           </div>
         </div>

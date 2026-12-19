@@ -14,35 +14,38 @@ const KEEPSAKE_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface-warm)] py-14 text-[var(--color-ink)]">
+    <footer className="border-t border-[var(--color-border)] bg-[var(--color-surface-warm)] py-16 text-[var(--color-ink)]">
       <div className="atlas-container">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--color-green)] text-white">
+          <div className="space-y-4 md:col-span-5">
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center gap-2.5 text-[var(--color-green)]"
+            >
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-green)] text-white">
                 <TreePine className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="font-display text-2xl text-[var(--color-green)]">
-                North Pole, Winter Wonder 2026
+                North Pole · Winter Wonder
               </span>
-            </div>
-            <p className="prose-measure mt-4 text-sm leading-relaxed text-[var(--color-muted)]">
-              Explore Santa&apos;s Village, curate a personal Christmas Wish List,
-              celebrate Good Deeds, compose stationery Letters to Santa, and
-              explore interactive holiday traditions.
+            </Link>
+            <p className="prose-measure text-sm leading-relaxed text-[var(--color-muted)]">
+              An interactive Christmas world of stories, traditions, parlour
+              games, and personal keepsakes—built cleanly with zero accounts and
+              private browser storage.
             </p>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="md:col-span-3">
             <h2 className="font-sans text-sm font-semibold text-[var(--color-green)]">
-              Wonderland
+              Explore Destinations
             </h2>
-            <ul className="mt-3 space-y-1">
+            <ul className="mt-3 space-y-0.5">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-11 min-w-11 items-center pr-2 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
+                    className="inline-flex min-h-11 items-center pr-3 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
                   >
                     {item.label}
                   </Link>
@@ -51,43 +54,33 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="md:col-span-4">
             <h2 className="font-sans text-sm font-semibold text-[var(--color-green)]">
-              Keepsakes &amp; Routes
+              Keepsakes &amp; Rituals
             </h2>
-            <ul className="mt-3 space-y-1">
+            <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-0.5">
               {KEEPSAKE_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex min-h-11 min-w-11 items-center pr-2 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
+                    className="inline-flex min-h-11 items-center pr-2 text-sm text-[var(--color-muted)] transition-colors hover:text-[var(--color-red)]"
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <h2 className="font-sans text-sm font-semibold text-[var(--color-green)]">
-              Privacy &amp; Local Storage
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
-              Designed cleanly with no accounts, no email collection, and no
-              hidden tracking. Your Wish List, Good Deeds, Letters, Explorer XP,
-              and Card Studio drafts remain privately on this device.
-            </p>
-            <p className="mt-3 text-xs font-medium text-[var(--color-green)]">
-              Route map features clearly label demonstration stops separately from
-              live telemetry.
+            <p className="mt-4 text-xs leading-relaxed text-[var(--color-muted)]">
+              Wish Lists, Good Deeds, Letters, Explorer XP, and Snow Globes stay
+              privately on this device. Route preview markers denote
+              demonstration stops.
             </p>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-muted)] sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[var(--color-border)] pt-6 text-xs text-[var(--color-muted)] sm:flex-row sm:items-center">
           <p>© 2026 North Pole — Winter Wonder. White-First Seasonal Edition.</p>
-          <p>Target milestone: December 25, 2026 in your local timezone</p>
+          <p>Christmas 2026 countdown anchored to your local timezone</p>
         </div>
       </div>
     </footer>

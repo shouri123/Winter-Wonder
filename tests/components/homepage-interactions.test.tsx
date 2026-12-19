@@ -6,13 +6,11 @@ import { GalleryCarousel } from "@/features/gallery/GalleryCarousel";
 import { HolidayQuiz } from "@/features/quiz/HolidayQuiz";
 import { WishLetter } from "@/features/wishes/WishLetter";
 import { HolidayPicks } from "@/features/picks/HolidayPicks";
-import { AlmanacSection } from "@/components/sections/AlmanacSection";
+import { HearthKitchenSection } from "@/features/recipes/HearthKitchenSection";
+import { HomeExperience } from "@/components/sections/HomeExperience";
 import { GALLERY_ITEMS } from "@/data/gallery";
 import { HOLIDAY_PICKS } from "@/data/picks";
-import { FIELD_STORIES } from "@/data/stories";
-import { REINDEER_CREW } from "@/data/reindeer";
 import { RECIPES } from "@/data/recipes";
-import { TRADITIONS } from "@/data/traditions";
 
 describe("homepage interactive features", () => {
   beforeEach(() => {
@@ -95,17 +93,9 @@ describe("homepage interactive features", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("opens and closes RecipeDialog via Escape with accessible ingredients", async () => {
+  it("opens and closes RecipeDialog via Escape with accessible ingredients inside HearthKitchenSection", async () => {
     const user = userEvent.setup();
-    render(
-      <AlmanacSection
-        traditions={TRADITIONS}
-        stories={FIELD_STORIES}
-        reindeer={REINDEER_CREW}
-        recipes={RECIPES}
-        gallery={GALLERY_ITEMS}
-      />
-    );
+    render(<HearthKitchenSection recipes={RECIPES} />);
 
     const openButtons = screen.getAllByRole("button", { name: /open recipe/i });
     await user.click(openButtons[0]);
@@ -119,5 +109,23 @@ describe("homepage interactive features", () => {
     expect(
       screen.queryByRole("dialog", { name: /spiced gingerbread latte/i })
     ).not.toBeInTheDocument();
+  });
+
+  it("renders focused 4-section homepage architecture without crowded mini-apps", () => {
+    const { container } = render(<HomeExperience />);
+
+    expect(container.querySelector("#home")).toBeInTheDocument();
+    expect(container.querySelector("#destinations")).toBeInTheDocument();
+    expect(container.querySelector("#countdown")).toBeInTheDocument();
+    expect(container.querySelector("#little-magic")).toBeInTheDocument();
+
+    // Displaced features live on their dedicated routes, not on the homepage
+    expect(container.querySelector("#arcade")).toBeNull();
+    expect(container.querySelector("#almanac")).toBeNull();
+    expect(container.querySelector("#memories")).toBeNull();
+
+    // Three Little Magic cards link to /letters, /wish-list, /good-deeds
+    const littleMagic = container.querySelector("#little-magic")!;
+    expect(littleMagic.querySelectorAll("a")).toHaveLength(3);
   });
 });

@@ -11,6 +11,8 @@ import {
   Compass,
   Gift,
   Globe,
+  Heart,
+  HeartHandshake,
   KeyRound,
   Lock,
   RotateCcw,
@@ -21,6 +23,15 @@ import {
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
 import { Dialog } from "@/components/ui/Dialog";
+import { useToast } from "@/components/ui/ToastProvider";
+import { useStoredState } from "@/lib/useStoredState";
+import {
+  DEFAULT_DEEDS_COUNT,
+  MAX_DEEDS_GOAL,
+  getDeedFeedback,
+  getDeedProgressPercent,
+  incrementDeeds,
+} from "@/lib/deeds";
 import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 import {
   ACHIEVEMENT_BADGES,
@@ -93,6 +104,28 @@ function isStationVisited(
 export function JourneyExperience() {
   const { progress, rank, resetProgress } = useWonderlandProgress();
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
+  const { showToast } = useToast();
+  const [deeds, setDeeds] = useStoredState<number>(
+    "ww:good-deeds",
+    DEFAULT_DEEDS_COUNT,
+    (v): v is number =>
+      typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= MAX_DEEDS_GOAL
+  );
+
+  const handleLogJourneyDeed = () => {
+    const next = incrementDeeds(deeds);
+    setDeeds(next);
+    showToast({
+      title:
+        next >= MAX_DEEDS_GOAL
+          ? "Personal goal of 25 deeds reached!"
+          : "Good deed recorded",
+      message: `${next} / ${MAX_DEEDS_GOAL} acts saved on this device.`,
+      tone: "success",
+    });
+  };
+  const deedProgressPct = getDeedProgressPercent(deeds);
+  const deedFeedback = getDeedFeedback(deeds);
 
   const foundPresentsCount = Math.min(5, progress.villagePresentsFound.length);
   const dailyChallengePercent = Math.round((foundPresentsCount / 5) * 100);
@@ -492,6 +525,70 @@ export function JourneyExperience() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Kindness Tracker Summary */}
+      <section
+        id="kindness-tracker"
+        className="border-t border-[var(--color-border)] bg-[var(--color-page)] py-14 md:py-16"
+      >
+        <div className="atlas-container">
+          <div className="wonder-card flex flex-col justify-between gap-6 border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] p-6 md:flex-row md:items-center md:p-8">
+            <div className="max-w-xl space-y-2.5">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+                Kindness Tracker
+              </span>
+              <h2 className="font-display text-3xl text-[var(--color-green)]">
+                Give the Gift of Kindness
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                {deedFeedback}
+              </p>
+              <div className="flex items-baseline gap-2 pt-1 tabular-nums">
+                <span
+                  data-testid="journey-deed-count"
+                  className="font-display text-4xl text-[var(--color-green)]"
+                >
+                  {deeds}
+                </span>
+                <span className="text-sm font-medium text-[var(--color-muted)]">
+                  / {MAX_DEEDS_GOAL} personal deeds
+                </span>
+              </div>
+              <div
+                role="progressbar"
+                aria-valuenow={deeds}
+                aria-valuemin={0}
+                aria-valuemax={MAX_DEEDS_GOAL}
+                aria-label="Personal good deeds progress"
+                className="h-2.5 w-full max-w-md overflow-hidden rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)]"
+              >
+                <div
+                  className="h-full rounded-full bg-[var(--color-green)] transition-[width] duration-300"
+                  style={{ width: `${deedProgressPct}%` }}
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleLogJourneyDeed}
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--color-green)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-green-deep)]"
+              >
+                <Heart className="h-4 w-4" aria-hidden="true" />
+                Log a Good Deed
+              </button>
+              <Link
+                href="/good-deeds"
+                className="btn-wonder-secondary inline-flex min-h-11 items-center px-5 py-2.5 text-sm font-semibold"
+              >
+                Open Kindness Page
+              </Link>
+            </div>
           </div>
         </div>
       </section>

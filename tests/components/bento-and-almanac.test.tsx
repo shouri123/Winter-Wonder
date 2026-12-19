@@ -1,52 +1,68 @@
-import { describe, expect, it, beforeEach } from "vitest";
+import React from "react";
+import { describe, expect, it, beforeEach, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { ToastProvider } from "@/components/ui/ToastProvider";
-import { BentoHighlightsSection } from "@/components/sections/BentoHighlightsSection";
-import { AlmanacSection } from "@/components/sections/AlmanacSection";
-import { MemoriesWall } from "@/features/memories/MemoriesWall";
-import { TRADITIONS } from "@/data/traditions";
-import { INITIAL_MEMORIES } from "@/data/memories";
-import { FIELD_STORIES } from "@/data/stories";
-import { REINDEER_CREW } from "@/data/reindeer";
-import { RECIPES } from "@/data/recipes";
-import { GALLERY_ITEMS } from "@/data/gallery";
+import { WonderlandProgressProvider } from "@/features/progress/WonderlandProgressProvider";
+import { MotionPreferenceProvider } from "@/lib/preferences";
+import { JourneyExperience } from "@/features/progress/JourneyExperience";
+import { HistoryExperience } from "@/features/history/HistoryExperience";
+import { VillageExperience } from "@/features/village/VillageExperience";
+import { AroundWorldExperience } from "@/features/world/AroundWorldExperience";
+import { CreateStudioHub } from "@/features/create/CreateStudioHub";
+import { CountdownSection } from "@/components/sections/CountdownSection";
 
-describe("Bento row, Almanac traditions, and Shared Memories Wall", () => {
+function renderWithProviders(ui: React.ReactElement) {
+  return render(
+    <MotionPreferenceProvider>
+      <ToastProvider>
+        <WonderlandProgressProvider>{ui}</WonderlandProgressProvider>
+      </ToastProvider>
+    </MotionPreferenceProvider>
+  );
+}
+
+describe("Redistributed Wonderland Experiences & Homepage Countdown", () => {
   beforeEach(() => {
     window.localStorage.clear();
+    Object.defineProperty(window, "matchMedia", {
+      writable: true,
+      value: vi.fn().mockImplementation((query: string) => ({
+        matches: false,
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
+    });
   });
 
-  it("increments Good Deeds Tracker and persists count in localStorage", async () => {
-    const user = userEvent.setup();
-    render(
-      <ToastProvider>
-        <BentoHighlightsSection onOpenWishModal={() => {}} />
-      </ToastProvider>
-    );
+  it("renders streamlined CountdownSection with target info and route link", () => {
+    render(<CountdownSection />);
+    expect(
+      screen.getByRole("heading", { name: /until the bells ring/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /preview santa's route/i })
+    ).toHaveAttribute("href", "/track-santa");
+  });
 
-    expect(screen.getByTestId("deed-count")).toHaveTextContent("12");
+  it("hosts Kindness Tracker inside JourneyExperience and persists good deeds locally", async () => {
+    const user = userEvent.setup({ delay: null });
+    renderWithProviders(<JourneyExperience />);
+
+    expect(screen.getByTestId("journey-deed-count")).toHaveTextContent("12");
     await user.click(screen.getByRole("button", { name: /log a good deed/i }));
 
-    expect(screen.getByTestId("deed-count")).toHaveTextContent("13");
+    expect(screen.getByTestId("journey-deed-count")).toHaveTextContent("13");
     expect(window.localStorage.getItem("ww:good-deeds")).toBe("13");
   });
 
-  it("switches Global Traditions Storybook tabs and verifies Almanac fact check", async () => {
-    const user = userEvent.setup();
-    render(
-      <AlmanacSection
-        traditions={TRADITIONS}
-        stories={FIELD_STORIES}
-        reindeer={REINDEER_CREW}
-        recipes={RECIPES}
-        gallery={GALLERY_ITEMS}
-      />
-    );
+  it("hosts Winter Almanac field notes and Jolabokaflod fact check inside HistoryExperience", async () => {
+    const user = userEvent.setup({ delay: null });
+    renderWithProviders(<HistoryExperience />);
 
-    await user.click(screen.getByRole("tab", { name: /iceland/i }));
     expect(
-      screen.getByRole("heading", { name: /jolabokaflod/i })
+      screen.getByRole("heading", { name: /midwinter field notes/i })
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Jolabokaflod" }));
@@ -55,13 +71,34 @@ describe("Bento row, Almanac traditions, and Shared Memories Wall", () => {
     ).toBeInTheDocument();
   });
 
-  it("posts a new seasonal memory locally and labels it Saved on this device", async () => {
-    const user = userEvent.setup();
-    render(
-      <ToastProvider>
-        <MemoriesWall initialMemories={INITIAL_MEMORIES} />
-      </ToastProvider>
-    );
+  it("hosts Reindeer Barn Flight Crew profiles inside VillageExperience", () => {
+    renderWithProviders(<VillageExperience />);
+
+    expect(
+      screen.getByRole("heading", { name: /meet the north pole flight crew/i })
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^dasher$/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^rudolph$/i })).toBeInTheDocument();
+  });
+
+  it("hosts Hearth Kitchen seasonal recipes inside AroundWorldExperience", async () => {
+    const user = userEvent.setup({ delay: null });
+    renderWithProviders(<AroundWorldExperience />);
+
+    expect(
+      screen.getByRole("heading", { name: /hearth kitchen recipes/i })
+    ).toBeInTheDocument();
+    const openButtons = screen.getAllByRole("button", { name: /open recipe/i });
+    await user.click(openButtons[0]);
+
+    expect(
+      screen.getByRole("dialog", { name: /spiced gingerbread latte/i })
+    ).toBeInTheDocument();
+  });
+
+  it("hosts Shared Memories & North Pole Wall inside CreateStudioHub and saves local postcards", async () => {
+    const user = userEvent.setup({ delay: null });
+    renderWithProviders(<CreateStudioHub />);
 
     await user.click(
       screen.getByRole("button", { name: /share your experience/i })
@@ -88,5 +125,5 @@ describe("Bento row, Almanac traditions, and Shared Memories Wall", () => {
     expect(
       screen.getAllByText(/saved on this device/i).length
     ).toBeGreaterThanOrEqual(1);
-  });
+  }, 15000);
 });

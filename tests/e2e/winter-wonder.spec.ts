@@ -52,19 +52,19 @@ const RESPONSIVE_ROUTES = [
   { slug: "track-santa", path: "/track-santa", captureTablet: false, captureMobile: true },
 ] as const;
 
-const EXPECTED_PILLAR_HREFS = [
+const EXPECTED_HOME_DESTINATIONS = [
   "/village",
   "/arcade",
   "/history",
   "/around-the-world",
   "/create",
   "/journey",
-  "#arcade",
+] as const;
+
+const EXPECTED_MAGIC_LINKS = [
+  "/letters",
   "/wish-list",
   "/good-deeds",
-  "/letters",
-  "/track-santa",
-  "/experiences/card-studio",
 ] as const;
 
 test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", () => {
@@ -93,15 +93,30 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
       ).toBeVisible();
 
       if (item.route === "/") {
-        const pillars = page.locator("#pillars");
-        for (const href of EXPECTED_PILLAR_HREFS) {
-          const link = pillars.locator(`a[href="${href}"]`).first();
+        const destinations = page.locator("#destinations");
+        for (const href of EXPECTED_HOME_DESTINATIONS) {
+          const link = destinations.locator(`a[href="${href}"]`).first();
           await expect(link).toBeVisible();
           const box = await link.boundingBox();
           expect(box).not.toBeNull();
           expect(box!.width).toBeGreaterThanOrEqual(44);
           expect(box!.height).toBeGreaterThanOrEqual(44);
         }
+
+        const littleMagic = page.locator("#little-magic");
+        for (const href of EXPECTED_MAGIC_LINKS) {
+          const link = littleMagic.locator(`a[href="${href}"]`).first();
+          await expect(link).toBeVisible();
+          const box = await link.boundingBox();
+          expect(box).not.toBeNull();
+          expect(box!.width).toBeGreaterThanOrEqual(44);
+          expect(box!.height).toBeGreaterThanOrEqual(44);
+        }
+
+        await expect(page.locator("#countdown")).toBeVisible();
+        await expect(page.locator("#arcade")).toHaveCount(0);
+        await expect(page.locator("#almanac")).toHaveCount(0);
+        await expect(page.locator("#memories")).toHaveCount(0);
       }
 
       const images = page.locator("img");
@@ -131,8 +146,6 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
       await page.evaluate(
         () =>
           new Promise<void>((resolve) => {
-            const track = document.querySelector("#gallery .overflow-x-auto");
-            if (track) track.scrollLeft = 0;
             window.scrollTo({ top: 0, behavior: "instant" });
             requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
           })
@@ -204,8 +217,6 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
           await page.evaluate(
             () =>
               new Promise<void>((resolve) => {
-                const track = document.querySelector("#gallery .overflow-x-auto");
-                if (track) track.scrollLeft = 0;
                 window.scrollTo({ top: 0, behavior: "instant" });
                 requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
               })

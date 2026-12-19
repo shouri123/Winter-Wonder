@@ -84,7 +84,7 @@ export const VILLAGE_LOCATIONS: VillageLocation[] = [
     actionLabel: "Open Good Deeds",
     actionHref: "/good-deeds",
     secondaryLabel: "Browse Hearth Recipes",
-    secondaryHref: "/#almanac",
+    secondaryHref: "/around-the-world#hearth-kitchen",
     mapX: 16,
     mapY: 58,
     status: "open",

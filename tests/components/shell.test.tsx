@@ -156,7 +156,8 @@ describe("global shell, navigation, audio, and dialog accessibility", () => {
     });
   });
 
-  it("exposes the 7 Wonderland nav links and preserves keepsake destinations in SiteFooter and HolidayDock", () => {
+  it("exposes the 7 Wonderland nav links, keepsake links in SiteFooter, and floating Christmas Radio player", async () => {
+    const user = userEvent.setup();
     expect(NAV_LINKS).toEqual([
       { label: "Home", href: "/" },
       { label: "Santa's Village", href: "/village" },
@@ -174,10 +175,6 @@ describe("global shell, navigation, audio, and dialog accessibility", () => {
     );
 
     const footer = screen.getByRole("contentinfo");
-    const dock = screen.getByRole("complementary", {
-      name: /north pole holiday dock/i,
-    });
-
     for (const href of [
       "/wish-list",
       "/good-deeds",
@@ -187,7 +184,26 @@ describe("global shell, navigation, audio, and dialog accessibility", () => {
       "/about",
     ]) {
       expect(footer.querySelector(`a[href="${href}"]`)).not.toBeNull();
-      expect(dock.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }
+
+    const floatingRadio = screen.getByRole("complementary", {
+      name: /christmas magic radio player/i,
+    });
+    const radioBtn = screen.getByRole("button", {
+      name: /play christmas magic radio/i,
+    });
+    expect(floatingRadio).toContainElement(radioBtn);
+    expect(radioBtn).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(
+      screen.getByRole("button", { name: /expand christmas magic radio player/i })
+    );
+    expect(screen.getByText(/christmas radio/i)).toBeInTheDocument();
+    await user.click(
+      screen.getByRole("button", { name: /minimize christmas magic radio player/i })
+    );
+    expect(
+      screen.getByRole("button", { name: /expand christmas magic radio player/i })
+    ).toBeInTheDocument();
   });
 });

@@ -23,6 +23,8 @@ import {
   type WorldCountry,
   type WorldCountryId,
 } from "@/data/worldTraditions";
+import { RECIPES } from "@/data/recipes";
+import { HearthKitchenSection } from "@/features/recipes/HearthKitchenSection";
 import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 import { useMotionPreferences } from "@/lib/preferences";
 
@@ -761,6 +763,8 @@ export function AroundWorldExperience() {
           </div>
         </div>
       </section>
+
+      <HearthKitchenSection recipes={RECIPES} />
     </div>
   );
 }

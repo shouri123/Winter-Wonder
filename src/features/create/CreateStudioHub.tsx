@@ -14,6 +14,8 @@ import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
 import { SnowGlobeBuilder } from "@/features/snow-globe/SnowGlobeBuilder";
 import { FireplaceRoom } from "@/features/create/FireplaceRoom";
+import { MemoriesWall } from "@/features/memories/MemoriesWall";
+import { INITIAL_MEMORIES } from "@/data/memories";
 
 const COMPANION_STUDIOS = [
   {
@@ -168,6 +170,8 @@ export function CreateStudioHub() {
           </div>
         </div>
       </section>
+
+      <MemoriesWall initialMemories={INITIAL_MEMORIES} />
     </div>
   );
 }

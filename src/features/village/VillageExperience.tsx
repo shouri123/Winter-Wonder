@@ -19,6 +19,7 @@ import {
   type VillageChallengePresent,
   type VillageLocation,
 } from "@/data/wonderland";
+import { REINDEER_CREW } from "@/data/reindeer";
 import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 
 export function VillageExperience() {
@@ -494,6 +495,61 @@ export function VillageExperience() {
                 </article>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Reindeer Barn Flight Crew */}
+      <section
+        id="reindeer-barn"
+        className="border-t border-[var(--color-border)] bg-[var(--color-page)] py-16 md:py-20"
+      >
+        <div className="atlas-container space-y-10">
+          <SectionHeading
+            eyebrow="Reindeer Barn Roster"
+            title="Meet the North Pole Flight Crew"
+            description="Step inside the red timber Reindeer Barn to meet the four lead navigators keeping every sleigh route steady through December storms."
+            action={
+              <Link
+                href="/track-santa"
+                className="btn-wonder-secondary inline-flex min-h-11 items-center gap-2 px-4 py-2 text-xs font-semibold"
+              >
+                <Compass className="h-4 w-4" aria-hidden="true" />
+                <span>Preview Sleigh Route</span>
+              </Link>
+            }
+          />
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {REINDEER_CREW.map((member) => (
+              <article
+                key={member.id}
+                className="wonder-card flex flex-col justify-between p-5"
+              >
+                <div className="space-y-4">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-surface-warm)]">
+                    <Image
+                      src={member.image}
+                      alt={member.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-xs font-semibold text-[var(--color-red)]">
+                      {member.role}
+                    </p>
+                    <h3 className="font-display text-2xl text-[var(--color-green)]">
+                      {member.name}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                      {member.quote}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
