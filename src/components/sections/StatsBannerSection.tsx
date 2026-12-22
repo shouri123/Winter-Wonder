@@ -71,7 +71,7 @@ export function StatsBannerSection({
       </svg>
 
       <div className="relative bg-[var(--color-green-deep)] py-12 md:py-14">
-        <div className="relative mx-auto flex max-w-7xl items-center justify-center gap-6 px-5 sm:px-6 md:px-8 lg:gap-8 lg:px-10">
+        <div className="atlas-container relative flex items-center justify-center gap-6 lg:gap-8">
           {/* Left Decorative Mini Snowglobe */}
           <FloatingIllustration
             distance={6}

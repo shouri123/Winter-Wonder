@@ -183,115 +183,112 @@ export function GoodDeedsExperience() {
 
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
-      {/* Full-Width Layered Hero matching Good Deeds mockup */}
+      {/* Full-Bleed Layered Hero matching Good Deeds mockup */}
       <section className="relative overflow-hidden bg-[var(--color-page)] pt-6 pb-8 md:pt-8 md:pb-12">
-        <div className="atlas-container relative">
-          <div className="relative min-h-[370px] sm:min-h-[420px] lg:min-h-[460px]">
-            {/* Left Copy sitting cleanly above the snowy left ridge */}
-            <div className="relative z-30 max-w-md space-y-3 pb-44 sm:pb-52 lg:pb-56 lg:pt-4">
-              <h1
-                className="font-hero-display font-bold leading-[1.03] tracking-[-0.025em] text-[var(--color-green-deep)]"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 4.35rem)" }}
-              >
-                Small Deeds, <br />
-                <span className="text-[var(--color-red)]">Big Magic</span>
-              </h1>
-              <p className="max-w-sm text-base leading-relaxed text-[var(--color-muted)] md:text-lg">
-                Christmas is about kindness, love, and making the world a better
-                place—every thoughtful act saved privately on this device.
-              </p>
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => openLogDialog()}
-                  className="btn-wonder-primary inline-flex min-h-11 cursor-pointer items-center gap-2 px-5 py-2.5 text-sm font-semibold"
+        <div className="relative mx-auto w-full max-w-[1600px]">
+          <div className="atlas-container relative">
+            <div className="relative min-h-[370px] sm:min-h-[420px] lg:min-h-[460px]">
+              {/* Left Copy sitting cleanly above the snowy left ridge */}
+              <div className="relative z-30 max-w-md space-y-3 pb-44 sm:pb-52 lg:pb-56 lg:pt-4">
+                <h1
+                  className="font-hero-display font-bold leading-[1.03] tracking-[-0.025em] text-[var(--color-green-deep)]"
+                  style={{ fontSize: "clamp(2.5rem, 5vw, 4.35rem)" }}
                 >
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                  <span>I Did This — Log Deed</span>
-                </button>
-                <a
-                  href="#kindness-progress"
-                  className="btn-wonder-secondary inline-flex min-h-11 items-center px-4 py-2.5 text-xs font-semibold"
-                >
-                  View Meter ({totalPersonal} / {MAX_DEEDS_GOAL})
-                </a>
+                  Small Deeds, <br />
+                  <span className="text-[var(--color-red)]">Big Magic</span>
+                </h1>
+                <p className="max-w-sm text-base leading-relaxed text-[var(--color-muted)] md:text-lg">
+                  Christmas is about kindness, love, and making the world a better
+                  place—every thoughtful act saved privately on this device.
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => openLogDialog()}
+                    className="btn-wonder-primary inline-flex min-h-11 cursor-pointer items-center gap-2 px-5 py-2.5 text-sm font-semibold"
+                  >
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                    <span>I Did This — Log Deed</span>
+                  </button>
+                  <a
+                    href="#kindness-progress"
+                    className="btn-wonder-secondary inline-flex min-h-11 items-center px-4 py-2.5 text-xs font-semibold"
+                  >
+                    View Meter ({totalPersonal} / {MAX_DEEDS_GOAL})
+                  </a>
+                </div>
               </div>
+
+              {/* Layer 2: Decorated Christmas tree anchored right-of-center */}
+              <AnimatedAsset
+                immediate
+                y={18}
+                scale={0.94}
+                duration={0.9}
+                className="pointer-events-none absolute bottom-3 right-[2%] z-10 h-60 w-56 sm:right-[6%] sm:h-80 sm:w-72 lg:right-[10%] lg:h-[380px] lg:w-[340px]"
+              >
+                <GentleSway
+                  degrees={1.1}
+                  duration={5.2}
+                  origin="50% 95%"
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src="/assets/good-deeds/kindness-tree.webp"
+                    alt="Glossy decorated Christmas tree surrounded by red and gold wrapped gifts"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 288px, 340px"
+                    className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(41,39,33,0.12)]"
+                  />
+                </GentleSway>
+              </AnimatedAsset>
+
+              {/* Layer 3: Three children sharing kindness across the foreground snow */}
+              <AnimatedAsset
+                immediate
+                delay={0.18}
+                y={14}
+                scale={0.95}
+                duration={0.75}
+                className="pointer-events-none absolute bottom-3 left-[10%] z-20 h-32 w-60 sm:left-[22%] sm:h-44 sm:w-80 lg:left-[28%] lg:h-52 lg:w-[400px]"
+              >
+                <FloatingIllustration
+                  distance={4}
+                  duration={3.3}
+                  rotate={0.6}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src="/assets/good-deeds/children-giving.webp"
+                    alt="Three cheerful children wearing red and evergreen winter hats sharing kindness"
+                    fill
+                    sizes="(max-width: 1024px) 320px, 400px"
+                    className="object-contain object-bottom"
+                  />
+                </FloatingIllustration>
+              </AnimatedAsset>
             </div>
-
-            {/* Layer 1: Full-width snowy ridge + left pine + right twin pines */}
-            <ParallaxFloat
-              yOffset={8}
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 w-full sm:h-52 lg:h-60"
-            >
-              <div
-                className="relative h-full w-full"
-                style={{
-                  maskImage:
-                    "linear-gradient(to right, transparent 0%, black 3%, black 96%, transparent 100%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to right, transparent 0%, black 3%, black 96%, transparent 100%)",
-                }}
-              >
-                <Image
-                  src="/assets/good-deeds/snowy-ridge.webp"
-                  alt=""
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 1280px"
-                  className="object-contain object-bottom"
-                />
-              </div>
-            </ParallaxFloat>
-
-            {/* Layer 2: Decorated Christmas tree anchored right-of-center */}
-            <AnimatedAsset
-              immediate
-              y={18}
-              scale={0.94}
-              duration={0.9}
-              className="pointer-events-none absolute bottom-3 right-[2%] z-10 h-60 w-56 sm:right-[6%] sm:h-80 sm:w-72 lg:right-[10%] lg:h-[380px] lg:w-[340px]"
-            >
-              <GentleSway
-                degrees={1.1}
-                duration={5.2}
-                origin="50% 95%"
-                className="relative h-full w-full"
-              >
-                <Image
-                  src="/assets/good-deeds/kindness-tree.webp"
-                  alt="Glossy decorated Christmas tree surrounded by red and gold wrapped gifts"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 288px, 340px"
-                  className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(41,39,33,0.12)]"
-                />
-              </GentleSway>
-            </AnimatedAsset>
-
-            {/* Layer 3: Three children sharing kindness across the foreground snow */}
-            <AnimatedAsset
-              immediate
-              delay={0.18}
-              y={14}
-              scale={0.95}
-              duration={0.75}
-              className="pointer-events-none absolute bottom-3 left-[10%] z-20 h-32 w-60 sm:left-[22%] sm:h-44 sm:w-80 lg:left-[28%] lg:h-52 lg:w-[400px]"
-            >
-              <FloatingIllustration
-                distance={4}
-                duration={3.3}
-                rotate={0.6}
-                className="relative h-full w-full"
-              >
-                <Image
-                  src="/assets/good-deeds/children-giving.webp"
-                  alt="Three cheerful children wearing red and evergreen winter hats sharing kindness"
-                  fill
-                  sizes="(max-width: 1024px) 320px, 400px"
-                  className="object-contain object-bottom"
-                />
-              </FloatingIllustration>
-            </AnimatedAsset>
           </div>
+
+          {/* Layer 1: Full-bleed snowy ridge + left pine + right twin pines spanning viewport edge-to-edge without clipping tree tops */}
+          <ParallaxFloat
+            yOffset={8}
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[260px] w-full sm:h-[340px] lg:h-[520px]"
+          >
+            <div className="relative h-full w-full">
+              <Image
+                src="/assets/good-deeds/snowy-ridge.webp"
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover object-bottom"
+              />
+            </div>
+          </ParallaxFloat>
+        </div>
+
+        <div className="atlas-container relative">
 
           {/* Floating 4-Metric White Card Strip with Extracted 3D Metric Icons */}
           <div className="relative z-30 -mt-3 grid grid-cols-2 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] lg:grid-cols-4 lg:px-8 lg:py-6">

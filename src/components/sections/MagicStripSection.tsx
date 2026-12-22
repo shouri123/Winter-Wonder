@@ -16,7 +16,7 @@ export function MagicStripSection() {
       aria-labelledby="magic-strip-heading"
       className="bg-[var(--color-page)] pb-12 text-[var(--color-ink)] md:pb-14"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-8 lg:px-10">
+      <div className="atlas-container">
         <div className="grid grid-cols-1 items-center gap-8 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm md:p-9 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col items-start gap-4 lg:col-span-4">
             <span className="font-mono text-xs font-medium uppercase tracking-[0.08em] text-[var(--color-red)]">

@@ -64,7 +64,7 @@ export function SplitFeaturesSection({
       aria-label="Wish List and Kindness"
       className="bg-[var(--color-page)] pb-12 text-[var(--color-ink)] md:pb-14"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-6 px-5 sm:px-6 md:px-8 lg:grid-cols-2 lg:px-10">
+      <div className="atlas-container grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
         {/* Left: Crimson Wish List Card */}
         <article className="relative grid grid-cols-1 items-center gap-6 overflow-hidden rounded-[var(--radius-feature)] bg-[var(--color-red)] p-6 text-white shadow-sm sm:grid-cols-12 md:p-9">
           <div className="relative z-10 flex flex-col items-start gap-4 sm:col-span-7">

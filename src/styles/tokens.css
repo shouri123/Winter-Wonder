@@ -63,9 +63,9 @@
   --shadow-hover: 0 18px 40px -14px rgba(41, 39, 33, 0.14);
 
   /* Layout */
-  --content-max: 1280px;
+  --content-max: 1520px;
   --reading-max: 66ch;
-  --page-gutter: clamp(18px, 3.8vw, 52px);
+  --page-gutter: clamp(14px, 1.8vw, 28px);
 
   /* Motion */
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);

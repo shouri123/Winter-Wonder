@@ -56,7 +56,7 @@ export function SiteFooter() {
       id="newsletter-footer"
       className="border-t border-[var(--color-border)] bg-[var(--color-surface-warm)] text-[var(--color-ink)]"
     >
-      <div className="mx-auto max-w-7xl space-y-7 px-5 pt-10 pb-20 sm:px-6 md:px-8 lg:px-10 lg:pb-14">
+      <div className="atlas-container space-y-7 pt-10 pb-20 lg:pb-14">
         {/* Main Row: Waving Santa Cutout, Local Note Form, and Quick Icon Shortcuts */}
         <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
           <div className="flex items-center gap-4">

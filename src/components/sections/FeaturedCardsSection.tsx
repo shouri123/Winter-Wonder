@@ -51,7 +51,7 @@ export function FeaturedCardsSection() {
       aria-label="Featured Wonderland Destinations"
       className="bg-[var(--color-page)] pt-10 pb-12 text-[var(--color-ink)] md:pt-12 md:pb-14"
     >
-      <StaggerChildren className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-6 px-5 sm:px-6 md:grid-cols-3 md:px-8 lg:px-10">
+      <StaggerChildren className="atlas-container grid grid-cols-1 items-stretch gap-6 md:grid-cols-3">
         {FEATURED_CARDS.map((card, idx) => (
           <Link
             key={card.id}
