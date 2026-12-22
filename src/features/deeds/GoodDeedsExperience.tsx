@@ -187,7 +187,7 @@ export function GoodDeedsExperience() {
       <section className="relative overflow-hidden bg-[var(--color-page)] pt-6 pb-8 md:pt-8 md:pb-12">
         <div className="relative mx-auto w-full max-w-[1600px]">
           <div className="atlas-container relative">
-            <div className="relative min-h-[370px] sm:min-h-[420px] lg:min-h-[460px]">
+            <div className="relative min-h-[380px] sm:min-h-[440px] lg:min-h-[520px] xl:min-h-[560px]">
               {/* Left Copy sitting cleanly above the snowy left ridge */}
               <div className="relative z-30 max-w-md space-y-3 pb-44 sm:pb-52 lg:pb-56 lg:pt-4">
                 <h1
@@ -271,18 +271,19 @@ export function GoodDeedsExperience() {
             </div>
           </div>
 
-          {/* Layer 1: Full-bleed snowy ridge + left pine + right twin pines spanning viewport edge-to-edge without clipping tree tops */}
+          {/* Layer 1: Full-bleed snowy ridge + left pine + right twin pines preserving full natural height */}
           <ParallaxFloat
             yOffset={8}
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[260px] w-full sm:h-[340px] lg:h-[520px]"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 w-full"
           >
-            <div className="relative h-full w-full">
+            <div className="relative w-full">
               <Image
                 src="/assets/good-deeds/snowy-ridge.webp"
                 alt=""
-                fill
+                width={1200}
+                height={566}
                 sizes="100vw"
-                className="object-cover object-bottom"
+                className="block h-auto w-full object-contain object-bottom"
               />
             </div>
           </ParallaxFloat>

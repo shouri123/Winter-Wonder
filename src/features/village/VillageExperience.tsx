@@ -98,32 +98,33 @@ export function VillageExperience() {
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
       {/* Full-Bleed Panoramic Hero matching Santa's Village mockup */}
-      <section className="relative overflow-hidden bg-[var(--color-page)] pt-6 pb-8 md:pt-8 md:pb-12">
-        {/* Full-bleed desktop snowy mountain + workshop backdrop spanning viewport left-to-right */}
+      <section className="relative overflow-hidden bg-[var(--color-page)] pt-4 pb-8 md:pt-6 md:pb-12">
+        {/* Full-bleed desktop snowy mountain + workshop backdrop preserving full chimney & tree tops */}
         <div className="relative mx-auto w-full max-w-[1600px]">
           <AnimatedAsset
             immediate
-            y={14}
-            scale={0.98}
+            y={12}
+            scale={0.985}
             duration={0.9}
-            className="pointer-events-none relative mx-auto h-[200px] w-full sm:h-[290px] lg:absolute lg:inset-x-0 lg:top-0 lg:h-[460px]"
+            className="pointer-events-none relative w-full lg:absolute lg:inset-x-0 lg:bottom-0"
           >
-            <ParallaxFloat yOffset={14} className="relative h-full w-full">
+            <ParallaxFloat yOffset={12} className="relative w-full">
               <Image
                 src="/assets/village/workshop-house.webp"
                 alt="Snowy glowing North Pole workshop house framed by evergreen pines and distant mountain peaks"
-                fill
+                width={1200}
+                height={515}
                 priority
                 sizes="100vw"
-                className="object-contain object-right-bottom lg:object-cover lg:object-[92%_bottom]"
+                className="block h-auto w-full object-contain object-bottom"
               />
             </ParallaxFloat>
           </AnimatedAsset>
 
           <div className="atlas-container relative">
-            <div className="relative lg:min-h-[470px]">
-              {/* Foreground Left Headline & Subtitle floating over the snowy left vista */}
-              <div className="relative z-20 max-w-md space-y-3 rounded-3xl bg-[radial-gradient(ellipse_at_top_left,rgba(255,254,250,0.92)_58%,rgba(255,254,250,0)_100%)] pt-2 pb-4 lg:pt-8 lg:pr-8">
+            <div className="relative lg:min-h-[540px] xl:min-h-[600px]">
+              {/* Foreground Left Headline & Subtitle floating over the left sky & snow */}
+              <div className="relative z-20 max-w-md space-y-3 rounded-3xl bg-[radial-gradient(ellipse_at_top_left,rgba(255,254,250,0.92)_60%,rgba(255,254,250,0)_100%)] pt-2 pb-4 lg:pt-8 lg:pr-8">
                 <h1
                   className="font-hero-display font-bold leading-[1.03] tracking-[-0.025em] text-[var(--color-green-deep)]"
                   style={{ fontSize: "clamp(2.5rem, 5vw, 4.35rem)" }}
