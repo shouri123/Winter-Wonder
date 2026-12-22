@@ -97,94 +97,91 @@ export function VillageExperience() {
 
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
-      {/* Open Layered Hero matching Santa's Village mockup */}
-      <section className="relative overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-page)] pt-10 pb-8 md:pt-14 md:pb-12">
+      {/* Full-Width Panoramic Hero matching Santa's Village mockup */}
+      <section className="relative overflow-hidden bg-[var(--color-page)] pt-6 pb-8 md:pt-8 md:pb-12">
         <div className="atlas-container relative">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-            <div className="relative z-20 space-y-4 pb-2 lg:col-span-5 lg:pb-10">
-              <span className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-warm)] px-3.5 py-1 text-xs font-semibold text-[var(--color-green)]">
-                Explore the North Pole
-              </span>
+          <div className="relative min-h-[380px] sm:min-h-[430px] lg:min-h-[480px]">
+            {/* Layer 1: Full-width snowy mountain + workshop house sweeping across the horizon */}
+            <AnimatedAsset
+              immediate
+              y={14}
+              scale={0.97}
+              duration={0.9}
+              className="pointer-events-none relative mt-36 h-[210px] w-full sm:mt-24 sm:h-[300px] lg:absolute lg:inset-0 lg:mt-0 lg:h-[440px]"
+            >
+              <ParallaxFloat yOffset={14} className="relative h-full w-full">
+                <Image
+                  src="/assets/village/workshop-house.webp"
+                  alt="Snowy glowing North Pole workshop house framed by evergreen pines and distant mountain peaks"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 1280px"
+                  className="object-contain object-right-bottom"
+                />
+              </ParallaxFloat>
+            </AnimatedAsset>
+
+            {/* Foreground Left Headline & Subtitle floating over the snowy left vista */}
+            <div className="relative z-20 max-w-md space-y-3 pb-4 lg:pt-6">
               <h1
-                className="font-hero-display font-bold leading-[1.04] tracking-[-0.025em] text-[var(--color-green-deep)]"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
+                className="font-hero-display font-bold leading-[1.03] tracking-[-0.025em] text-[var(--color-green-deep)]"
+                style={{ fontSize: "clamp(2.5rem, 5vw, 4.35rem)" }}
               >
                 Welcome to <br />
                 <span className="text-[var(--color-red)]">Santa&apos;s Village</span>
               </h1>
-              <p className="max-w-md text-base leading-relaxed text-[var(--color-muted)] md:text-lg">
+              <p className="max-w-sm text-base leading-relaxed text-[var(--color-muted)] md:text-lg">
                 A magical place where elves work with joy and Santa prepares for
-                Christmas. Click any landmark to explore and spot all five
-                hidden presents.
+                Christmas! Spot all five hidden presents on the map below.
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href="#village-map"
-                  className="btn-wonder-primary inline-flex min-h-12 items-center gap-2 px-6 py-3 text-sm font-semibold"
+                  className="btn-wonder-primary inline-flex min-h-11 items-center gap-2 px-5 py-2.5 text-sm font-semibold"
                 >
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                   <span>Open Interactive Map</span>
                 </a>
                 <Link
                   href="/track-santa"
-                  className="btn-wonder-secondary inline-flex min-h-12 items-center gap-2 px-5 py-3 text-sm font-semibold"
+                  className="btn-wonder-secondary inline-flex min-h-11 items-center gap-1.5 px-4 py-2.5 text-xs font-semibold"
                 >
-                  <Compass className="h-4 w-4" aria-hidden="true" />
-                  <span>Follow Route Preview</span>
+                  <Compass className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Route Preview</span>
                 </Link>
               </div>
             </div>
 
-            {/* Layered Workshop House + Santa & Elves foreground strip */}
-            <div className="relative z-10 h-[260px] sm:h-[340px] lg:col-span-7 lg:h-[390px]">
-              <AnimatedAsset
-                immediate
-                y={18}
-                scale={0.96}
-                duration={0.9}
+            {/* Layer 2: Full-width Santa & Elves strip striding across the entire snow foreground */}
+            <AnimatedAsset
+              immediate
+              delay={0.16}
+              y={14}
+              scale={0.96}
+              duration={0.75}
+              className="pointer-events-none relative z-20 -mt-6 h-28 w-full sm:-mt-10 sm:h-36 lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-44"
+            >
+              <FloatingIllustration
+                distance={4}
+                duration={3.6}
+                rotate={0.5}
                 className="relative h-full w-full"
               >
-                <ParallaxFloat yOffset={16} className="relative h-full w-full">
-                  <Image
-                    src="/assets/village/workshop-house.webp"
-                    alt="Snowy glowing North Pole workshop house framed by frosted evergreen pines"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-contain object-right-bottom"
-                  />
-                </ParallaxFloat>
-              </AnimatedAsset>
-              <AnimatedAsset
-                immediate
-                delay={0.18}
-                y={16}
-                scale={0.95}
-                duration={0.75}
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 w-full sm:h-36 lg:h-40"
-              >
-                <FloatingIllustration
-                  distance={4}
-                  duration={3.6}
-                  rotate={0.6}
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src="/assets/village/santa-and-elves-strip.webp"
-                    alt="Santa Claus, cheerful workshop elves carrying wrapped gifts, a tiny sleigh, and a glowing lamppost"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 680px"
-                    className="object-contain object-bottom drop-shadow-[0_8px_14px_rgba(41,39,33,0.16)]"
-                  />
-                </FloatingIllustration>
-              </AnimatedAsset>
-            </div>
+                <Image
+                  src="/assets/village/santa-and-elves-strip.webp"
+                  alt="Santa Claus, cheerful workshop elves carrying wrapped gifts, a tiny sleigh, and a glowing lamppost"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 1240px"
+                  className="object-contain object-bottom drop-shadow-[0_8px_14px_rgba(41,39,33,0.16)]"
+                />
+              </FloatingIllustration>
+            </AnimatedAsset>
           </div>
 
           {/* Floating 4-Landmark Highlight Pill Bar */}
           <StaggerChildren
             stagger={0.07}
-            className="relative z-20 mt-4 grid grid-cols-1 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4"
+            className="relative z-30 -mt-2 grid grid-cols-1 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4"
           >
             {[
               {

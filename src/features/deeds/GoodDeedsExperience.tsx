@@ -6,15 +6,12 @@ import Link from "next/link";
 import {
   ArrowRight,
   Award,
-  Calendar,
   CheckCircle2,
-  Globe,
   Heart,
   HeartHandshake,
   Leaf,
   Plus,
   Sparkles,
-  Star,
   Trash2,
 } from "lucide-react";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
@@ -24,7 +21,6 @@ import {
   FloatingIllustration,
   GentleSway,
   ParallaxFloat,
-  RevealOnScroll,
   StaggerChildren,
 } from "@/components/christmas/MotionPrimitives";
 import { Dialog } from "@/components/ui/Dialog";
@@ -187,163 +183,186 @@ export function GoodDeedsExperience() {
 
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
-      {/* Layered Open Hero matching Good Deeds mockup */}
-      <section className="relative overflow-hidden bg-[var(--color-page)] pt-10 md:pt-14">
+      {/* Full-Width Layered Hero matching Good Deeds mockup */}
+      <section className="relative overflow-hidden bg-[var(--color-page)] pt-6 pb-8 md:pt-8 md:pb-12">
         <div className="atlas-container relative">
-          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-            <div className="relative z-20 space-y-4 pb-6 lg:col-span-5 lg:pb-14">
-              <span className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-warm)] px-3.5 py-1 text-xs font-semibold text-[var(--color-green)]">
-                Personal Kindness Ledger
-              </span>
+          <div className="relative min-h-[370px] sm:min-h-[420px] lg:min-h-[460px]">
+            {/* Left Copy sitting cleanly above the snowy left ridge */}
+            <div className="relative z-30 max-w-md space-y-3 pb-44 sm:pb-52 lg:pb-56 lg:pt-4">
               <h1
-                className="font-hero-display font-bold leading-[1.04] tracking-[-0.025em] text-[var(--color-green-deep)]"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
+                className="font-hero-display font-bold leading-[1.03] tracking-[-0.025em] text-[var(--color-green-deep)]"
+                style={{ fontSize: "clamp(2.5rem, 5vw, 4.35rem)" }}
               >
                 Small Deeds, <br />
                 <span className="text-[var(--color-red)]">Big Magic</span>
               </h1>
-              <p className="max-w-md text-base leading-relaxed text-[var(--color-muted)] md:text-lg">
-                Christmas is about kindness, love, and making winter brighter.
-                Log thoughtful acts privately on this device and light up all
-                five seasonal milestones.
+              <p className="max-w-sm text-base leading-relaxed text-[var(--color-muted)] md:text-lg">
+                Christmas is about kindness, love, and making the world a better
+                place—every thoughtful act saved privately on this device.
               </p>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <button
                   type="button"
                   onClick={() => openLogDialog()}
-                  className="btn-wonder-primary inline-flex min-h-12 cursor-pointer items-center gap-2 px-6 py-3 text-sm font-semibold"
+                  className="btn-wonder-primary inline-flex min-h-11 cursor-pointer items-center gap-2 px-5 py-2.5 text-sm font-semibold"
                 >
                   <Plus className="h-4 w-4" aria-hidden="true" />
-                  I Did This — Log Deed
+                  <span>I Did This — Log Deed</span>
                 </button>
                 <a
                   href="#kindness-progress"
-                  className="btn-wonder-secondary inline-flex min-h-12 items-center px-5 py-3 text-sm font-semibold"
+                  className="btn-wonder-secondary inline-flex min-h-11 items-center px-4 py-2.5 text-xs font-semibold"
                 >
-                  View Progress ({totalPersonal} / {MAX_DEEDS_GOAL})
+                  View Meter ({totalPersonal} / {MAX_DEEDS_GOAL})
                 </a>
               </div>
             </div>
 
-            {/* Layered Tree + Children Giving + Snowy Ridge */}
-            <div className="relative z-10 h-[280px] sm:h-[340px] lg:col-span-7 lg:h-[370px]">
-              <AnimatedAsset
-                immediate
-                y={20}
-                scale={0.94}
-                duration={0.9}
+            {/* Layer 1: Full-width snowy ridge + left pine + right twin pines */}
+            <ParallaxFloat
+              yOffset={8}
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 w-full sm:h-52 lg:h-60"
+            >
+              <div
+                className="relative h-full w-full"
+                style={{
+                  maskImage:
+                    "linear-gradient(to right, transparent 0%, black 3%, black 96%, transparent 100%)",
+                  WebkitMaskImage:
+                    "linear-gradient(to right, transparent 0%, black 3%, black 96%, transparent 100%)",
+                }}
+              >
+                <Image
+                  src="/assets/good-deeds/snowy-ridge.webp"
+                  alt=""
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 1280px"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </ParallaxFloat>
+
+            {/* Layer 2: Decorated Christmas tree anchored right-of-center */}
+            <AnimatedAsset
+              immediate
+              y={18}
+              scale={0.94}
+              duration={0.9}
+              className="pointer-events-none absolute bottom-3 right-[2%] z-10 h-60 w-56 sm:right-[6%] sm:h-80 sm:w-72 lg:right-[10%] lg:h-[380px] lg:w-[340px]"
+            >
+              <GentleSway
+                degrees={1.1}
+                duration={5.2}
+                origin="50% 95%"
                 className="relative h-full w-full"
               >
-                <GentleSway
-                  degrees={1.1}
-                  duration={5.2}
-                  origin="50% 95%"
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src="/assets/good-deeds/kindness-tree.webp"
-                    alt="Glossy decorated Christmas tree surrounded by red and gold wrapped gifts"
-                    fill
-                    priority
-                    sizes="(max-width: 1024px) 100vw, 420px"
-                    className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(41,39,33,0.12)]"
-                  />
-                </GentleSway>
-              </AnimatedAsset>
-              <AnimatedAsset
-                immediate
-                delay={0.18}
-                y={16}
-                scale={0.94}
-                duration={0.75}
-                className="pointer-events-none absolute inset-x-0 bottom-4 z-20 mx-auto h-36 w-full max-w-[440px] sm:h-44"
+                <Image
+                  src="/assets/good-deeds/kindness-tree.webp"
+                  alt="Glossy decorated Christmas tree surrounded by red and gold wrapped gifts"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 288px, 340px"
+                  className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(41,39,33,0.12)]"
+                />
+              </GentleSway>
+            </AnimatedAsset>
+
+            {/* Layer 3: Three children sharing kindness across the foreground snow */}
+            <AnimatedAsset
+              immediate
+              delay={0.18}
+              y={14}
+              scale={0.95}
+              duration={0.75}
+              className="pointer-events-none absolute bottom-3 left-[10%] z-20 h-32 w-60 sm:left-[22%] sm:h-44 sm:w-80 lg:left-[28%] lg:h-52 lg:w-[400px]"
+            >
+              <FloatingIllustration
+                distance={4}
+                duration={3.3}
+                rotate={0.6}
+                className="relative h-full w-full"
               >
-                <FloatingIllustration
-                  distance={4}
-                  duration={3.3}
-                  rotate={0.7}
-                  className="relative h-full w-full"
-                >
-                  <Image
-                    src="/assets/good-deeds/children-giving.webp"
-                    alt="Three cheerful children wearing red and evergreen winter hats sharing kindness"
-                    fill
-                    sizes="440px"
-                    className="object-contain object-bottom"
-                  />
-                </FloatingIllustration>
-              </AnimatedAsset>
-              <ParallaxFloat
-                yOffset={10}
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 w-full sm:h-20"
-              >
-                <div
-                  className="relative h-full w-full"
-                  style={{
-                    maskImage:
-                      "linear-gradient(to right, transparent 0%, black 5%, black 90%, transparent 100%)",
-                    WebkitMaskImage:
-                      "linear-gradient(to right, transparent 0%, black 5%, black 90%, transparent 100%)",
-                  }}
-                >
-                  <Image
-                    src="/assets/good-deeds/snowy-ridge.webp"
-                    alt=""
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 680px"
-                    className="object-cover object-bottom"
-                  />
-                </div>
-              </ParallaxFloat>
-            </div>
+                <Image
+                  src="/assets/good-deeds/children-giving.webp"
+                  alt="Three cheerful children wearing red and evergreen winter hats sharing kindness"
+                  fill
+                  sizes="(max-width: 1024px) 320px, 400px"
+                  className="object-contain object-bottom"
+                />
+              </FloatingIllustration>
+            </AnimatedAsset>
           </div>
 
-          {/* Honest 4-Metric White Card Strip matching Good Deeds mockup */}
-          <div className="relative z-20 -mt-2 grid grid-cols-2 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] lg:grid-cols-4 lg:p-6">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-warm)] text-[var(--color-gold)]">
-                <Star className="h-5 w-5" aria-hidden="true" />
+          {/* Floating 4-Metric White Card Strip with Extracted 3D Metric Icons */}
+          <div className="relative z-30 -mt-3 grid grid-cols-2 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] lg:grid-cols-4 lg:px-8 lg:py-6">
+            <div className="flex items-center gap-3.5">
+              <span className="relative h-11 w-11 shrink-0">
+                <Image
+                  src="/assets/good-deeds/metric-deeds.webp"
+                  alt=""
+                  fill
+                  sizes="44px"
+                  className="object-contain"
+                />
               </span>
               <div>
-                <p className="font-hero-display text-2xl font-bold tabular-nums text-[var(--color-green-deep)]">
+                <p className="font-hero-display text-2xl font-bold tabular-nums text-[var(--color-green-deep)] md:text-3xl">
                   {totalPersonal} / {MAX_DEEDS_GOAL}
                 </p>
                 <p className="text-xs text-[var(--color-muted)]">Good Deeds Logged</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-red-soft)] text-[var(--color-red)]">
-                <Heart className="h-5 w-5" aria-hidden="true" />
+            <div className="flex items-center gap-3.5 lg:border-l lg:border-[var(--color-border)] lg:pl-6">
+              <span className="relative h-11 w-11 shrink-0">
+                <Image
+                  src="/assets/good-deeds/metric-hearts.webp"
+                  alt=""
+                  fill
+                  sizes="44px"
+                  className="object-contain"
+                />
               </span>
               <div>
-                <p className="font-hero-display text-2xl font-bold tabular-nums text-[var(--color-green-deep)]">
+                <p className="font-hero-display text-2xl font-bold tabular-nums text-[var(--color-green-deep)] md:text-3xl">
                   {unlockedCount} / {DEED_MILESTONE_BADGES.length}
                 </p>
-                <p className="text-xs text-[var(--color-muted)]">Milestones Lit</p>
+                <p className="text-xs text-[var(--color-muted)]">Kind Badges Lit</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-green-soft)] text-[var(--color-green)]">
-                <Globe className="h-5 w-5" aria-hidden="true" />
+            <div className="flex items-center gap-3.5 lg:border-l lg:border-[var(--color-border)] lg:pl-6">
+              <span className="relative h-11 w-11 shrink-0">
+                <Image
+                  src="/assets/good-deeds/metric-countries.webp"
+                  alt=""
+                  fill
+                  sizes="44px"
+                  className="object-contain"
+                />
               </span>
               <div>
-                <p className="font-hero-display text-2xl font-bold tabular-nums text-[var(--color-green-deep)]">
+                <p className="font-hero-display text-2xl font-bold tabular-nums text-[var(--color-green-deep)] md:text-3xl">
                   {KINDNESS_CATEGORIES.length}
                 </p>
                 <p className="text-xs text-[var(--color-muted)]">Kindness Paths</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-surface-warm)] text-[var(--color-red)]">
-                <Calendar className="h-5 w-5" aria-hidden="true" />
+            <div className="flex items-center gap-3.5 lg:border-l lg:border-[var(--color-border)] lg:pl-6">
+              <span className="relative h-11 w-11 shrink-0">
+                <Image
+                  src="/assets/good-deeds/metric-days.webp"
+                  alt=""
+                  fill
+                  sizes="44px"
+                  className="object-contain"
+                />
               </span>
               <div>
                 <p
                   suppressHydrationWarning
-                  className="font-hero-display text-2xl font-bold tabular-nums text-[var(--color-green-deep)]"
+                  className="font-hero-display text-2xl font-bold tabular-nums text-[var(--color-green-deep)] md:text-3xl"
                 >
                   {daysToChristmas}
                 </p>
@@ -354,93 +373,28 @@ export function GoodDeedsExperience() {
         </div>
       </section>
 
-      {/* Personal Progress Tracker & Ornament Achievements */}
-      <section
-        id="kindness-progress"
-        className="border-b border-[var(--color-border)] bg-[var(--color-surface-warm)] py-14"
-      >
+      {/* Choose a Good Deed + Suggestions + Track Your Kindness Journey (right in primary flow matching mockup) */}
+      <section className="pb-16">
         <div className="atlas-container space-y-8">
-          <div className="wonder-card p-6 md:p-8">
-            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div className="rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm md:p-8">
+            <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
-                  Your Device Progress
-                </p>
-                <h2 className="mt-1 font-display text-3xl text-[var(--color-green)] md:text-4xl">
-                  Personal Kindness Meter: {totalPersonal} / {MAX_DEEDS_GOAL}
+                <h2 className="font-hero-display text-3xl font-semibold text-[var(--color-green-deep)] md:text-4xl">
+                  Choose a Good Deed
                 </h2>
                 <p className="mt-1 text-sm text-[var(--color-muted)]">
-                  {getDeedFeedback(Math.min(totalPersonal, MAX_DEEDS_GOAL))}
+                  Pick a kind act and make someone&apos;s day brighter!
                 </p>
               </div>
-              {celebrating ? (
-                <span
-                  role="status"
-                  className="inline-flex items-center gap-2 rounded-full bg-[var(--color-green-soft)] px-4 py-2 text-xs font-semibold text-[var(--color-green)]"
-                >
-                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                  Ornament brightened!
-                </span>
-              ) : null}
+              <button
+                type="button"
+                onClick={() => openLogDialog("", activeCategory)}
+                className="btn-wonder-secondary min-h-11 px-4 text-xs font-semibold"
+              >
+                + Log Custom Deed
+              </button>
             </div>
 
-            <div
-              role="progressbar"
-              aria-valuenow={Math.min(totalPersonal, MAX_DEEDS_GOAL)}
-              aria-valuemin={0}
-              aria-valuemax={MAX_DEEDS_GOAL}
-              aria-label="Personal kindness deeds progress bar"
-              className="mt-5 h-3.5 w-full overflow-hidden rounded-full border border-[var(--color-border-strong)] bg-[var(--color-page)]"
-            >
-              <div
-                className="h-full rounded-full bg-[var(--color-green)] transition-[width] duration-300"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              {DEED_MILESTONE_BADGES.map((badge) => {
-                const unlocked = totalPersonal >= badge.count;
-                return (
-                  <div
-                    key={badge.count}
-                    className={`rounded-[var(--radius-input)] border p-4 transition-colors ${
-                      unlocked
-                        ? "border-[var(--color-green)] bg-[var(--color-green-soft)] text-[var(--color-green)]"
-                        : "border-[var(--color-border)] bg-[var(--color-page)] text-[var(--color-muted)]"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <Award
-                        className={`h-5 w-5 ${
-                          unlocked ? "text-[var(--color-red)]" : "opacity-40"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span className="text-xs font-semibold tabular-nums">
-                        {badge.count} deeds
-                      </span>
-                    </div>
-                    <p className="mt-2 font-display text-xl">{badge.title}</p>
-                    <p className="mt-0.5 text-xs opacity-85">{badge.note}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Four Kindness Categories + Interactive Suggestions */}
-      <section className="py-16">
-        <div className="atlas-container space-y-10">
-          <SectionHeading
-            eyebrow="Choose a Kindness Category"
-            title="Everyday Ways to Brighten Winter"
-            description="Select any category below to view gentle suggestions or record your own good deed."
-          />
-
-          <RevealOnScroll className="rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm md:p-8">
             <StaggerChildren
               stagger={0.07}
               className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
@@ -493,7 +447,7 @@ export function GoodDeedsExperience() {
                 );
               })}
             </StaggerChildren>
-          </RevealOnScroll>
+          </div>
 
           <div className="wonder-card bg-[var(--color-surface-warm)] p-6 md:p-8">
             <div className="flex flex-col justify-between gap-4 border-b border-[var(--color-border)] pb-4 sm:flex-row sm:items-center">
@@ -586,6 +540,83 @@ export function GoodDeedsExperience() {
                   className="object-contain"
                 />
               </FloatingIllustration>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Personal Progress Tracker & Ornament Achievements */}
+      <section
+        id="kindness-progress"
+        className="border-y border-[var(--color-border)] bg-[var(--color-surface-warm)] py-14"
+      >
+        <div className="atlas-container space-y-8">
+          <div className="wonder-card p-6 md:p-8">
+            <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                  Your Device Progress
+                </p>
+                <h2 className="mt-1 font-display text-3xl text-[var(--color-green)] md:text-4xl">
+                  Personal Kindness Meter: {totalPersonal} / {MAX_DEEDS_GOAL}
+                </h2>
+                <p className="mt-1 text-sm text-[var(--color-muted)]">
+                  {getDeedFeedback(Math.min(totalPersonal, MAX_DEEDS_GOAL))}
+                </p>
+              </div>
+              {celebrating ? (
+                <span
+                  role="status"
+                  className="inline-flex items-center gap-2 rounded-full bg-[var(--color-green-soft)] px-4 py-2 text-xs font-semibold text-[var(--color-green)]"
+                >
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  Ornament brightened!
+                </span>
+              ) : null}
+            </div>
+
+            <div
+              role="progressbar"
+              aria-valuenow={Math.min(totalPersonal, MAX_DEEDS_GOAL)}
+              aria-valuemin={0}
+              aria-valuemax={MAX_DEEDS_GOAL}
+              aria-label="Personal kindness deeds progress bar"
+              className="mt-5 h-3.5 w-full overflow-hidden rounded-full border border-[var(--color-border-strong)] bg-[var(--color-page)]"
+            >
+              <div
+                className="h-full rounded-full bg-[var(--color-green)] transition-[width] duration-300"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+              {DEED_MILESTONE_BADGES.map((badge) => {
+                const unlocked = totalPersonal >= badge.count;
+                return (
+                  <div
+                    key={badge.count}
+                    className={`rounded-[var(--radius-input)] border p-4 transition-colors ${
+                      unlocked
+                        ? "border-[var(--color-green)] bg-[var(--color-green-soft)] text-[var(--color-green)]"
+                        : "border-[var(--color-border)] bg-[var(--color-page)] text-[var(--color-muted)]"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <Award
+                        className={`h-5 w-5 ${
+                          unlocked ? "text-[var(--color-red)]" : "opacity-40"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span className="text-xs font-semibold tabular-nums">
+                        {badge.count} deeds
+                      </span>
+                    </div>
+                    <p className="mt-2 font-display text-xl">{badge.title}</p>
+                    <p className="mt-0.5 text-xs opacity-85">{badge.note}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

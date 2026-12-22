@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Clock, Compass, Gift, MapPin, Pause, Play } from "lucide-react";
+import { ArrowRight, Compass, Pause, Play } from "lucide-react";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
 import {
   AnimatedAsset,
@@ -84,39 +84,34 @@ export function TrackSantaExperience() {
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
       {/* Open Split Hero matching Track Santa mockup */}
-      <section className="relative overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-page)] py-10 md:py-14">
-        <div className="atlas-container space-y-10">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-red)]/30 bg-[var(--color-red-soft)] px-3.5 py-1 text-xs font-semibold text-[var(--color-red)]">
-                  <Compass className="h-3.5 w-3.5" aria-hidden="true" />
-                  Demo Route Preview
-                </span>
-                <span className="rounded-full bg-[var(--color-green-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-green)]">
-                  Live Dec 25 Clock Connected
-                </span>
-              </div>
-
+      <section className="relative overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-page)] py-8 md:py-10">
+        <div className="atlas-container space-y-8">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-5">
               <h1
-                className="font-hero-display font-bold leading-[1.04] tracking-[-0.025em] text-[var(--color-green-deep)]"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
+                className="font-hero-display font-bold leading-[1.03] tracking-[-0.025em] text-[var(--color-green-deep)]"
+                style={{ fontSize: "clamp(2.5rem, 5vw, 4.35rem)" }}
               >
-                Follow Santa&apos;s{" "}
+                Follow Santa&apos;s <br />
                 <span className="text-[var(--color-red)]">Journey</span>
               </h1>
 
               <p className="max-w-md text-base leading-relaxed text-[var(--color-muted)]">
-                Preview Santa&apos;s December 24 sample route across northern
-                time zones. Because no live radar telemetry feed is attached,
-                stops are clearly labeled as an interactive demo preview.
+                Follow Santa&apos;s sample preview journey around the world this
+                Christmas Eve—paired with your live local Dec 25 clock.
               </p>
 
-              {/* Christmas Eve Countdown Card matching mockup */}
+              {/* Christmas Eve Countdown Card with signature red ornament dots */}
               <div className="rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)]">
-                <p className="text-center font-display text-lg font-semibold text-[var(--color-green-deep)]">
-                  Christmas Eve Countdown ({snapshot.timezoneLabel})
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-display text-lg font-semibold text-[var(--color-green-deep)]">
+                    Christmas Eve Countdown
+                  </p>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-red-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--color-red)]">
+                    <Compass className="h-3 w-3" aria-hidden="true" />
+                    Demo Route Preview
+                  </span>
+                </div>
                 {snapshot.status === "celebrating" ? (
                   <p className="mt-2 text-center font-display text-2xl text-[var(--color-red)]">
                     {snapshot.celebrationMessage}
@@ -139,6 +134,10 @@ export function TrackSantaExperience() {
                         >
                           {u.value}
                         </span>
+                        <span
+                          aria-hidden="true"
+                          className="mx-auto mt-1 block h-1.5 w-1.5 rounded-full bg-[var(--color-red)]"
+                        />
                         <span className="mt-0.5 block text-[11px] font-medium text-[var(--color-muted)]">
                           {u.label}
                         </span>
@@ -146,6 +145,9 @@ export function TrackSantaExperience() {
                     ))}
                   </div>
                 )}
+                <p className="mt-2 text-center font-mono text-[11px] text-[var(--color-muted)]">
+                  Synced to local timezone: {snapshot.timezoneLabel}
+                </p>
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -173,14 +175,14 @@ export function TrackSantaExperience() {
               </div>
             </div>
 
-            {/* Open Globe with Flying Sleigh & Interactive Route Pins */}
+            {/* Dramatic Large Earth Globe + Soaring Sleigh & Interactive Route Pins */}
             <div className="lg:col-span-7">
               <AnimatedAsset
                 immediate
                 y={16}
                 scale={0.94}
                 duration={0.95}
-                className="relative mx-auto aspect-square w-full max-w-[520px]"
+                className="relative mx-auto aspect-square w-full max-w-[560px]"
               >
                 <FloatingIllustration
                   distance={5}
@@ -193,25 +195,25 @@ export function TrackSantaExperience() {
                     alt="Illustrated earth globe showing continents and golden sample route arcs"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 520px"
-                    className="object-contain p-4 drop-shadow-[0_20px_34px_rgba(18,59,42,0.18)]"
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    className="object-contain p-2 drop-shadow-[0_22px_36px_rgba(18,59,42,0.18)]"
                   />
                 </FloatingIllustration>
 
-                {/* Layered Animated Sleigh & Reindeer Soaring Across Top-Left Horizon */}
+                {/* Layered Animated Sleigh & Reindeer Soaring Across Upper Horizon */}
                 <FloatingIllustration
                   distance={9}
-                  xDistance={10}
+                  xDistance={12}
                   rotate={2.8}
                   duration={3.5}
-                  className="pointer-events-none absolute -left-2 top-3 z-20 h-24 w-48 sm:h-28 sm:w-56"
+                  className="pointer-events-none absolute -left-4 -top-1 z-20 h-28 w-56 sm:h-36 sm:w-72"
                 >
                   <Image
                     src="/assets/track-santa/santa-sleigh.webp"
                     alt=""
                     fill
-                    sizes="224px"
-                    className="object-contain drop-shadow-[0_8px_14px_rgba(41,39,33,0.22)]"
+                    sizes="288px"
+                    className="object-contain drop-shadow-[0_10px_16px_rgba(41,39,33,0.24)]"
                   />
                 </FloatingIllustration>
 
@@ -252,143 +254,207 @@ export function TrackSantaExperience() {
                   );
                 })}
               </AnimatedAsset>
-
-              {/* Compact Route Progress & Controls Bar */}
-              <div className="mx-auto mt-3 max-w-[520px] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-xs">
-                <div className="mb-2 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-[var(--color-green)]">
-                    Demo Stop {stopIdx + 1} of {DEMO_SANTA_ROUTE.length}:{" "}
-                    {currentStop.city}
-                  </span>
-                  <span className="font-mono font-semibold text-[var(--color-red)]">
-                    {Math.round(((stopIdx + 1) / DEMO_SANTA_ROUTE.length) * 100)}%
-                  </span>
-                </div>
-                <div
-                  role="progressbar"
-                  aria-label="Demo Santa route progress"
-                  aria-valuenow={stopIdx + 1}
-                  aria-valuemin={1}
-                  aria-valuemax={DEMO_SANTA_ROUTE.length}
-                  className="mb-3 h-2 w-full overflow-hidden rounded-full bg-[var(--color-surface-warm)]"
-                >
-                  <div
-                    className="h-full rounded-full bg-[var(--color-red)] transition-[width] duration-300"
-                    style={{
-                      width: `${((stopIdx + 1) / DEMO_SANTA_ROUTE.length) * 100}%`,
-                    }}
-                  />
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setStopIdx(
-                          (prev) =>
-                            (prev - 1 + DEMO_SANTA_ROUTE.length) %
-                            DEMO_SANTA_ROUTE.length
-                        )
-                      }
-                      className="btn-wonder-secondary min-h-11 px-4 text-xs font-semibold"
-                    >
-                      Previous Stop
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setStopIdx(
-                          (prev) => (prev + 1) % DEMO_SANTA_ROUTE.length
-                        )
-                      }
-                      className="btn-wonder-primary min-h-11 px-4 text-xs font-semibold"
-                    >
-                      Next Stop
-                    </button>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setAutoAdvance((v) => !v)}
-                    disabled={reducedMotion}
-                    aria-pressed={autoAdvance}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-4 text-xs font-semibold text-[var(--color-green)] disabled:opacity-50"
-                  >
-                    {autoAdvance ? (
-                      <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-                    ) : (
-                      <Play className="h-3.5 w-3.5" aria-hidden="true" />
-                    )}
-                    <span>
-                      {reducedMotion
-                        ? "Autoplay off (Reduced motion)"
-                        : autoAdvance
-                        ? "Pause Demo Route"
-                        : "Play Demo Route"}
-                    </span>
-                  </button>
-                </div>
-              </div>
             </div>
           </div>
 
-          {/* 4-Column Feature Cards matching Track Santa mockup */}
+          {/* 4-Column Feature Cards with Real 3D Circular Badges matching Track Santa mockup */}
           <StaggerChildren
             stagger={0.08}
             className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
             {[
               {
-                icon: Compass,
+                badge: "/assets/track-santa/badge-compass.webp",
                 title: "Santa's Journey",
                 body: "Follow six sample preview stops curving westbound across hemispheres.",
-                accent: "bg-[var(--color-red-soft)] text-[var(--color-red)]",
               },
               {
-                icon: Clock,
+                badge: "/assets/track-santa/badge-clock.webp",
                 title: "Time Zone",
                 body: "Clock adjusts automatically to your device's local timezone.",
-                accent: "bg-[var(--color-green-soft)] text-[var(--color-green)]",
               },
               {
-                icon: MapPin,
+                badge: "/assets/track-santa/badge-stops.webp",
                 title: "Santa's Stops",
                 body: "Inspect traditions from North Pole, Tokyo, Oslo, London, Montreal, and Chicago.",
-                accent: "bg-[var(--color-surface-warm)] text-[var(--color-red)]",
               },
               {
-                icon: Gift,
+                badge: "/assets/track-santa/badge-gift.webp",
                 title: "Get Ready",
                 body: "Keep your honest demo schedule and holiday checklist close at hand.",
-                accent: "bg-[var(--color-green-soft)] text-[var(--color-green)]",
               },
-            ].map((card) => {
-              const Icon = card.icon;
-              return (
-                <article
-                  key={card.title}
-                  className="wonder-card group flex flex-col gap-3 p-6 transition-transform duration-200 hover:-translate-y-0.5"
-                >
-                  <span
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${card.accent}`}
-                  >
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h2 className="font-display text-2xl font-semibold text-[var(--color-green-deep)]">
-                    {card.title}
-                  </h2>
-                  <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                    {card.body}
-                  </p>
-                </article>
-              );
-            })}
+            ].map((card) => (
+              <article
+                key={card.title}
+                className="wonder-card group flex flex-col gap-3 p-6 transition-transform duration-200 hover:-translate-y-0.5"
+              >
+                <span className="relative inline-flex h-16 w-16 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-warm)]/60 p-2.5 shadow-xs transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                  <Image
+                    src={card.badge}
+                    alt=""
+                    width={48}
+                    height={48}
+                    className="h-11 w-11 object-contain"
+                  />
+                </span>
+                <h2 className="font-display text-2xl font-semibold text-[var(--color-green-deep)]">
+                  {card.title}
+                </h2>
+                <p className="text-sm leading-relaxed text-[var(--color-muted)]">
+                  {card.body}
+                </p>
+              </article>
+            ))}
           </StaggerChildren>
+
+          {/* Reminder Banner cleanly completing the Track Santa mockup strip */}
+          <div className="flex flex-col items-center justify-between gap-5 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface-warm)] px-5 py-5 shadow-xs sm:px-6 lg:flex-row">
+            <div className="flex w-full items-center gap-4 lg:w-auto">
+              <FloatingIllustration
+                distance={4}
+                duration={3.7}
+                rotate={-2.5}
+                className="relative h-14 w-14 shrink-0"
+              >
+                <Image
+                  src="/assets/decorations/gift-left.webp"
+                  alt=""
+                  fill
+                  sizes="56px"
+                  className="object-contain"
+                />
+              </FloatingIllustration>
+              <div>
+                <h2 className="font-display text-2xl font-semibold text-[var(--color-red)]">
+                  Don&apos;t miss Santa!
+                </h2>
+                <p className="text-sm text-[var(--color-muted)]">
+                  {reminderNote
+                    ? `Saved locally: “${reminderNote}”`
+                    : "Save a local Christmas Eve reminder note on this device."}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex w-full items-center gap-3 lg:w-auto">
+              <form
+                onSubmit={handleSaveReminder}
+                className="flex w-full flex-col gap-2 rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] p-2 sm:flex-row sm:items-center sm:gap-1 sm:rounded-full sm:p-1 lg:min-w-[360px]"
+              >
+                <label htmlFor="santa-reminder-input" className="sr-only">
+                  Local Christmas Eve reminder note
+                </label>
+                <input
+                  id="santa-reminder-input"
+                  type="text"
+                  value={reminderInput}
+                  onChange={(e) => setReminderInput(e.target.value)}
+                  placeholder="Write a reminder note..."
+                  className="min-h-10 min-w-0 flex-1 border-0 bg-transparent px-4 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  className="btn-wonder-primary inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 px-5 py-2 text-sm font-semibold"
+                >
+                  <span>Save Reminder</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </form>
+              <FloatingIllustration
+                distance={4}
+                duration={4.1}
+                delay={0.35}
+                rotate={2.5}
+                className="relative hidden h-14 w-14 shrink-0 sm:block"
+              >
+                <Image
+                  src="/assets/decorations/gift-right.webp"
+                  alt=""
+                  fill
+                  sizes="56px"
+                  className="object-contain"
+                />
+              </FloatingIllustration>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Active Destination Summary & Text Fallback Milestones */}
+      {/* Route Controls, Active Stop Dossier & Text Fallback Milestones */}
       <section id="how-it-works" className="bg-[var(--color-surface-warm)] py-16">
-        <div className="atlas-container space-y-10">
+        <div className="atlas-container space-y-8">
+          <div className="rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-xs">
+            <div className="mb-2 flex items-center justify-between text-xs">
+              <span className="font-semibold text-[var(--color-green)]">
+                Demo Stop {stopIdx + 1} of {DEMO_SANTA_ROUTE.length}:{" "}
+                {currentStop.city}
+              </span>
+              <span className="font-mono font-semibold text-[var(--color-red)]">
+                {Math.round(((stopIdx + 1) / DEMO_SANTA_ROUTE.length) * 100)}%
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label="Demo Santa route progress"
+              aria-valuenow={stopIdx + 1}
+              aria-valuemin={1}
+              aria-valuemax={DEMO_SANTA_ROUTE.length}
+              className="mb-3 h-2 w-full overflow-hidden rounded-full bg-[var(--color-surface-warm)]"
+            >
+              <div
+                className="h-full rounded-full bg-[var(--color-red)] transition-[width] duration-300"
+                style={{
+                  width: `${((stopIdx + 1) / DEMO_SANTA_ROUTE.length) * 100}%`,
+                }}
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setStopIdx(
+                      (prev) =>
+                        (prev - 1 + DEMO_SANTA_ROUTE.length) %
+                        DEMO_SANTA_ROUTE.length
+                    )
+                  }
+                  className="btn-wonder-secondary min-h-11 px-4 text-xs font-semibold"
+                >
+                  Previous Stop
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setStopIdx((prev) => (prev + 1) % DEMO_SANTA_ROUTE.length)
+                  }
+                  className="btn-wonder-primary min-h-11 px-4 text-xs font-semibold"
+                >
+                  Next Stop
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAutoAdvance((v) => !v)}
+                disabled={reducedMotion}
+                aria-pressed={autoAdvance}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] px-4 text-xs font-semibold text-[var(--color-green)] disabled:opacity-50"
+              >
+                {autoAdvance ? (
+                  <Pause className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>
+                  {reducedMotion
+                    ? "Autoplay off (Reduced motion)"
+                    : autoAdvance
+                    ? "Pause Demo Route"
+                    : "Play Demo Route"}
+                </span>
+              </button>
+            </div>
+          </div>
           <div
             aria-live="polite"
             className="wonder-card grid grid-cols-1 items-center gap-6 p-6 md:grid-cols-12 md:p-8"
@@ -493,77 +559,6 @@ export function TrackSantaExperience() {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </div>
-
-          {/* Bottom Reminder Banner matching Track Santa mockup (honest local save) */}
-          <div className="flex flex-col items-center justify-between gap-5 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-5 shadow-xs sm:px-6 lg:flex-row">
-            <div className="flex w-full items-center gap-4 lg:w-auto">
-              <FloatingIllustration
-                distance={4}
-                duration={3.7}
-                rotate={-2.5}
-                className="relative h-14 w-14 shrink-0"
-              >
-                <Image
-                  src="/assets/decorations/gift-left.webp"
-                  alt=""
-                  fill
-                  sizes="56px"
-                  className="object-contain"
-                />
-              </FloatingIllustration>
-              <div>
-                <h2 className="font-display text-2xl font-semibold text-[var(--color-red)]">
-                  Don&apos;t miss Santa!
-                </h2>
-                <p className="text-sm text-[var(--color-muted)]">
-                  {reminderNote
-                    ? `Saved locally: “${reminderNote}”`
-                    : "Save a local Christmas Eve reminder note on this device."}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex w-full items-center gap-3 lg:w-auto">
-              <form
-                onSubmit={handleSaveReminder}
-                className="flex w-full flex-col gap-2 rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-warm)]/60 p-2 sm:flex-row sm:items-center sm:gap-1 sm:rounded-full sm:p-1 lg:min-w-[360px]"
-              >
-                <label htmlFor="santa-reminder-input" className="sr-only">
-                  Local Christmas Eve reminder note
-                </label>
-                <input
-                  id="santa-reminder-input"
-                  type="text"
-                  value={reminderInput}
-                  onChange={(e) => setReminderInput(e.target.value)}
-                  placeholder="Write a reminder note..."
-                  className="min-h-10 min-w-0 flex-1 border-0 bg-transparent px-4 py-2 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="btn-wonder-primary inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 px-5 py-2 text-sm font-semibold"
-                >
-                  <span>Save Reminder</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </form>
-              <FloatingIllustration
-                distance={4}
-                duration={4.1}
-                delay={0.35}
-                rotate={2.5}
-                className="relative hidden h-14 w-14 shrink-0 sm:block"
-              >
-                <Image
-                  src="/assets/decorations/gift-right.webp"
-                  alt=""
-                  fill
-                  sizes="56px"
-                  className="object-contain"
-                />
-              </FloatingIllustration>
             </div>
           </div>
         </div>

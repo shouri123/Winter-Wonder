@@ -150,14 +150,14 @@ export function WishListManager() {
 
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
-      {/* Open Borderless Hero matching Wish List mockup */}
-      <section className="relative overflow-hidden bg-[var(--color-page)] pt-10 pb-2 md:pt-14">
+      {/* Open Borderless Hero overlapping top-right of the unified Wish List card */}
+      <section className="relative overflow-hidden bg-[var(--color-page)] pt-8 md:pt-12">
         <div className="atlas-container">
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-            <div className="space-y-5 lg:col-span-5">
+          <div className="grid grid-cols-1 items-end gap-4 lg:grid-cols-12">
+            <div className="space-y-4 pb-6 lg:col-span-5 lg:pb-14">
               <h1
-                className="font-hero-display font-bold leading-[1.04] tracking-[-0.025em] text-[var(--color-green-deep)]"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
+                className="font-hero-display font-bold leading-[1.03] tracking-[-0.025em] text-[var(--color-green-deep)]"
+                style={{ fontSize: "clamp(2.5rem, 5vw, 4.35rem)" }}
               >
                 Your Christmas <br />
                 <span className="text-[var(--color-red)]">Wish List</span>
@@ -189,10 +189,10 @@ export function WishListManager() {
               y={18}
               scale={0.95}
               duration={0.9}
-              className="relative h-64 w-full sm:h-80 lg:col-span-7 lg:h-[360px]"
+              className="relative h-64 w-full sm:h-80 lg:col-span-7 lg:-mb-8 lg:h-[400px]"
             >
               <GentleSway
-                degrees={1.2}
+                degrees={1.1}
                 duration={5.2}
                 origin="60% 85%"
                 className="relative h-full w-full"
@@ -211,7 +211,7 @@ export function WishListManager() {
         </div>
       </section>
 
-      <section id="my-wishlist" className="relative z-10 pb-16 md:pb-20">
+      <section id="my-wishlist" className="relative z-20 pb-16 md:pb-20">
         <div className="atlas-container space-y-8">
           {/* Unified White Wish List Card matching mockup */}
           <div className="overflow-hidden rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-soft)]">
