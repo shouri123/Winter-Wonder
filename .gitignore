@@ -8,6 +8,9 @@ test-results/
 .superpowers/
 .worktrees/
 .env*.local
+.dev.vars
 artifacts/
 *.tsbuildinfo
 next-env.d.ts
+.vinext/
+.cloudflare/
