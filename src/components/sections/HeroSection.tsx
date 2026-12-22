@@ -176,12 +176,12 @@ export function HeroSection() {
         <HeroSnowOverlay active={showSnow} />
       </div>
 
-      {/* Hero typography: below visual stage on < lg, floating cleanly in left winter sky on lg+ */}
-      <div className="relative z-20 bg-[#f7f3ea] py-8 sm:py-10 lg:pointer-events-none lg:absolute lg:inset-0 lg:flex lg:items-center lg:bg-transparent lg:py-0 lg:pt-10">
-        <div className="atlas-container">
+      {/* Hero typography: below visual stage on < lg, positioned cleanly in the open left sky on lg+ */}
+      <div className="relative z-20 bg-[#f7f3ea] py-8 sm:py-10 lg:pointer-events-none lg:absolute lg:inset-0 lg:bg-transparent lg:py-0">
+        <div className="px-[var(--page-gutter)] lg:px-0">
           <div
             ref={heroContentRef}
-            className="max-w-[430px] space-y-5 lg:pointer-events-auto lg:ml-0 lg:max-w-[395px] xl:ml-[5%] xl:max-w-[460px]"
+            className="max-w-[430px] space-y-5 lg:pointer-events-auto lg:absolute lg:left-[8.5%] lg:top-[22%] lg:max-w-[36vw] lg:space-y-6 xl:left-[10%] xl:top-[24%] xl:max-w-[34vw]"
           >
             <div
               className={`hero-stagger inline-flex items-center gap-2 rounded-full border border-[#d9a441]/60 bg-[#fffefa]/88 px-3.5 py-1.5 shadow-[0_4px_14px_-8px_rgba(41,39,33,0.18)] backdrop-blur-xs ${
@@ -203,10 +203,10 @@ export function HeroSection() {
             </div>
 
             <h1
-              className={`hero-stagger font-hero-display font-medium leading-[0.98] tracking-[-0.02em] text-[var(--color-green-deep)] ${
+              className={`hero-stagger font-hero-display font-medium leading-[0.95] tracking-[-0.025em] text-[var(--color-green-deep)] ${
                 effectiveVideoReady ? "opacity-100" : "opacity-0"
               }`}
-              style={{ fontSize: "clamp(2.85rem, 5vw, 4.75rem)" }}
+              style={{ fontSize: "clamp(2.85rem, 5.8vw, 5.5rem)" }}
             >
               Believe in{" "}
               <br />
@@ -225,7 +225,7 @@ export function HeroSection() {
             </h1>
 
             <p
-              className={`hero-stagger max-w-[335px] text-[15px] leading-[1.6] text-[var(--color-ink-warm)] sm:text-base ${
+              className={`hero-stagger max-w-[355px] text-[15px] leading-[1.6] text-[var(--color-ink-warm)] sm:text-base lg:text-[17px] ${
                 effectiveVideoReady ? "opacity-100" : "opacity-0"
               }`}
             >

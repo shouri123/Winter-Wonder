@@ -111,21 +111,29 @@ describe("homepage interactive features", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("renders focused 4-section homepage architecture without crowded mini-apps", () => {
-    const { container } = render(<HomeExperience />);
+  it("renders Stitch-styled homepage sections and syncs Do a Good Deed with stats banner", async () => {
+    const user = userEvent.setup({ delay: null });
+    const { container } = render(
+      <ToastProvider>
+        <HomeExperience />
+      </ToastProvider>
+    );
 
     expect(container.querySelector("#home")).toBeInTheDocument();
-    expect(container.querySelector("#destinations")).toBeInTheDocument();
-    expect(container.querySelector("#countdown")).toBeInTheDocument();
-    expect(container.querySelector("#little-magic")).toBeInTheDocument();
+    expect(container.querySelector("#featured-cards")).toBeInTheDocument();
+    expect(container.querySelector("#magic-strip")).toBeInTheDocument();
+    expect(container.querySelector("#split-features")).toBeInTheDocument();
+    expect(container.querySelector("#stats-banner")).toBeInTheDocument();
 
     // Displaced features live on their dedicated routes, not on the homepage
     expect(container.querySelector("#arcade")).toBeNull();
     expect(container.querySelector("#almanac")).toBeNull();
     expect(container.querySelector("#memories")).toBeNull();
 
-    // Three Little Magic cards link to /letters, /wish-list, /good-deeds
-    const littleMagic = container.querySelector("#little-magic")!;
-    expect(littleMagic.querySelectorAll("a")).toHaveLength(3);
+    // Do a Good Deed updates local count in SplitFeaturesSection and StatsBannerSection in lockstep
+    expect(screen.getByTestId("stats-deed-count")).toHaveTextContent("12");
+    await user.click(screen.getByRole("button", { name: /do a good deed/i }));
+    expect(screen.getByTestId("stats-deed-count")).toHaveTextContent("13");
+    expect(window.localStorage.getItem("ww:good-deeds")).toBe("13");
   });
 });

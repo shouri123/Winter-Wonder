@@ -10,7 +10,7 @@ import { HistoryExperience } from "@/features/history/HistoryExperience";
 import { VillageExperience } from "@/features/village/VillageExperience";
 import { AroundWorldExperience } from "@/features/world/AroundWorldExperience";
 import { CreateStudioHub } from "@/features/create/CreateStudioHub";
-import { CountdownSection } from "@/components/sections/CountdownSection";
+import { StatsBannerSection } from "@/components/sections/StatsBannerSection";
 
 function renderWithProviders(ui: React.ReactElement) {
   return render(
@@ -36,14 +36,12 @@ describe("Redistributed Wonderland Experiences & Homepage Countdown", () => {
     });
   });
 
-  it("renders streamlined CountdownSection with target info and route link", () => {
-    render(<CountdownSection />);
-    expect(
-      screen.getByRole("heading", { name: /until the bells ring/i })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: /preview santa's route/i })
-    ).toHaveAttribute("href", "/track-santa");
+  it("renders honest StatsBannerSection with real live metrics", () => {
+    render(<StatsBannerSection />);
+    expect(screen.getByText(/wonderland wings/i)).toBeInTheDocument();
+    expect(screen.getByText(/world traditions/i)).toBeInTheDocument();
+    expect(screen.getByTestId("stats-deed-count")).toHaveTextContent("12");
+    expect(screen.getByTestId("stats-days-count")).toBeInTheDocument();
   });
 
   it("hosts Kindness Tracker inside JourneyExperience and persists good deeds locally", async () => {
