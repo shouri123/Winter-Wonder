@@ -40,6 +40,8 @@ const WISH_CATEGORY_ICONS: Partial<Record<WishCategory, string>> = {
   electronics: "/assets/wish-list/cat-electronics.webp",
 };
 
+const EMPTY_WISHES: WishItem[] = [];
+
 export function WishListManager() {
   const titleId = useId();
   const noteId = useId();
@@ -47,7 +49,7 @@ export function WishListManager() {
 
   const [wishes, setWishes] = useStoredState<WishItem[]>(
     "ww:wishlist",
-    SAMPLE_INITIAL_WISHES,
+    EMPTY_WISHES,
     isWishArray
   );
   const [filter, setFilter] = useState<WishCategory | "all">("all");
@@ -275,14 +277,32 @@ export function WishListManager() {
                     }
                     description="Add a gift idea, book title, or winter coat so it stays neatly organised right here on your device."
                     action={
-                      <button
-                        type="button"
-                        onClick={openAddDialog}
-                        className="btn-wonder-primary inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold"
-                      >
-                        <Plus className="h-4 w-4" aria-hidden="true" />
-                        Add Your First Wish
-                      </button>
+                      <div className="flex flex-wrap items-center justify-center gap-3">
+                        <button
+                          type="button"
+                          onClick={openAddDialog}
+                          className="btn-wonder-primary inline-flex min-h-11 items-center gap-2 px-5 text-sm font-semibold"
+                        >
+                          <Plus className="h-4 w-4" aria-hidden="true" />
+                          Add Your First Wish
+                        </button>
+                        {wishes.length === 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setWishes(SAMPLE_INITIAL_WISHES);
+                              showToast({
+                                title: "Example wishes loaded",
+                                message: "Edit or remove any example item whenever you like.",
+                                tone: "info",
+                              });
+                            }}
+                            className="btn-wonder-secondary inline-flex min-h-11 items-center px-5 text-sm font-semibold"
+                          >
+                            Load Example Wishes
+                          </button>
+                        ) : null}
+                      </div>
                     }
                   />
                 ) : (

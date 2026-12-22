@@ -161,7 +161,7 @@ describe("White-First Wonderland inner destinations", () => {
     const didButtons = screen.getAllByRole("button", { name: "I Did This" });
     await user.click(didButtons[0]);
 
-    expect(window.localStorage.getItem("ww:good-deeds")).toBe("13");
+    expect(window.localStorage.getItem("ww:good-deeds")).toBe("1");
     expect(screen.getAllByText(/refill a backyard bird feeder/i).length).toBeGreaterThanOrEqual(1);
   });
 

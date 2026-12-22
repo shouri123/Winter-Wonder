@@ -40,7 +40,7 @@ describe("Redistributed Wonderland Experiences & Homepage Countdown", () => {
     render(<StatsBannerSection />);
     expect(screen.getByText(/wonderland wings/i)).toBeInTheDocument();
     expect(screen.getByText(/world traditions/i)).toBeInTheDocument();
-    expect(screen.getByTestId("stats-deed-count")).toHaveTextContent("12");
+    expect(screen.getByTestId("stats-deed-count")).toHaveTextContent("0");
     expect(screen.getByTestId("stats-days-count")).toBeInTheDocument();
   });
 
@@ -48,11 +48,11 @@ describe("Redistributed Wonderland Experiences & Homepage Countdown", () => {
     const user = userEvent.setup({ delay: null });
     renderWithProviders(<JourneyExperience />);
 
-    expect(screen.getByTestId("journey-deed-count")).toHaveTextContent("12");
+    expect(screen.getByTestId("journey-deed-count")).toHaveTextContent("0");
     await user.click(screen.getByRole("button", { name: /log a good deed/i }));
 
-    expect(screen.getByTestId("journey-deed-count")).toHaveTextContent("13");
-    expect(window.localStorage.getItem("ww:good-deeds")).toBe("13");
+    expect(screen.getByTestId("journey-deed-count")).toHaveTextContent("1");
+    expect(window.localStorage.getItem("ww:good-deeds")).toBe("1");
   });
 
   it("hosts Winter Almanac field notes and Jolabokaflod fact check inside HistoryExperience", async () => {

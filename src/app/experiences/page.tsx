@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 
 export default function ExperiencesIndexPage() {
   const available = EXPERIENCES.filter((e) => e.status === "available");
-  const upcoming = EXPERIENCES.filter((e) => e.status === "planned");
 
   return (
     <section className="bg-[var(--color-page)] py-12 text-[var(--color-ink)] md:py-16">
@@ -66,35 +65,6 @@ export default function ExperiencesIndexPage() {
               </div>
             </article>
           ))}
-        </div>
-
-        <div id="upcoming" className="border-t border-[var(--color-border)] pt-10">
-          <h2 className="font-display text-3xl text-[var(--color-green)]">
-            Roadmap &amp; Seasonal Stations
-          </h2>
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {upcoming.map((exp) => (
-              <article
-                key={exp.slug}
-                className="wonder-card bg-[var(--color-surface-warm)] p-6"
-              >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-[var(--color-muted)]">
-                    {exp.coordinates}
-                  </span>
-                  <span className="font-semibold text-[var(--color-red)]">
-                    {exp.actionLabel}
-                  </span>
-                </div>
-                <h3 className="mt-3 font-display text-2xl text-[var(--color-green)]">
-                  {exp.title}
-                </h3>
-                <p className="mt-2 text-sm text-[var(--color-muted)]">
-                  {exp.description}
-                </p>
-              </article>
-            ))}
-          </div>
         </div>
       </div>
     </section>

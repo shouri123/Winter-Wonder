@@ -1,4 +1,4 @@
-export const DEFAULT_DEEDS_COUNT = 12;
+export const DEFAULT_DEEDS_COUNT = 0;
 export const MAX_DEEDS_GOAL = 25;
 
 export function clampDeeds(value: number): number {

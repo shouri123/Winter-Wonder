@@ -131,9 +131,9 @@ describe("homepage interactive features", () => {
     expect(container.querySelector("#memories")).toBeNull();
 
     // Do a Good Deed updates local count in SplitFeaturesSection and StatsBannerSection in lockstep
-    expect(screen.getByTestId("stats-deed-count")).toHaveTextContent("12");
+    expect(screen.getByTestId("stats-deed-count")).toHaveTextContent("0");
     await user.click(screen.getByRole("button", { name: /do a good deed/i }));
-    expect(screen.getByTestId("stats-deed-count")).toHaveTextContent("13");
-    expect(window.localStorage.getItem("ww:good-deeds")).toBe("13");
+    expect(screen.getByTestId("stats-deed-count")).toHaveTextContent("1");
+    expect(window.localStorage.getItem("ww:good-deeds")).toBe("1");
   });
 });

@@ -76,12 +76,12 @@ export function SiteFooter() {
             </GentleSway>
             <div className="space-y-0.5">
               <h2 className="font-hero-display text-[24px] font-semibold leading-[30px] tracking-[-0.015em] text-[var(--color-green-deep)] md:text-[28px] md:leading-[34px]">
-                Stay Updated with Santa!
+                Save a Holiday Reminder
               </h2>
               <p className="text-sm leading-snug text-[var(--color-muted)]">
                 {savedReminder
                   ? `Saved locally: “${savedReminder}”`
-                  : "Save a holiday reminder note privately on this device."}
+                  : "Saved privately in your browser—no email subscription or alerts sent."}
               </p>
             </div>
           </div>

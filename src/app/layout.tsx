@@ -87,6 +87,21 @@ export const metadata: Metadata = {
     description:
       "A white-first Christmas Wonderland with Santa's Village, Wish List, Good Deeds, Letters to Santa, and Track Santa.",
     type: "website",
+    images: [
+      {
+        url: "/images/og-winter-wonder.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Crystal Christmas snowglobe holding a glowing snowy North Pole village",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "North Pole — Winter Wonder 2026",
+    description:
+      "Explore Santa's Village, play workshop mini-games, write a Letter to Santa, and track Good Deeds.",
+    images: ["/images/og-winter-wonder.jpg"],
   },
 };
 

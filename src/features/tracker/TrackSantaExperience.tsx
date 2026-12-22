@@ -159,7 +159,7 @@ export function TrackSantaExperience() {
                   className="btn-wonder-primary inline-flex min-h-12 cursor-pointer items-center gap-2 px-6 py-3 text-sm font-semibold disabled:opacity-50"
                 >
                   <span>
-                    {autoAdvance ? "Pause Demo Route" : "Track Santa Now"}
+                    {autoAdvance ? "Pause Demo Route" : "Start Route Preview"}
                   </span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
