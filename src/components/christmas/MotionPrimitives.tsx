@@ -30,17 +30,16 @@ export function RevealOnScroll({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         el,
-        { opacity: 0, y },
+        { y },
         {
-          opacity: 1,
           y: 0,
           duration: 0.65,
           delay,
           ease: "power3.out",
-          clearProps: "transform,opacity",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: "top 92%",
             once: true,
           },
         }
@@ -285,19 +284,18 @@ export function StaggerChildren({
     const ctx = gsap.context(() => {
       gsap.fromTo(
         items,
-        { opacity: 0, y, scale: 0.96 },
+        { y, scale: 0.97 },
         {
-          opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.6,
+          duration: 0.55,
           delay,
           stagger,
           ease: "power3.out",
-          clearProps: "transform,opacity",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: el,
-            start: "top 90%",
+            start: "top 92%",
             once: true,
           },
         }

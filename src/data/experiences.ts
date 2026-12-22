@@ -18,7 +18,7 @@ export const EXPERIENCES: ExperienceEntry[] = [
     summary: "Midwinter history, folklore archives, and hearthside kitchen recipes.",
     description:
       "Explore documented midwinter origins alongside two seasonal kitchen staples prepared for quiet December nights.",
-    href: "/#stories",
+    href: "/history#winter-almanac",
     status: "available",
     actionLabel: "Read Field Notes",
     coordinates: "Station 02, Archive",

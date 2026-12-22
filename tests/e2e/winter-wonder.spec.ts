@@ -31,6 +31,9 @@ const WONDERLAND_ROUTES = [
   { slug: "good-deeds", route: "/good-deeds", heading: /small deeds, big magic/i, hasImg: true },
   { slug: "letters", route: "/letters", heading: /letter to santa/i, hasImg: true },
   { slug: "track-santa", route: "/track-santa", heading: /follow santa's journey/i, hasImg: true },
+  { slug: "about", route: "/about", heading: /warm winter nights/i, hasImg: true },
+  { slug: "experiences", route: "/experiences", heading: /north pole stations/i, hasImg: false },
+  { slug: "card-studio", route: "/experiences/card-studio", heading: /christmas card studio/i, hasImg: false },
 ] as const;
 
 const RESPONSIVE_ROUTES = [
@@ -50,6 +53,9 @@ const RESPONSIVE_ROUTES = [
   { slug: "good-deeds", path: "/good-deeds", captureTablet: false, captureMobile: true },
   { slug: "letters", path: "/letters", captureTablet: false, captureMobile: true },
   { slug: "track-santa", path: "/track-santa", captureTablet: false, captureMobile: true },
+  { slug: "about", path: "/about", captureTablet: false, captureMobile: true },
+  { slug: "experiences", path: "/experiences", captureTablet: false, captureMobile: true },
+  { slug: "card-studio", path: "/experiences/card-studio", captureTablet: false, captureMobile: true },
 ] as const;
 
 const EXPECTED_FEATURED_HREFS = [
@@ -122,7 +128,7 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
       const count = await images.count();
       if (item.hasImg) {
         expect(count, `Expected at least one image on ${item.route}`).toBeGreaterThan(0);
-      } else {
+      } else if (item.route === "/experiences/snow-globe") {
         await expect(page.locator("canvas").first()).toBeVisible();
       }
 
