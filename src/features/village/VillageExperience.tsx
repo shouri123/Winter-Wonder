@@ -92,62 +92,212 @@ export function VillageExperience() {
 
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
-      <PageHero
-        eyebrow="Explore the North Pole"
-        title="Welcome to"
-        accentWord="Santa's Village"
-        description="Step inside our seven-building timber neighborhood. Click any landmark on the illustrated map to open its activity and spot all five hidden presents for Today's Christmas Challenge."
-        imageSrc="/assets/village/workshop-house.webp"
-        imageAlt="Snowy glowing North Pole workshop house framed by frosted evergreen pines"
-        imageAspectClass="aspect-[16/9]"
-        imageClassName="object-contain bg-[var(--color-surface-warm)] p-2 drop-shadow-[0_12px_20px_rgba(41,39,33,0.12)]"
-        actions={
-          <>
-            <a
-              href="#village-map"
-              className="btn-wonder-primary inline-flex min-h-12 items-center gap-2 px-6 py-3 text-sm font-semibold"
-            >
-              <MapPin className="h-4 w-4" aria-hidden="true" />
-              Open Interactive Map
-            </a>
-            <Link
-              href="/track-santa"
-              className="btn-wonder-secondary inline-flex min-h-12 items-center gap-2 px-5 py-3 text-sm font-semibold"
-            >
-              <Compass className="h-4 w-4" aria-hidden="true" />
-              Follow Route Preview
-            </Link>
-          </>
-        }
-      />
-
-      {/* Layered Character Parade Strip */}
-      <div className="border-b border-[var(--color-border)] bg-[var(--color-surface-warm)]/65 py-6">
-        <div className="atlas-container">
-          <RevealOnScroll className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
-            <div className="max-w-sm space-y-1">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
-                Live Workshop Crew
+      {/* Open Layered Hero matching Santa's Village mockup */}
+      <section className="relative overflow-hidden border-b border-[var(--color-border)] bg-[var(--color-page)] pt-10 pb-8 md:pt-14 md:pb-12">
+        <div className="atlas-container relative">
+          <div className="grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+            <div className="relative z-20 space-y-4 pb-2 lg:col-span-5 lg:pb-10">
+              <span className="inline-flex items-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-warm)] px-3.5 py-1 text-xs font-semibold text-[var(--color-green)]">
+                Explore the North Pole
+              </span>
+              <h1
+                className="font-hero-display font-bold leading-[1.04] tracking-[-0.025em] text-[var(--color-green-deep)]"
+                style={{ fontSize: "clamp(2.5rem, 5vw, 4.25rem)" }}
+              >
+                Welcome to <br />
+                <span className="text-[var(--color-red)]">Santa&apos;s Village</span>
+              </h1>
+              <p className="max-w-md text-base leading-relaxed text-[var(--color-muted)] md:text-lg">
+                A magical place where elves work with joy and Santa prepares for
+                Christmas. Click any landmark to explore and spot all five
+                hidden presents.
               </p>
-              <p className="font-display text-2xl text-[var(--color-green)]">
-                Santa &amp; the Elves Are Ready
-              </p>
-              <p className="text-xs leading-relaxed text-[var(--color-muted)]">
-                Select any numbered stop below to peek inside each timber hall.
-              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="#village-map"
+                  className="btn-wonder-primary inline-flex min-h-12 items-center gap-2 px-6 py-3 text-sm font-semibold"
+                >
+                  <MapPin className="h-4 w-4" aria-hidden="true" />
+                  <span>Open Interactive Map</span>
+                </a>
+                <Link
+                  href="/track-santa"
+                  className="btn-wonder-secondary inline-flex min-h-12 items-center gap-2 px-5 py-3 text-sm font-semibold"
+                >
+                  <Compass className="h-4 w-4" aria-hidden="true" />
+                  <span>Follow Route Preview</span>
+                </Link>
+              </div>
             </div>
-            <div className="relative h-28 w-full max-w-[680px] sm:h-36">
+
+            {/* Layered Workshop House + Santa & Elves foreground strip */}
+            <div className="relative z-10 min-h-[260px] sm:min-h-[340px] lg:col-span-7 lg:min-h-[390px]">
               <Image
-                src="/assets/village/santa-and-elves-strip.webp"
-                alt="Santa Claus, cheerful workshop elves with wrapped gifts, a tiny sleigh, and a glowing North Pole lamppost"
+                src="/assets/village/workshop-house.webp"
+                alt="Snowy glowing North Pole workshop house framed by frosted evergreen pines"
                 fill
-                sizes="(max-width: 768px) 100vw, 680px"
-                className="object-contain object-bottom"
+                priority
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="object-contain object-right-bottom"
               />
+              <div className="pointer-events-none relative mt-28 h-28 w-full sm:mt-40 sm:h-36 lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-40">
+                <Image
+                  src="/assets/village/santa-and-elves-strip.webp"
+                  alt="Santa Claus, cheerful workshop elves carrying wrapped gifts, a tiny sleigh, and a glowing lamppost"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 680px"
+                  className="object-contain object-bottom drop-shadow-[0_8px_14px_rgba(41,39,33,0.16)]"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Floating 4-Landmark Highlight Pill Bar */}
+          <div className="relative z-20 mt-4 grid grid-cols-1 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                id: "elf-quarters",
+                title: "Meet the Elves",
+                subtitle: "Say hello to Santa's happy helpers.",
+                icon: "/assets/village/icon-elf.webp",
+              },
+              {
+                id: "santa-workshop",
+                title: "Santa's Workshop",
+                subtitle: "See where the magic comes to life.",
+                icon: "/assets/village/icon-gift-green.webp",
+              },
+              {
+                id: "reindeer-barn",
+                title: "Reindeer Barn",
+                subtitle: "Meet Santa's reindeer flight crew.",
+                icon: "/assets/village/icon-reindeer.webp",
+              },
+              {
+                id: "gift-factory",
+                title: "Gift Factory",
+                subtitle: "See how wishes are sorted with love.",
+                icon: "/assets/village/icon-gift-red.webp",
+              },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  handleSelectLocation(item.id);
+                  document
+                    .getElementById("village-map")
+                    ?.scrollIntoView({ behavior: "smooth" });
+                }}
+                className="group flex min-h-11 cursor-pointer items-center gap-3.5 rounded-[var(--radius-card)] p-2 text-left transition-colors hover:bg-[var(--color-surface-warm)]"
+              >
+                <span className="relative h-14 w-14 shrink-0 transition-transform duration-200 group-hover:scale-105">
+                  <Image
+                    src={item.icon}
+                    alt=""
+                    fill
+                    sizes="56px"
+                    className="object-contain"
+                  />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-display text-xl font-semibold leading-tight text-[var(--color-green-deep)] group-hover:text-[var(--color-red)]">
+                    {item.title}
+                  </span>
+                  <span className="mt-0.5 block text-xs leading-snug text-[var(--color-muted)]">
+                    {item.subtitle}
+                  </span>
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* Explore the Village — 4 Glowing Scene Cards Row */}
+          <RevealOnScroll className="mt-10 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm md:p-8">
+            <h2 className="mb-6 text-center font-hero-display text-2xl font-semibold text-[var(--color-green-deep)] md:text-3xl">
+              Explore the Village
+            </h2>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  id: "elf-quarters",
+                  label: "Elf Quarters",
+                  scene: "/assets/village/scene-elf-quarters.webp",
+                },
+                {
+                  id: "santa-workshop",
+                  label: "Toy Workshop",
+                  scene: "/assets/village/scene-santa-workshop.webp",
+                },
+                {
+                  id: "reindeer-barn",
+                  label: "Reindeer Barn",
+                  scene: "/assets/village/scene-reindeer-barn.webp",
+                },
+                {
+                  id: "santa-house",
+                  label: "Santa's Office",
+                  scene: "/assets/village/scene-gift-factory.webp",
+                },
+              ].map((card) => {
+                const active = activeLocation.id === card.id;
+                return (
+                  <button
+                    key={card.label}
+                    type="button"
+                    onClick={() => {
+                      handleSelectLocation(card.id);
+                      document
+                        .getElementById("village-map")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className={`group flex cursor-pointer flex-col overflow-hidden rounded-[var(--radius-card)] border bg-[var(--color-surface)] text-left shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)] ${
+                      active
+                        ? "border-[var(--color-red)] ring-2 ring-[var(--color-red)]/15"
+                        : "border-[var(--color-border)]"
+                    }`}
+                  >
+                    <div className="relative aspect-[3/2] w-full overflow-hidden bg-[var(--color-surface-warm)]">
+                      <Image
+                        src={card.scene}
+                        alt={`Warm glowing scene inside ${card.label}`}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
+                    </div>
+                    <div className="flex w-full items-center justify-between px-4 py-3">
+                      <span className="font-display text-xl text-[var(--color-green-deep)]">
+                        {card.label}
+                      </span>
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-red)] transition-colors group-hover:bg-[var(--color-red)] group-hover:text-white">
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              aria-hidden="true"
+              className="mt-5 flex items-center justify-center gap-2"
+            >
+              {["elf-quarters", "santa-workshop", "reindeer-barn", "santa-house"].map(
+                (id) => (
+                  <span
+                    key={id}
+                    className={`h-2 rounded-full transition-all ${
+                      activeLocation.id === id
+                        ? "w-5 bg-[var(--color-red)]"
+                        : "w-2 border border-[var(--color-red)]/50 bg-transparent"
+                    }`}
+                  />
+                )
+              )}
             </div>
           </RevealOnScroll>
         </div>
-      </div>
+      </section>
 
       {/* Interactive Illustrated Map + Selected Location Inspector */}
       <section id="village-map" className="py-16 md:py-20">
