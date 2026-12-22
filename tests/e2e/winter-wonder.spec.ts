@@ -129,7 +129,9 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
       for (let i = 0; i < count; i += 1) {
         const img = images.nth(i);
         if (await img.isVisible()) {
-          await img.scrollIntoViewIfNeeded();
+          await img.evaluate((el) =>
+            el.scrollIntoView({ behavior: "instant", block: "center" })
+          );
           await expect
             .poll(
               () =>
@@ -201,7 +203,9 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
           for (let i = 0; i < count; i += 1) {
             const img = images.nth(i);
             if (await img.isVisible()) {
-              await img.scrollIntoViewIfNeeded();
+              await img.evaluate((el) =>
+                el.scrollIntoView({ behavior: "instant", block: "center" })
+              );
               await expect
                 .poll(
                   () =>
