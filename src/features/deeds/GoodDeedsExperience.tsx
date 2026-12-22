@@ -181,9 +181,9 @@ export function GoodDeedsExperience() {
 
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
-      {/* Full-Bleed Good Deeds Hero extending cleanly behind the fixed transparent navbar */}
-      <section className="relative overflow-hidden bg-[var(--color-page)] pt-14 pb-8 sm:pt-16 md:pb-12 lg:pt-0">
-        <div className="relative mx-auto grid w-full max-w-[1720px] grid-cols-1">
+      {/* Full-Bleed Good Deeds Hero extending edge-to-edge behind the fixed transparent navbar */}
+      <section className="relative overflow-hidden bg-[var(--color-page)] pb-8 md:pb-12">
+        <div className="relative grid w-full grid-cols-1">
           <AnimatedAsset
             immediate
             y={8}
@@ -191,26 +191,21 @@ export function GoodDeedsExperience() {
             duration={0.85}
             className="pointer-events-none relative w-full lg:col-start-1 lg:row-start-1"
           >
-            <div className="relative w-full overflow-hidden">
+            <div className="relative min-h-[290px] w-full overflow-hidden sm:min-h-[420px] lg:h-[90svh] lg:min-h-[680px] lg:max-h-[960px]">
               <Image
                 src="/assets/good-deeds/good-deeds-hero.svg"
                 alt="Three cheerful workshop elves decorating a sparkling Christmas tree surrounded by wrapped presents in the snow"
-                width={1672}
-                height={941}
+                fill
                 priority
                 unoptimized
                 sizes="100vw"
-                className="block h-auto w-full object-contain object-top"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--color-page)] via-[var(--color-page)]/45 to-transparent"
+                className="object-cover object-[66%_center] sm:object-[62%_center] lg:object-[58%_center] xl:object-center"
               />
             </div>
           </AnimatedAsset>
 
           <div className="atlas-container relative z-20 flex flex-col justify-start lg:col-start-1 lg:row-start-1 lg:pt-28 xl:pt-32">
-            <div className="max-w-md space-y-3 pt-4 pb-6 lg:bg-[radial-gradient(ellipse_at_center,rgba(255,254,250,0.74)_0%,rgba(255,254,250,0.38)_48%,rgba(255,254,250,0)_74%)] lg:p-6">
+            <div className="max-w-md space-y-3 pt-4 pb-6 lg:bg-[radial-gradient(ellipse_at_center,rgba(255,254,250,0.72)_0%,rgba(255,254,250,0.34)_46%,rgba(255,254,250,0)_74%)] lg:p-6">
               <h1
                 className="font-hero-display font-bold leading-[1.03] tracking-[-0.025em] text-[var(--color-green-deep)]"
                 style={{ fontSize: "clamp(2.35rem, 4.3vw, 4rem)" }}
@@ -245,7 +240,7 @@ export function GoodDeedsExperience() {
         <div className="atlas-container relative">
 
           {/* Floating 4-Metric White Card Strip with Extracted 3D Metric Icons */}
-          <div className="relative z-30 -mt-2 grid grid-cols-2 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] lg:-mt-10 lg:grid-cols-4 lg:px-8 lg:py-6">
+          <div className="relative z-30 -mt-2 grid grid-cols-2 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] lg:-mt-16 lg:grid-cols-4 lg:px-8 lg:py-6">
             <div className="flex items-center gap-3.5">
               <span className="relative h-11 w-11 shrink-0">
                 <Image
