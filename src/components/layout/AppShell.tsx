@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { usePathname } from "next/navigation";
 import { MotionPreferenceProvider } from "@/lib/preferences";
 import { ToastProvider } from "@/components/ui/ToastProvider";
 import { WonderlandProgressProvider } from "@/features/progress/WonderlandProgressProvider";
@@ -10,7 +11,12 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingRadioPlayer } from "@/components/layout/FloatingRadioPlayer";
 import { SnowfallCanvas } from "@/features/snowfall/SnowfallCanvas";
 
+const FULL_BLEED_HERO_ROUTES = new Set(["/", "/village", "/good-deeds"]);
+
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const hasFullBleedHero = FULL_BLEED_HERO_ROUTES.has(pathname);
+
   return (
     <MotionPreferenceProvider>
       <ToastProvider>
@@ -25,7 +31,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <SnowfallCanvas />
             <div className="relative z-20 flex min-h-screen flex-col">
               <SiteHeader />
-              <main id="main-content" className="flex-1">
+              <main
+                id="main-content"
+                className={hasFullBleedHero ? "flex-1" : "flex-1 pt-14 md:pt-20"}
+              >
                 {children}
               </main>
               <SiteFooter />

@@ -22,8 +22,6 @@ import { REINDEER_CREW } from "@/data/reindeer";
 import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 import {
   AnimatedAsset,
-  FloatingIllustration,
-  ParallaxFloat,
   RevealOnScroll,
   StaggerChildren,
 } from "@/components/christmas/MotionPrimitives";
@@ -97,41 +95,44 @@ export function VillageExperience() {
 
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
-      {/* Full-Bleed Panoramic Hero matching Santa's Village mockup — normal-flow grid keeps chimney & trees clear of navbar */}
-      <section className="relative overflow-hidden bg-[var(--color-page)] pt-6 pb-8 md:pt-10 md:pb-12">
-        <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1">
-          {/* Layer 1: Full-bleed snowy mountain + workshop backdrop in normal flow on lg+ so container always clears its top */}
+      {/* Full-Bleed Santa's Village Hero extending cleanly behind the fixed transparent navbar */}
+      <section className="relative overflow-hidden bg-[var(--color-page)] pt-14 pb-8 sm:pt-16 md:pb-12 lg:pt-0">
+        <div className="relative mx-auto grid w-full max-w-[1720px] grid-cols-1">
           <AnimatedAsset
             immediate
-            y={12}
-            scale={0.985}
-            duration={0.9}
-            className="pointer-events-none relative w-full pt-2 lg:col-start-1 lg:row-start-1 lg:self-end lg:pt-8"
+            y={8}
+            scale={0.99}
+            duration={0.85}
+            className="pointer-events-none relative w-full lg:col-start-1 lg:row-start-1"
           >
-            <ParallaxFloat yOffset={8} className="relative w-full">
+            <div className="relative w-full overflow-hidden">
               <Image
-                src="/assets/village/workshop-house.webp"
-                alt="Snowy glowing North Pole workshop house framed by evergreen pines and distant mountain peaks"
-                width={1200}
-                height={515}
+                src="/assets/village/village-hero.svg"
+                alt="Snowy Christmas village with a glowing timber cottage, Santa Claus, gift sleigh, and cheerful workshop elves"
+                width={1672}
+                height={941}
                 priority
+                unoptimized
                 sizes="100vw"
-                className="block h-auto w-full object-contain object-bottom"
+                className="block h-auto w-full object-contain object-top"
               />
-            </ParallaxFloat>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--color-page)] via-[var(--color-page)]/45 to-transparent"
+              />
+            </div>
           </AnimatedAsset>
 
-          <div className="atlas-container relative lg:col-start-1 lg:row-start-1 lg:flex lg:flex-col lg:justify-between">
-            {/* Foreground Left Headline & Subtitle floating cleanly below navbar */}
-            <div className="relative z-20 max-w-md space-y-3 rounded-3xl bg-[radial-gradient(ellipse_at_top_left,rgba(255,254,250,0.94)_60%,rgba(255,254,250,0)_100%)] pt-2 pb-4 lg:pt-6 lg:pr-8">
+          <div className="atlas-container relative z-20 flex flex-col justify-start lg:col-start-1 lg:row-start-1 lg:pt-24 xl:pt-28">
+            <div className="max-w-md space-y-3 pt-4 pb-6 lg:bg-[radial-gradient(ellipse_at_center,rgba(255,254,250,0.78)_0%,rgba(255,254,250,0.42)_48%,rgba(255,254,250,0)_74%)] lg:p-6">
               <h1
                 className="font-hero-display font-bold leading-[1.03] tracking-[-0.025em] text-[var(--color-green-deep)]"
-                style={{ fontSize: "clamp(2.5rem, 5vw, 4.35rem)" }}
+                style={{ fontSize: "clamp(2.25rem, 4.1vw, 3.85rem)" }}
               >
                 Welcome to <br />
                 <span className="text-[var(--color-red)]">Santa&apos;s Village</span>
               </h1>
-              <p className="max-w-sm text-base leading-relaxed text-[var(--color-muted)] md:text-lg">
+              <p className="max-w-sm text-base leading-relaxed text-[var(--color-ink)]/85 lg:text-[17px]">
                 A magical place where elves work with joy and Santa prepares for
                 Christmas! Spot all five hidden presents on the map below.
               </p>
@@ -152,31 +153,6 @@ export function VillageExperience() {
                 </Link>
               </div>
             </div>
-
-            {/* Layer 2: Full-width Santa & Elves strip striding across the entire snow foreground */}
-            <AnimatedAsset
-              immediate
-              delay={0.16}
-              y={14}
-              scale={0.96}
-              duration={0.75}
-              className="pointer-events-none relative z-20 -mt-2 h-28 w-full sm:-mt-4 sm:h-36 lg:mt-auto lg:h-44"
-            >
-              <FloatingIllustration
-                distance={4}
-                duration={3.6}
-                rotate={0.5}
-                className="relative h-full w-full"
-              >
-                <Image
-                  src="/assets/village/santa-and-elves-strip.webp"
-                  alt="Santa Claus, cheerful workshop elves carrying wrapped gifts, a tiny sleigh, and a glowing lamppost"
-                  fill
-                  sizes="100vw"
-                  className="object-contain object-bottom drop-shadow-[0_8px_14px_rgba(41,39,33,0.16)]"
-                />
-              </FloatingIllustration>
-            </AnimatedAsset>
           </div>
         </div>
 
@@ -185,7 +161,7 @@ export function VillageExperience() {
           {/* Floating 4-Landmark Highlight Pill Bar */}
           <StaggerChildren
             stagger={0.07}
-            className="relative z-30 -mt-2 grid grid-cols-1 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4"
+            className="relative z-30 -mt-2 grid grid-cols-1 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:-mt-10 lg:grid-cols-4"
           >
             {[
               {

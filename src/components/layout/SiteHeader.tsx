@@ -56,8 +56,7 @@ export function SiteHeader() {
     return undefined;
   }, [menuOpen]);
 
-  const isHome = pathname === "/";
-  const isTransparent = isHome && !scrolled;
+  const isTransparent = !scrolled;
 
   const checkActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -67,9 +66,7 @@ export function SiteHeader() {
   return (
     <header
       data-transparent={isTransparent ? "true" : "false"}
-      className={`${
-        isHome ? "fixed inset-x-0 top-0" : "sticky top-0"
-      } z-40 border-b transition-all duration-200 ${
+      className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-200 ${
         isTransparent
           ? "border-transparent bg-transparent"
           : `border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-md ${
