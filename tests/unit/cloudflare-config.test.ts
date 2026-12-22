@@ -26,7 +26,7 @@ describe("Cloudflare Workers configuration (structural)", () => {
     expect(worker?.name).toBe("winter-wonder");
     expect(worker?.entrypoint).toBe("vinext/server/fetch-handler");
     expect(worker?.compatibilityDate).toBeDefined();
-    expect(worker!.compatibilityDate! >= "2026-12-23").toBe(true);
+    expect(worker!.compatibilityDate! >= "2026-12-22").toBe(true);
 
     expect(worker?.observability?.enabled).toBe(true);
     expect(worker?.observability?.traces?.enabled).toBe(true);

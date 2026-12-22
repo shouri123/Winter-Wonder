@@ -4,7 +4,7 @@ export default defineConfig({
   worker: defineWorker({
     name: "winter-wonder",
     entrypoint: "vinext/server/fetch-handler",
-    compatibilityDate: "2026-12-23",
+    compatibilityDate: "2026-12-22",
     workersDev: true,
     observability: {
       enabled: true,
