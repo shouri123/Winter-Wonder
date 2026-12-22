@@ -11,6 +11,8 @@ describe("Cloudflare Workers configuration (structural)", () => {
         name?: string;
         entrypoint?: string;
         compatibilityDate?: string;
+        workersDev?: boolean;
+        domains?: Array<string | { hostname?: string }>;
         observability?: {
           enabled?: boolean;
           traces?: { enabled?: boolean };
@@ -27,6 +29,9 @@ describe("Cloudflare Workers configuration (structural)", () => {
     expect(worker?.entrypoint).toBe("vinext/server/fetch-handler");
     expect(worker?.compatibilityDate).toBeDefined();
     expect(worker!.compatibilityDate! >= "2026-12-22").toBe(true);
+    expect(worker?.workersDev).toBe(true);
+    expect(worker?.domains).toContain("winterwonder.com");
+    expect(worker?.domains).toContain("www.winterwonder.com");
 
     expect(worker?.observability?.enabled).toBe(true);
     expect(worker?.observability?.traces?.enabled).toBe(true);
