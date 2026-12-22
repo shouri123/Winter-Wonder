@@ -20,7 +20,13 @@ import {
 } from "@/data/wonderland";
 import { REINDEER_CREW } from "@/data/reindeer";
 import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
-import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
+import {
+  AnimatedAsset,
+  FloatingIllustration,
+  ParallaxFloat,
+  RevealOnScroll,
+  StaggerChildren,
+} from "@/components/christmas/MotionPrimitives";
 
 const VILLAGE_ICONS: Record<string, string> = {
   "elf-quarters": "/assets/village/icon-elf.webp",
@@ -130,29 +136,56 @@ export function VillageExperience() {
             </div>
 
             {/* Layered Workshop House + Santa & Elves foreground strip */}
-            <div className="relative z-10 min-h-[260px] sm:min-h-[340px] lg:col-span-7 lg:min-h-[390px]">
-              <Image
-                src="/assets/village/workshop-house.webp"
-                alt="Snowy glowing North Pole workshop house framed by frosted evergreen pines"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-contain object-right-bottom"
-              />
-              <div className="pointer-events-none relative mt-28 h-28 w-full sm:mt-40 sm:h-36 lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-40">
-                <Image
-                  src="/assets/village/santa-and-elves-strip.webp"
-                  alt="Santa Claus, cheerful workshop elves carrying wrapped gifts, a tiny sleigh, and a glowing lamppost"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 680px"
-                  className="object-contain object-bottom drop-shadow-[0_8px_14px_rgba(41,39,33,0.16)]"
-                />
-              </div>
+            <div className="relative z-10 h-[260px] sm:h-[340px] lg:col-span-7 lg:h-[390px]">
+              <AnimatedAsset
+                immediate
+                y={18}
+                scale={0.96}
+                duration={0.9}
+                className="relative h-full w-full"
+              >
+                <ParallaxFloat yOffset={16} className="relative h-full w-full">
+                  <Image
+                    src="/assets/village/workshop-house.webp"
+                    alt="Snowy glowing North Pole workshop house framed by frosted evergreen pines"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-contain object-right-bottom"
+                  />
+                </ParallaxFloat>
+              </AnimatedAsset>
+              <AnimatedAsset
+                immediate
+                delay={0.18}
+                y={16}
+                scale={0.95}
+                duration={0.75}
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 w-full sm:h-36 lg:h-40"
+              >
+                <FloatingIllustration
+                  distance={4}
+                  duration={3.6}
+                  rotate={0.6}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src="/assets/village/santa-and-elves-strip.webp"
+                    alt="Santa Claus, cheerful workshop elves carrying wrapped gifts, a tiny sleigh, and a glowing lamppost"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 680px"
+                    className="object-contain object-bottom drop-shadow-[0_8px_14px_rgba(41,39,33,0.16)]"
+                  />
+                </FloatingIllustration>
+              </AnimatedAsset>
             </div>
           </div>
 
           {/* Floating 4-Landmark Highlight Pill Bar */}
-          <div className="relative z-20 mt-4 grid grid-cols-1 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerChildren
+            stagger={0.07}
+            className="relative z-20 mt-4 grid grid-cols-1 gap-4 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-soft)] sm:grid-cols-2 lg:grid-cols-4"
+          >
             {[
               {
                 id: "elf-quarters",
@@ -190,7 +223,7 @@ export function VillageExperience() {
                 }}
                 className="group flex min-h-11 cursor-pointer items-center gap-3.5 rounded-[var(--radius-card)] p-2 text-left transition-colors hover:bg-[var(--color-surface-warm)]"
               >
-                <span className="relative h-14 w-14 shrink-0 transition-transform duration-200 group-hover:scale-105">
+                <span className="relative h-14 w-14 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:-rotate-6">
                   <Image
                     src={item.icon}
                     alt=""
@@ -209,7 +242,7 @@ export function VillageExperience() {
                 </span>
               </button>
             ))}
-          </div>
+          </StaggerChildren>
 
           {/* Explore the Village — 4 Glowing Scene Cards Row */}
           <RevealOnScroll className="mt-10 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm md:p-8">

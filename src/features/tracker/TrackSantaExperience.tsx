@@ -5,8 +5,9 @@ import Image from "next/image";
 import { ArrowRight, Clock, Compass, Gift, MapPin, Pause, Play } from "lucide-react";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
 import {
+  AnimatedAsset,
   FloatingIllustration,
-  RevealOnScroll,
+  StaggerChildren,
 } from "@/components/christmas/MotionPrimitives";
 import { DEMO_SANTA_ROUTE } from "@/data/wonderland";
 import { useStoredState } from "@/lib/useStoredState";
@@ -174,20 +175,35 @@ export function TrackSantaExperience() {
 
             {/* Open Globe with Flying Sleigh & Interactive Route Pins */}
             <div className="lg:col-span-7">
-              <div className="relative mx-auto aspect-square w-full max-w-[520px]">
-                <Image
-                  src="/assets/track-santa/earth-globe.webp"
-                  alt="Illustrated earth globe showing continents and golden sample route arcs"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 520px"
-                  className="object-contain p-4 drop-shadow-[0_20px_34px_rgba(18,59,42,0.18)]"
-                />
-
-                {/* Layered Animated Sleigh & Reindeer Flying Across Top-Left Horizon */}
+              <AnimatedAsset
+                immediate
+                y={16}
+                scale={0.94}
+                duration={0.95}
+                className="relative mx-auto aspect-square w-full max-w-[520px]"
+              >
                 <FloatingIllustration
-                  distance={7}
-                  duration={3.8}
+                  distance={5}
+                  duration={5.8}
+                  rotate={1}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src="/assets/track-santa/earth-globe.webp"
+                    alt="Illustrated earth globe showing continents and golden sample route arcs"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 520px"
+                    className="object-contain p-4 drop-shadow-[0_20px_34px_rgba(18,59,42,0.18)]"
+                  />
+                </FloatingIllustration>
+
+                {/* Layered Animated Sleigh & Reindeer Soaring Across Top-Left Horizon */}
+                <FloatingIllustration
+                  distance={9}
+                  xDistance={10}
+                  rotate={2.8}
+                  duration={3.5}
                   className="pointer-events-none absolute -left-2 top-3 z-20 h-24 w-48 sm:h-28 sm:w-56"
                 >
                   <Image
@@ -199,10 +215,10 @@ export function TrackSantaExperience() {
                   />
                 </FloatingIllustration>
 
-                {/* Interactive Route Overlay SVG */}
+                {/* Interactive Route Overlay SVG with flowing dashed trail */}
                 <svg
                   viewBox="0 0 100 100"
-                  className="absolute inset-0 h-full w-full"
+                  className="pointer-events-none absolute inset-0 h-full w-full"
                   aria-hidden="true"
                 >
                   <polyline
@@ -210,6 +226,7 @@ export function TrackSantaExperience() {
                     stroke="#C62828"
                     strokeWidth="1.2"
                     strokeDasharray="2.5 2.5"
+                    className={reducedMotion ? undefined : "animate-route-dash"}
                     points={polylinePoints}
                   />
                 </svg>
@@ -234,7 +251,7 @@ export function TrackSantaExperience() {
                     </button>
                   );
                 })}
-              </div>
+              </AnimatedAsset>
 
               {/* Compact Route Progress & Controls Bar */}
               <div className="mx-auto mt-3 max-w-[520px] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-xs">
@@ -315,7 +332,8 @@ export function TrackSantaExperience() {
           </div>
 
           {/* 4-Column Feature Cards matching Track Santa mockup */}
-          <RevealOnScroll
+          <StaggerChildren
+            stagger={0.08}
             className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
             {[
@@ -348,10 +366,10 @@ export function TrackSantaExperience() {
               return (
                 <article
                   key={card.title}
-                  className="wonder-card flex flex-col gap-3 p-6"
+                  className="wonder-card group flex flex-col gap-3 p-6 transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <span
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-full ${card.accent}`}
+                    className={`inline-flex h-12 w-12 items-center justify-center rounded-full transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 ${card.accent}`}
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
@@ -364,7 +382,7 @@ export function TrackSantaExperience() {
                 </article>
               );
             })}
-          </RevealOnScroll>
+          </StaggerChildren>
         </div>
       </section>
 
@@ -481,7 +499,12 @@ export function TrackSantaExperience() {
           {/* Bottom Reminder Banner matching Track Santa mockup (honest local save) */}
           <div className="flex flex-col items-center justify-between gap-5 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-5 shadow-xs sm:px-6 lg:flex-row">
             <div className="flex w-full items-center gap-4 lg:w-auto">
-              <div className="relative h-14 w-14 shrink-0">
+              <FloatingIllustration
+                distance={4}
+                duration={3.7}
+                rotate={-2.5}
+                className="relative h-14 w-14 shrink-0"
+              >
                 <Image
                   src="/assets/decorations/gift-left.webp"
                   alt=""
@@ -489,7 +512,7 @@ export function TrackSantaExperience() {
                   sizes="56px"
                   className="object-contain"
                 />
-              </div>
+              </FloatingIllustration>
               <div>
                 <h2 className="font-display text-2xl font-semibold text-[var(--color-red)]">
                   Don&apos;t miss Santa!
@@ -526,7 +549,13 @@ export function TrackSantaExperience() {
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </form>
-              <div className="relative hidden h-14 w-14 shrink-0 sm:block">
+              <FloatingIllustration
+                distance={4}
+                duration={4.1}
+                delay={0.35}
+                rotate={2.5}
+                className="relative hidden h-14 w-14 shrink-0 sm:block"
+              >
                 <Image
                   src="/assets/decorations/gift-right.webp"
                   alt=""
@@ -534,7 +563,7 @@ export function TrackSantaExperience() {
                   sizes="56px"
                   className="object-contain"
                 />
-              </div>
+              </FloatingIllustration>
             </div>
           </div>
         </div>

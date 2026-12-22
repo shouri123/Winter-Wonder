@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { FloatingIllustration, StaggerChildren } from "@/components/christmas/MotionPrimitives";
 
 const FEATURED_CARDS = [
   {
@@ -48,8 +51,8 @@ export function FeaturedCardsSection() {
       aria-label="Featured Wonderland Destinations"
       className="bg-[var(--color-page)] pt-10 pb-12 text-[var(--color-ink)] md:pt-12 md:pb-14"
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-6 px-5 sm:px-6 md:grid-cols-3 md:px-8 lg:px-10">
-        {FEATURED_CARDS.map((card) => (
+      <StaggerChildren className="mx-auto grid max-w-7xl grid-cols-1 items-stretch gap-6 px-5 sm:px-6 md:grid-cols-3 md:px-8 lg:px-10">
+        {FEATURED_CARDS.map((card, idx) => (
           <Link
             key={card.id}
             href={card.href}
@@ -80,18 +83,24 @@ export function FeaturedCardsSection() {
               </div>
             </div>
 
-            <div className="relative h-36 w-36 shrink-0 xl:h-36 xl:w-32">
+            <FloatingIllustration
+              distance={5}
+              duration={3.8 + idx * 0.45}
+              delay={idx * 0.35}
+              rotate={idx === 1 ? -1.8 : 1.6}
+              className="relative h-36 w-36 shrink-0 xl:h-36 xl:w-32"
+            >
               <Image
                 src={card.image}
                 alt={card.alt}
                 fill
                 sizes="144px"
-                className="object-contain drop-shadow-[0_10px_16px_rgba(41,39,33,0.12)] transition-transform duration-300 group-hover:scale-[1.05]"
+                className="object-contain drop-shadow-[0_10px_16px_rgba(41,39,33,0.12)] transition-transform duration-300 group-hover:scale-[1.08] group-hover:-rotate-2"
               />
-            </div>
+            </FloatingIllustration>
           </Link>
         ))}
-      </div>
+      </StaggerChildren>
     </section>
   );
 }

@@ -11,6 +11,11 @@ import {
   incrementDeeds,
 } from "@/lib/deeds";
 import { useToast } from "@/components/ui/ToastProvider";
+import {
+  FloatingIllustration,
+  GentleSway,
+  RevealOnScroll,
+} from "@/components/christmas/MotionPrimitives";
 
 const isDeedNumber = (v: unknown): v is number =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= MAX_DEEDS_GOAL;
@@ -78,15 +83,22 @@ export function SplitFeaturesSection({
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
-          <div className="relative mx-auto h-48 w-full max-w-[230px] sm:col-span-5 sm:h-52">
-            <Image
-              src="/images/home-reference/wish-gift-sack.webp"
-              alt="Red Santa gift sack tied with a gold ribbon beside wrapped presents and a teddy bear"
-              fill
-              sizes="240px"
-              className="object-contain object-center drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)]"
-            />
-          </div>
+          <RevealOnScroll className="relative mx-auto h-48 w-full max-w-[230px] sm:col-span-5 sm:h-52">
+            <FloatingIllustration
+              distance={6}
+              duration={4.2}
+              rotate={1.5}
+              className="relative h-full w-full"
+            >
+              <Image
+                src="/images/home-reference/wish-gift-sack.webp"
+                alt="Red Santa gift sack tied with a gold ribbon beside wrapped presents and a teddy bear"
+                fill
+                sizes="240px"
+                className="object-contain object-center drop-shadow-[0_14px_24px_rgba(0,0,0,0.22)]"
+              />
+            </FloatingIllustration>
+          </RevealOnScroll>
         </article>
 
         {/* Right: Warm Cream Kindness Card */}
@@ -120,15 +132,25 @@ export function SplitFeaturesSection({
               </Link>
             </div>
           </div>
-          <div className="relative mx-auto h-48 w-full max-w-[230px] sm:col-span-5 sm:h-52">
-            <Image
-              src="/images/home-reference/kindness-tree.webp"
-              alt="Decorated evergreen Christmas tree with golden ornaments and wrapped red gifts"
-              fill
-              sizes="240px"
-              className="object-contain object-center drop-shadow-[0_12px_20px_rgba(41,39,33,0.14)]"
-            />
-          </div>
+          <RevealOnScroll
+            delay={0.1}
+            className="relative mx-auto h-48 w-full max-w-[230px] sm:col-span-5 sm:h-52"
+          >
+            <GentleSway
+              degrees={1.8}
+              duration={4.8}
+              origin="50% 95%"
+              className="relative h-full w-full"
+            >
+              <Image
+                src="/images/home-reference/kindness-tree.webp"
+                alt="Decorated evergreen Christmas tree with golden ornaments and wrapped red gifts"
+                fill
+                sizes="240px"
+                className="object-contain object-center drop-shadow-[0_12px_20px_rgba(41,39,33,0.14)]"
+              />
+            </GentleSway>
+          </RevealOnScroll>
         </article>
       </div>
     </section>

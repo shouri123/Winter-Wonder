@@ -19,7 +19,14 @@ import {
 } from "lucide-react";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
 import { EmptyState } from "@/components/christmas/EmptyState";
-import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
+import {
+  AnimatedAsset,
+  FloatingIllustration,
+  GentleSway,
+  ParallaxFloat,
+  RevealOnScroll,
+  StaggerChildren,
+} from "@/components/christmas/MotionPrimitives";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useStoredState } from "@/lib/useStoredState";
@@ -219,41 +226,75 @@ export function GoodDeedsExperience() {
             </div>
 
             {/* Layered Tree + Children Giving + Snowy Ridge */}
-            <div className="relative z-10 min-h-[280px] sm:min-h-[340px] lg:col-span-7 lg:min-h-[370px]">
-              <Image
-                src="/assets/good-deeds/kindness-tree.webp"
-                alt="Glossy decorated Christmas tree surrounded by red and gold wrapped gifts"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 420px"
-                className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(41,39,33,0.12)]"
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 mx-auto h-36 w-full max-w-[440px] sm:h-44">
-                <Image
-                  src="/assets/good-deeds/children-giving.webp"
-                  alt="Three cheerful children wearing red and evergreen winter hats sharing kindness"
-                  fill
-                  sizes="440px"
-                  className="object-contain object-bottom"
-                />
-              </div>
-              <div
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 w-full sm:h-20"
-                style={{
-                  maskImage:
-                    "linear-gradient(to right, transparent 0%, black 5%, black 90%, transparent 100%)",
-                  WebkitMaskImage:
-                    "linear-gradient(to right, transparent 0%, black 5%, black 90%, transparent 100%)",
-                }}
+            <div className="relative z-10 h-[280px] sm:h-[340px] lg:col-span-7 lg:h-[370px]">
+              <AnimatedAsset
+                immediate
+                y={20}
+                scale={0.94}
+                duration={0.9}
+                className="relative h-full w-full"
               >
-                <Image
-                  src="/assets/good-deeds/snowy-ridge.webp"
-                  alt=""
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 680px"
-                  className="object-cover object-bottom"
-                />
-              </div>
+                <GentleSway
+                  degrees={1.1}
+                  duration={5.2}
+                  origin="50% 95%"
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src="/assets/good-deeds/kindness-tree.webp"
+                    alt="Glossy decorated Christmas tree surrounded by red and gold wrapped gifts"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="object-contain object-bottom drop-shadow-[0_12px_20px_rgba(41,39,33,0.12)]"
+                  />
+                </GentleSway>
+              </AnimatedAsset>
+              <AnimatedAsset
+                immediate
+                delay={0.18}
+                y={16}
+                scale={0.94}
+                duration={0.75}
+                className="pointer-events-none absolute inset-x-0 bottom-4 z-20 mx-auto h-36 w-full max-w-[440px] sm:h-44"
+              >
+                <FloatingIllustration
+                  distance={4}
+                  duration={3.3}
+                  rotate={0.7}
+                  className="relative h-full w-full"
+                >
+                  <Image
+                    src="/assets/good-deeds/children-giving.webp"
+                    alt="Three cheerful children wearing red and evergreen winter hats sharing kindness"
+                    fill
+                    sizes="440px"
+                    className="object-contain object-bottom"
+                  />
+                </FloatingIllustration>
+              </AnimatedAsset>
+              <ParallaxFloat
+                yOffset={10}
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 w-full sm:h-20"
+              >
+                <div
+                  className="relative h-full w-full"
+                  style={{
+                    maskImage:
+                      "linear-gradient(to right, transparent 0%, black 5%, black 90%, transparent 100%)",
+                    WebkitMaskImage:
+                      "linear-gradient(to right, transparent 0%, black 5%, black 90%, transparent 100%)",
+                  }}
+                >
+                  <Image
+                    src="/assets/good-deeds/snowy-ridge.webp"
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 680px"
+                    className="object-cover object-bottom"
+                  />
+                </div>
+              </ParallaxFloat>
             </div>
           </div>
 
@@ -400,7 +441,10 @@ export function GoodDeedsExperience() {
           />
 
           <RevealOnScroll className="rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm md:p-8">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <StaggerChildren
+              stagger={0.07}
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+            >
               {KINDNESS_CATEGORIES.map((cat) => {
                 const miniSrc = CATEGORY_MINI_ICON[cat.id];
                 const FallbackIcon = CATEGORY_ICON[cat.id];
@@ -411,7 +455,7 @@ export function GoodDeedsExperience() {
                     type="button"
                     onClick={() => setActiveCategory(cat.id)}
                     aria-pressed={isSelected}
-                    className={`flex cursor-pointer flex-col justify-between rounded-[var(--radius-card)] border p-5 text-left transition-all ${
+                    className={`group flex cursor-pointer flex-col justify-between rounded-[var(--radius-card)] border p-5 text-left transition-all ${
                       isSelected
                         ? "border-[var(--color-red)] bg-[var(--color-surface-warm)] shadow-xs"
                         : "border-[var(--color-border)] bg-[var(--color-surface-warm)]/45 hover:border-[var(--color-green)]"
@@ -420,7 +464,7 @@ export function GoodDeedsExperience() {
                     <div>
                       <div className="flex items-center gap-3">
                         {miniSrc ? (
-                          <span className="relative h-9 w-9 shrink-0">
+                          <span className="relative h-9 w-9 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-115 group-hover:-rotate-6">
                             <Image
                               src={miniSrc}
                               alt=""
@@ -448,7 +492,7 @@ export function GoodDeedsExperience() {
                   </button>
                 );
               })}
-            </div>
+            </StaggerChildren>
           </RevealOnScroll>
 
           <div className="wonder-card bg-[var(--color-surface-warm)] p-6 md:p-8">
@@ -495,7 +539,12 @@ export function GoodDeedsExperience() {
           {/* Kindness Journey Banner matching Good Deeds mockup */}
           <div className="flex flex-col items-center justify-between gap-5 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface-warm)] px-6 py-5 shadow-xs sm:flex-row">
             <div className="flex items-center gap-4">
-              <div className="relative h-14 w-14 shrink-0">
+              <FloatingIllustration
+                distance={4}
+                duration={3.9}
+                rotate={-2.5}
+                className="relative h-14 w-14 shrink-0"
+              >
                 <Image
                   src="/assets/decorations/gd-gift-left.webp"
                   alt=""
@@ -503,7 +552,7 @@ export function GoodDeedsExperience() {
                   sizes="56px"
                   className="object-contain"
                 />
-              </div>
+              </FloatingIllustration>
               <div>
                 <h3 className="font-display text-2xl font-semibold text-[var(--color-green-deep)]">
                   Track Your Kindness Journey
@@ -522,7 +571,13 @@ export function GoodDeedsExperience() {
                 <span>View My Journey</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <div className="relative hidden h-14 w-14 shrink-0 sm:block">
+              <FloatingIllustration
+                distance={4}
+                duration={4.2}
+                delay={0.3}
+                rotate={2.5}
+                className="relative hidden h-14 w-14 shrink-0 sm:block"
+              >
                 <Image
                   src="/assets/decorations/gift-right.webp"
                   alt=""
@@ -530,7 +585,7 @@ export function GoodDeedsExperience() {
                   sizes="56px"
                   className="object-contain"
                 />
-              </div>
+              </FloatingIllustration>
             </div>
           </div>
         </div>

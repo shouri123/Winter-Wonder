@@ -7,6 +7,7 @@ import { Bookmark, Camera, Compass, Play, Send } from "lucide-react";
 import { NAV_LINKS } from "@/components/layout/navLinks";
 import { useStoredState } from "@/lib/useStoredState";
 import { useToast } from "@/components/ui/ToastProvider";
+import { GentleSway } from "@/components/christmas/MotionPrimitives";
 
 const KEEPSAKE_LINKS = [
   { label: "Wish List", href: "/wish-list" },
@@ -59,7 +60,12 @@ export function SiteFooter() {
         {/* Main Row: Waving Santa Cutout, Local Note Form, and Quick Icon Shortcuts */}
         <div className="flex flex-col items-center justify-between gap-6 lg:flex-row">
           <div className="flex items-center gap-4">
-            <div className="relative h-20 w-24 shrink-0">
+            <GentleSway
+              degrees={3}
+              duration={3.6}
+              origin="50% 90%"
+              className="relative h-20 w-24 shrink-0"
+            >
               <Image
                 src="/images/home-reference/footer-santa.webp"
                 alt="Santa Claus smiling and waving beside a tiny globe"
@@ -67,7 +73,7 @@ export function SiteFooter() {
                 sizes="96px"
                 className="object-contain object-bottom drop-shadow-[0_6px_12px_rgba(41,39,33,0.12)]"
               />
-            </div>
+            </GentleSway>
             <div className="space-y-0.5">
               <h2 className="font-hero-display text-[24px] font-semibold leading-[30px] tracking-[-0.015em] text-[var(--color-green-deep)] md:text-[28px] md:leading-[34px]">
                 Stay Updated with Santa!

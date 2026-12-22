@@ -5,7 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Edit2, Gift, Plus, Search, Trash2 } from "lucide-react";
 import { EmptyState } from "@/components/christmas/EmptyState";
-import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
+import {
+  AnimatedAsset,
+  FloatingIllustration,
+  GentleSway,
+  RevealOnScroll,
+} from "@/components/christmas/MotionPrimitives";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useStoredState } from "@/lib/useStoredState";
@@ -179,16 +184,29 @@ export function WishListManager() {
               </div>
             </div>
 
-            <div className="relative h-64 w-full sm:h-80 lg:col-span-7 lg:h-[360px]">
-              <Image
-                src="/assets/wish-list/santa-wishes-book.webp"
-                alt="Cheerful Santa Claus reading a green Wishes book beside a glowing bookshelf and Christmas tree"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="object-contain object-right-bottom"
-              />
-            </div>
+            <AnimatedAsset
+              immediate
+              y={18}
+              scale={0.95}
+              duration={0.9}
+              className="relative h-64 w-full sm:h-80 lg:col-span-7 lg:h-[360px]"
+            >
+              <GentleSway
+                degrees={1.2}
+                duration={5.2}
+                origin="60% 85%"
+                className="relative h-full w-full"
+              >
+                <Image
+                  src="/assets/wish-list/santa-wishes-book.webp"
+                  alt="Cheerful Santa Claus reading a green Wishes book beside a glowing bookshelf and Christmas tree"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  className="object-contain object-right-bottom"
+                />
+              </GentleSway>
+            </AnimatedAsset>
           </div>
         </div>
       </section>
@@ -274,7 +292,7 @@ export function WishListManager() {
                       return (
                         <article
                           key={item.id}
-                          className={`grid grid-cols-1 items-center gap-4 py-4 sm:grid-cols-12 ${
+                          className={`group grid grid-cols-1 items-center gap-4 py-4 sm:grid-cols-12 ${
                             giftPulse && item.id === wishes[0]?.id
                               ? "rounded-[var(--radius-input)] bg-[var(--color-surface-warm)] px-3"
                               : ""
@@ -282,7 +300,7 @@ export function WishListManager() {
                         >
                           <div className="flex items-center gap-4 sm:col-span-4">
                             {iconSrc ? (
-                              <span className="relative h-12 w-12 shrink-0">
+                              <span className="relative h-12 w-12 shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                                 <Image
                                   src={iconSrc}
                                   alt=""
@@ -344,7 +362,12 @@ export function WishListManager() {
           {/* Bottom Inspiration Callout matching Wish List mockup */}
           <div className="flex flex-col items-center justify-between gap-5 rounded-[var(--radius-feature)] border border-[var(--color-border)] bg-[var(--color-surface-warm)] px-6 py-5 shadow-xs sm:flex-row">
             <div className="flex items-center gap-4">
-              <div className="relative h-14 w-14 shrink-0">
+              <FloatingIllustration
+                distance={4}
+                duration={3.8}
+                rotate={-2.5}
+                className="relative h-14 w-14 shrink-0"
+              >
                 <Image
                   src="/assets/decorations/gd-gift-left.webp"
                   alt=""
@@ -352,7 +375,7 @@ export function WishListManager() {
                   sizes="56px"
                   className="object-contain"
                 />
-              </div>
+              </FloatingIllustration>
               <div>
                 <h2 className="font-display text-2xl font-semibold text-[var(--color-red)]">
                   Not sure what to wish for?
@@ -372,7 +395,13 @@ export function WishListManager() {
                 <span>Explore Ideas</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <div className="relative hidden h-14 w-14 shrink-0 sm:block">
+              <FloatingIllustration
+                distance={4}
+                duration={4.1}
+                delay={0.3}
+                rotate={2.5}
+                className="relative hidden h-14 w-14 shrink-0 sm:block"
+              >
                 <Image
                   src="/assets/decorations/gift-right.webp"
                   alt=""
@@ -380,7 +409,7 @@ export function WishListManager() {
                   sizes="56px"
                   className="object-contain"
                 />
-              </div>
+              </FloatingIllustration>
             </div>
           </div>
         </div>

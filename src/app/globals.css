@@ -167,3 +167,31 @@ html[data-reduced-motion="true"] *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+/* Festive route dash flow & music medallion pulse */
+@keyframes route-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.animate-route-dash {
+  animation: route-dash 1.8s linear infinite;
+}
+
+@keyframes medallion-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-medallion-pulse {
+  animation: medallion-pulse 1.6s ease-in-out infinite;
+}

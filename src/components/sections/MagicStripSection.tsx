@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useAudio } from "@/features/audio/AudioProvider";
+import { StaggerChildren } from "@/components/christmas/MotionPrimitives";
 
 export function MagicStripSection() {
   const { isPlaying, toggleAudio } = useAudio();
@@ -41,12 +42,15 @@ export function MagicStripSection() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5 lg:col-span-8">
+          <StaggerChildren
+            stagger={0.07}
+            className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5 lg:col-span-8"
+          >
             <Link
               href="/track-santa"
               className="group flex min-h-11 flex-col items-center gap-2 rounded-[var(--radius-card)] p-2 text-center transition-colors hover:bg-[var(--color-surface-warm)]"
             >
-              <span className="relative h-20 w-20 shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <span className="relative h-20 w-20 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:rotate-3">
                 <Image
                   src="/images/home-reference/medallion-track-santa.webp"
                   alt=""
@@ -67,7 +71,7 @@ export function MagicStripSection() {
               href="#stats-banner"
               className="group flex min-h-11 flex-col items-center gap-2 rounded-[var(--radius-card)] p-2 text-center transition-colors hover:bg-[var(--color-surface-warm)]"
             >
-              <span className="relative h-20 w-20 shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <span className="relative h-20 w-20 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:-rotate-3">
                 <Image
                   src="/images/home-reference/medallion-countdown.webp"
                   alt=""
@@ -88,7 +92,7 @@ export function MagicStripSection() {
               href="/arcade"
               className="group flex min-h-11 flex-col items-center gap-2 rounded-[var(--radius-card)] p-2 text-center transition-colors hover:bg-[var(--color-surface-warm)]"
             >
-              <span className="relative h-20 w-20 shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <span className="relative h-20 w-20 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:rotate-3">
                 <Image
                   src="/images/home-reference/medallion-arcade.webp"
                   alt=""
@@ -112,8 +116,10 @@ export function MagicStripSection() {
               className="group flex min-h-11 cursor-pointer flex-col items-center gap-2 rounded-[var(--radius-card)] p-2 text-center transition-colors hover:bg-[var(--color-surface-warm)]"
             >
               <span
-                className={`relative h-20 w-20 shrink-0 rounded-full transition-transform duration-200 group-hover:scale-105 ${
-                  isPlaying ? "ring-4 ring-[var(--color-gold)]" : ""
+                className={`relative h-20 w-20 shrink-0 rounded-full transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:-rotate-3 ${
+                  isPlaying
+                    ? "animate-medallion-pulse ring-4 ring-[var(--color-gold)]"
+                    : ""
                 }`}
               >
                 <Image
@@ -138,7 +144,7 @@ export function MagicStripSection() {
               href="/experiences/card-studio"
               className="group col-span-2 flex min-h-11 flex-col items-center gap-2 rounded-[var(--radius-card)] p-2 text-center transition-colors hover:bg-[var(--color-surface-warm)] sm:col-span-1"
             >
-              <span className="relative h-20 w-20 shrink-0 transition-transform duration-200 group-hover:scale-105">
+              <span className="relative h-20 w-20 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110 group-hover:rotate-3">
                 <Image
                   src="/images/home-reference/medallion-ecards.webp"
                   alt=""
@@ -154,7 +160,7 @@ export function MagicStripSection() {
                 Send love with beautiful Christmas e-cards
               </span>
             </Link>
-          </div>
+          </StaggerChildren>
         </div>
       </div>
     </section>
