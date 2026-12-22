@@ -4,6 +4,10 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Clock, Compass, Globe2, MapPin, Pause, Play } from "lucide-react";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
+import {
+  FloatingIllustration,
+  RevealOnScroll,
+} from "@/components/christmas/MotionPrimitives";
 import { DEMO_SANTA_ROUTE } from "@/data/wonderland";
 import {
   createChristmas2026Target,
@@ -126,14 +130,29 @@ export function TrackSantaExperience() {
                   </span>
                 </div>
 
-                <div className="relative mx-auto aspect-square w-full max-w-[480px] overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-page)]">
+                <div className="relative mx-auto aspect-square w-full max-w-[480px] overflow-hidden rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[radial-gradient(circle_at_center,#ffffff_0%,#fff8ed_65%,#f7efe2_100%)] p-3">
                   <Image
-                    src="/images/wonderland/track-globe.webp"
-                    alt="Illustrated earth globe with evergreen continents and golden northern route arc"
+                    src="/assets/track-santa/earth-globe.webp"
+                    alt="Illustrated earth globe showing continents and golden sample route arcs"
                     fill
                     sizes="(max-width: 1024px) 100vw, 480px"
-                    className="object-cover"
+                    className="object-contain p-4 drop-shadow-[0_18px_28px_rgba(18,59,42,0.2)]"
                   />
+
+                  {/* Layered Animated Sleigh & Reindeer Flying Across Top Horizon */}
+                  <FloatingIllustration
+                    distance={7}
+                    duration={3.8}
+                    className="pointer-events-none absolute right-2 top-3 z-20 h-20 w-40 sm:h-24 sm:w-48"
+                  >
+                    <Image
+                      src="/assets/track-santa/santa-sleigh.webp"
+                      alt=""
+                      fill
+                      sizes="192px"
+                      className="object-contain drop-shadow-[0_8px_14px_rgba(41,39,33,0.22)]"
+                    />
+                  </FloatingIllustration>
 
                   {/* Interactive Route Overlay SVG */}
                   <svg
@@ -170,6 +189,31 @@ export function TrackSantaExperience() {
                       </button>
                     );
                   })}
+                </div>
+
+                {/* Route Progress Bar */}
+                <div className="mt-4 space-y-1.5">
+                  <div className="flex items-center justify-between text-xs font-medium text-[var(--color-muted)]">
+                    <span>Demo Route Progress</span>
+                    <span className="font-mono font-semibold text-[var(--color-green)]">
+                      {Math.round(((stopIdx + 1) / DEMO_SANTA_ROUTE.length) * 100)}%
+                    </span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-label="Demo Santa route progress"
+                    aria-valuenow={stopIdx + 1}
+                    aria-valuemin={1}
+                    aria-valuemax={DEMO_SANTA_ROUTE.length}
+                    className="h-2 w-full overflow-hidden rounded-full bg-[var(--color-surface-warm)]"
+                  >
+                    <div
+                      className="h-full rounded-full bg-[var(--color-red)] transition-[width] duration-300"
+                      style={{
+                        width: `${((stopIdx + 1) / DEMO_SANTA_ROUTE.length) * 100}%`,
+                      }}
+                    />
+                  </div>
                 </div>
 
                 {/* Globe Controls */}
@@ -257,7 +301,7 @@ export function TrackSantaExperience() {
           </div>
 
           {/* Four Preparation Cards */}
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <RevealOnScroll className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icon: Compass,
@@ -295,7 +339,7 @@ export function TrackSantaExperience() {
                 </article>
               );
             })}
-          </div>
+          </RevealOnScroll>
 
           {/* Accessible Table Fallback of All Route Milestones */}
           <div className="space-y-4 pt-4">

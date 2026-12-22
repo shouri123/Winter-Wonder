@@ -21,6 +21,24 @@ import {
 } from "@/data/wonderland";
 import { REINDEER_CREW } from "@/data/reindeer";
 import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
+import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
+
+const VILLAGE_ICONS: Record<string, string> = {
+  "elf-quarters": "/assets/village/icon-elf.webp",
+  "santa-workshop": "/assets/village/icon-gift-green.webp",
+  "reindeer-barn": "/assets/village/icon-reindeer.webp",
+  "gift-factory": "/assets/village/icon-gift-red.webp",
+  "santa-house": "/assets/village/icon-gift-white.webp",
+  "christmas-museum": "/assets/village/icon-elf.webp",
+  "elf-academy": "/assets/village/icon-gift-green.webp",
+};
+
+const VILLAGE_SCENES: Record<string, string> = {
+  "elf-quarters": "/assets/village/scene-elf-quarters.webp",
+  "santa-workshop": "/assets/village/scene-santa-workshop.webp",
+  "reindeer-barn": "/assets/village/scene-reindeer-barn.webp",
+  "gift-factory": "/assets/village/scene-gift-factory.webp",
+};
 
 export function VillageExperience() {
   const { progress, findVillagePresent, completeActivity } =
@@ -79,9 +97,10 @@ export function VillageExperience() {
         title="Welcome to"
         accentWord="Santa's Village"
         description="Step inside our seven-building timber neighborhood. Click any landmark on the illustrated map to open its activity and spot all five hidden presents for Today's Christmas Challenge."
-        imageSrc="/images/wonderland/village-panorama.webp"
-        imageAlt="Wide illustrated sunlit Santa's Village surrounded by snowy pines and glowing cottages"
+        imageSrc="/assets/village/workshop-house.webp"
+        imageAlt="Snowy glowing North Pole workshop house framed by frosted evergreen pines"
         imageAspectClass="aspect-[16/9]"
+        imageClassName="object-contain bg-[var(--color-surface-warm)] p-2 drop-shadow-[0_12px_20px_rgba(41,39,33,0.12)]"
         actions={
           <>
             <a
@@ -101,6 +120,34 @@ export function VillageExperience() {
           </>
         }
       />
+
+      {/* Layered Character Parade Strip */}
+      <div className="border-b border-[var(--color-border)] bg-[var(--color-surface-warm)]/65 py-6">
+        <div className="atlas-container">
+          <RevealOnScroll className="flex flex-col items-center gap-4 text-center md:flex-row md:justify-between md:text-left">
+            <div className="max-w-sm space-y-1">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                Live Workshop Crew
+              </p>
+              <p className="font-display text-2xl text-[var(--color-green)]">
+                Santa &amp; the Elves Are Ready
+              </p>
+              <p className="text-xs leading-relaxed text-[var(--color-muted)]">
+                Select any numbered stop below to peek inside each timber hall.
+              </p>
+            </div>
+            <div className="relative h-28 w-full max-w-[680px] sm:h-36">
+              <Image
+                src="/assets/village/santa-and-elves-strip.webp"
+                alt="Santa Claus, cheerful workshop elves with wrapped gifts, a tiny sleigh, and a glowing North Pole lamppost"
+                fill
+                sizes="(max-width: 768px) 100vw, 680px"
+                className="object-contain object-bottom"
+              />
+            </div>
+          </RevealOnScroll>
+        </div>
+      </div>
 
       {/* Interactive Illustrated Map + Selected Location Inspector */}
       <section id="village-map" className="py-16 md:py-20">
@@ -453,21 +500,49 @@ export function VillageExperience() {
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {VILLAGE_LOCATIONS.map((loc) => {
               const selected = loc.id === activeLocation.id;
+              const iconSrc = VILLAGE_ICONS[loc.id];
+              const sceneSrc = VILLAGE_SCENES[loc.id];
               return (
                 <article
                   key={loc.id}
-                  className={`wonder-card flex flex-col justify-between p-5 ${
-                    selected ? "border-[var(--color-red)]" : ""
+                  className={`wonder-card flex flex-col justify-between p-5 transition-all duration-200 hover:-translate-y-0.5 ${
+                    selected ? "border-[var(--color-red)] ring-2 ring-[var(--color-red)]/15" : ""
                   }`}
                 >
-                  <div>
-                    <p className="text-xs font-semibold text-[var(--color-red)]">
-                      {loc.subtitle}
-                    </p>
-                    <h3 className="mt-1 font-display text-2xl text-[var(--color-green)]">
-                      {loc.title}
-                    </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[var(--color-muted)]">
+                  <div className="space-y-3">
+                    {sceneSrc ? (
+                      <div className="relative aspect-[3/2] w-full overflow-hidden rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-surface-warm)]">
+                        <Image
+                          src={sceneSrc}
+                          alt={`Warm interior scene of ${loc.title}`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <p className="text-xs font-semibold text-[var(--color-red)]">
+                          {loc.subtitle}
+                        </p>
+                        <h3 className="mt-1 font-display text-2xl text-[var(--color-green)]">
+                          {loc.title}
+                        </h3>
+                      </div>
+                      {iconSrc ? (
+                        <span className="relative h-11 w-11 shrink-0">
+                          <Image
+                            src={iconSrc}
+                            alt=""
+                            fill
+                            sizes="44px"
+                            className="object-contain"
+                          />
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="text-xs leading-relaxed text-[var(--color-muted)]">
                       {loc.description}
                     </p>
                   </div>
