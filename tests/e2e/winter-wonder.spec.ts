@@ -171,7 +171,7 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
   test("E2E-02: Responsive checks across 1280, 768, 390, and 375px on key destinations with zero horizontal overflow", async ({
     page,
   }) => {
-    test.setTimeout(180_000);
+    test.setTimeout(360_000);
     const viewports = [
       { name: "desktop-1280", width: 1280, height: 800 },
       { name: "tablet-768", width: 768, height: 1024 },

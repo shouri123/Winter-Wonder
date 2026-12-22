@@ -2,11 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Migrate Winter Wonder 2026 (`winter-wonder-2026`) off Vercel/client-only persistence onto a full-stack Cloudflare architecture where Cloudflare handles Next.js edge compute (`vinext` + Workers), static assets, image optimization, relational database (`D1`), object storage (`R2`), session/feed caching (`KV`), user authentication (`Cloudflare Email Service` passwordless OTP + optional OAuth), admin access control (`Cloudflare Access`), bot protection (`Turnstile`), observability, DNS/SSL, and CI/CD — while preserving full device-local Guest Mode (`localStorage`).
+**Goal:** Migrate Winter Wonder 2026 (`winter-wonder-2026`) off Vercel onto Cloudflare Workers in **two decoupled projects**:
+- **Project A (Hosting Migration — Phases 0–2 & 6, shipped first):** Existing 15-route Next.js 16 App Router app running on Cloudflare Workers via `vinext` + Workers Static Assets + Cloudflare Images, preserving 100% Guest Mode (`localStorage`), security/cache headers (`next.config.ts` + `public/_headers`), observability (Logs + Traces), and dual CI/E2E verification against `start:vinext`.
+- **Project B (Optional Cloud Features — Phases 3–5 & 7, separate milestone):** Opt-in D1 relational persistence, R2 keepsake PNG storage, transactional D1/Durable Object OTP & session lifecycle, Cloudflare Turnstile, Cloudflare Access admin moderation, KV read caching for approved public memories, and optional seasonal Email Service automation.
 
-**Architecture:** `vinext` runs the existing Next.js 16 App Router (`src/app/**`), `next/*` imports, and `public/` static assets directly inside a single Cloudflare Worker configured via `cloudflare.config.ts` and deployed with the `cf` CLI. Authenticated visitors receive `HttpOnly` session cookies backed by `Workers KV` (`SESSIONS_KV`) and sync their `ww:*` state seamlessly to `Cloudflare D1` (`DB` binding) and exported keepsake PNGs (`960×960` Snow Globes, `1200×1500` Cards) to `Cloudflare R2` (`KEEPSAKES_BUCKET`), while public writes and auth endpoints verify `Cloudflare Turnstile` server-side and `/admin/**` moderation endpoints verify `Cloudflare Access` JWTs. Visitors who do not sign in continue using the existing `safeStorage` (`localStorage`) experience with zero regressions, and signing in merges existing local progress/keepsakes into D1 idempotently.
+**Architecture:** `vinext` runs the existing Next.js 16 App Router (`src/app/**`), `next/*` imports, and `public/` static assets directly inside a Cloudflare Worker configured via `cloudflare.config.ts` and deployed with `npx @vinext/cloudflare deploy`. In Project B, **D1** (or Durable Objects for strict per-entity atomicity) serves as the strongly consistent source of truth for user profiles, sessions, OTP attempt counters, single-use OTP consumption, progress, wishes, deeds, letters, keepsake metadata, and moderation rows; **Workers KV** (`WONDERLAND_KV`) is reserved **strictly for read-heavy eventually-consistent public caching** (`public:approved-memories`). Visitors who do not sign in continue using `safeStorage` (`localStorage`) identically, and signing in merges local `ww:*` state into D1 idempotently without deleting local copies.
 
-**Tech Stack:** `vinext`, `@cloudflare/vite-plugin`, Cloudflare Workers & Workers Static Assets, `cf` CLI (`cloudflare.config.ts`, `.cloudflare/types`), Cloudflare D1 (`DB`), Cloudflare R2 (`KEEPSAKES_BUCKET`), Workers KV (`SESSIONS_KV`, `WONDERLAND_KV`), Cloudflare Turnstile, Cloudflare Email Service (`EMAIL`), Cloudflare Access, Cloudflare Images, Workers Logs & Traces, Web Analytics, Vitest (`--maxWorkers=2`), Playwright.
+**Tech Stack:** `vinext`, `@vinext/cloudflare`, `@cloudflare/vite-plugin`, Cloudflare Workers & Workers Static Assets, `cf` CLI (`cloudflare.config.ts`, `.cloudflare/types`), Cloudflare Images, Workers Logs & Traces, Web Analytics, GitHub Actions CI, Vitest (`--maxWorkers=2`), Playwright (`playwright.config.ts` + `playwright.vinext.config.ts`). *(Project B adds: Cloudflare D1, R2, KV public cache, Durable Objects optional, Email Service, Turnstile, Cloudflare Access).*
 
 **Spec:** [2026-12-16-christmas-wonderland-design.md](../../specs/2026-12-16-christmas-wonderland-design.md) *(Note: Section 2 "No server-side authentication, database, or user accounts" and `/about` privacy copy must be amended in Task 10 to document Guest Mode vs Opt-In Cloudflare Cloud Sync).*
 
@@ -16,18 +18,19 @@
 
 | Concern | Current State (`main`) | Target Cloudflare Service | Plan / Binding / Config |
 |---|---|---|---|
-| **App Hosting & SSR** | Next.js 16 on Vercel | `vinext` + Cloudflare Workers + Workers Static Assets | `cloudflare.config.ts`, `cf deploy` |
-| **Static Media (`15.12 MB` total)** | `public/` (`75 .webp` `4.09 MB`, `2 .svg` `5.68 MB`, `1 .mp3` `1.26 MB`, `1 .mp4` `4.09 MB`) | Workers Static Assets (`< 25 MiB` per file limit met) | Edge-cached static asset routing |
-| **Image Optimization** | Vercel Image Optimization (`formats: ["image/avif", "image/webp"]`) | Cloudflare Images (`vinext` `cloudflare-images`) | Keeps `unoptimized` on Hero `.svg` files |
-| **Relational Database** | 11+ browser `ww:*` `localStorage` keys | **Cloudflare D1** (`DB`) SQLite | Parameterized queries + SQL migrations |
-| **Keepsake Binary Storage** | Canvas `dataUrl` / `Blob` download only | **Cloudflare R2** (`KEEPSAKES_BUCKET`) | Stores `1200×1500` Card & `960×960` Snow Globe PNGs |
-| **Sessions & Read Cache** | None | **Workers KV** (`SESSIONS_KV`, `WONDERLAND_KV`) | Session tokens, OTP rate/TTL & public memory cache |
-| **User Authentication** | None (device-local only) | **Email Service (`EMAIL` binding) OTP / Magic Link** + optional Google/GitHub OAuth | Web Crypto HMAC/SHA-256 cookies + `localStorage` merge |
-| **Admin Moderation Auth** | None | **Cloudflare Zero Trust Access** | Verifies `Cf-Access-Jwt-Assertion` JWT via team JWKS |
-| **Bot & Abuse Protection** | None | **Cloudflare Turnstile** + WAF / Rate Limiting | Server-side `siteverify` (`CF-Connecting-IP`, hostname check) |
-| **Scheduled Dispatch** *(Optional Phase)* | Static countdown/note only | **Cron Triggers** + Email Service | Daily Dec dispatch *(requires Workers Paid plan for arbitrary recipient emails)* |
-| **Monitoring & Analytics** | None | **Workers Logs + Traces + Web Analytics** | `observability.enabled: true`, `traces.enabled: true` |
-| **CI/CD, DNS, TLS** | GitHub -> Vercel | **Workers Builds** + **Workers Previews** + Cloudflare DNS/SSL | PR preview URLs, automatic production deploys |
+| **App Hosting & SSR (`Project A`)** | Next.js 16 on Vercel | `vinext` + Cloudflare Workers + Workers Static Assets | `cloudflare.config.ts`, `npx @vinext/cloudflare deploy` |
+| **Security & Cache Headers (`Project A`)** | `vercel.json` (not read by Cloudflare) | `next.config.ts` `headers()` + `public/_headers` | Migrated `nosniff`, `SAMEORIGIN`, `Referrer-Policy`, immutable asset cache |
+| **Static Media (`15.12 MB` total, `Project A`)** | `public/` (`75 .webp` `4.09 MB`, `2 .svg` `5.68 MB`, `1 .mp3` `1.26 MB`, `1 .mp4` `4.09 MB`) | Workers Static Assets (`< 25 MiB` per file limit met) | Edge-cached static asset routing |
+| **Image Optimization (`Project A`)** | Vercel Image Optimization (`formats: ["image/avif", "image/webp"]`) | Cloudflare Images (`vinext` `cloudflare-images`) | Keeps `unoptimized` on Hero `.svg` files |
+| **Relational Database & Strong Auth State (`Project B`)** | 11+ browser `ww:*` `localStorage` keys | **Cloudflare D1** (`DB`) SQLite *(+ optional Durable Objects)* | Parameterized queries, transactional OTP counters/consumption & sessions |
+| **Keepsake Binary Storage (`Project B`)** | Canvas `dataUrl` / `Blob` download only | **Cloudflare R2** (`KEEPSAKES_BUCKET`) | Stores `1200×1500` Card & `960×960` Snow Globe PNGs |
+| **Public Read Cache (`Project B`)** | None | **Workers KV** (`WONDERLAND_KV`) | Read-heavy public cache only (`public:approved-memories`) — **not** OTP/rate-limit counters |
+| **User Authentication (`Project B`)** | None (device-local only) | **Email Service (`EMAIL` binding) OTP** *(Workers Paid + Cloudflare DNS required for external recipients)* | Transactional D1 `sessions` / `otp_challenges` + Web Crypto SHA-256 + `localStorage` merge |
+| **Admin Moderation Auth (`Project B`)** | None | **Cloudflare Zero Trust Access** | Verifies `Cf-Access-Jwt-Assertion` JWT via team JWKS |
+| **Bot & Abuse Protection (`Project B`)** | None | **Cloudflare Turnstile** + WAF / Rate Limiting | Server-side `siteverify` (`CF-Connecting-IP`, hostname check) |
+| **Scheduled Dispatch (`Optional Phase 7`)** | Static countdown/note only | **Cron Triggers** + Email Service | Daily Dec dispatch *(requires Workers Paid plan for arbitrary recipient emails)* |
+| **Monitoring & Analytics (`Project A`)** | None | **Workers Logs + Traces + Web Analytics** | `observability.enabled: true`, `traces.enabled: true` |
+| **CI/CD, DNS, TLS (`Project A`)** | GitHub -> Vercel | **GitHub Actions (Next.js + Vinext jobs)** + Workers Deploy + Cloudflare DNS/SSL | Keep Vercel rollback until custom domain cutover verified |
 
 ---
 
@@ -251,7 +254,7 @@ git add src/lib/cloudflare/crypto.ts src/lib/cloudflare/turnstile.ts tests/unit/
 
 ---
 
-### Task 4: Passwordless Visitor Auth (`Cloudflare Email Service` + `SESSIONS_KV`) & Rate Limiting
+### Task 4: Passwordless Visitor Auth (`Cloudflare Email Service` + Transactional D1 Sessions/OTP) & Rate Limiting
 
 **Files:**
 - Create: `src/lib/cloudflare/auth.ts`
@@ -262,11 +265,11 @@ git add src/lib/cloudflare/crypto.ts src/lib/cloudflare/turnstile.ts tests/unit/
 - Test: `tests/integration/auth-flow.test.ts`
 
 **Interfaces:**
-- Consumes: `SESSIONS_KV`, `DB`, `EMAIL` (`send_email` binding), `verifyTurnstileToken()`, `generateOtpCode()`, `hashWithPepper()`.
+- Consumes: `DB` (`users`, `sessions`, `otp_challenges`, `rate_limits` — strongly consistent transactional SQLite instead of eventually-consistent KV), `EMAIL` (`send_email` binding), `verifyTurnstileToken()`, `generateOtpCode()`, `hashWithPepper()`.
 - Produces:
   - `getAuthenticatedUser(request, env): Promise<{ id: string; email: string; displayName: string } | null>`
   - Cookie `ww_session` (`HttpOnly`, `Secure` on HTTPS, `SameSite=Lax`, `Path=/`, `Max-Age=1209600` [14 days]).
-  - KV key contracts: `otp:<email>` (TTL `600s`, `{ hash, salt, attempts }`), `ratelimit:otp:<ip>:<email>` (TTL `900s`, max 5 requests), `session:<sessionId>` (TTL `1209600s`, `{ userId, email, displayName }`).
+  - Atomic D1 tables: `otp_challenges` (single-use `consumed_at`, `attempts`, `expires_at`), `rate_limits` (atomic counter upsert + window check), `sessions` (source of truth; optional KV read-through cache avoided unless needed).
 
 - [ ] **Step 1: Write failing integration tests for full OTP auth lifecycle**
 
@@ -533,10 +536,12 @@ npm run test:e2e
 ```
 Verify desktop (`1440px`, `1280px`), tablet (`768px`), and mobile (`390px`, `375px`) across all routes including `HeroSection` video -> snow transition, `/village`, `/good-deeds`, `/wish-list`, `/letters`, `/experiences/card-studio`, `/create`, `/journey`, and `/admin/memories` under Workers runtime (`cf dev` / `npm run start:vinext`) with zero console errors and zero broken assets.
 
-- [ ] **Step 3: Deploy to Cloudflare Workers & verify live observability**
+- [ ] **Step 3: Deploy to Cloudflare Workers via `@vinext/cloudflare` & verify live observability**
 
 ```powershell
-npx cf deploy
+npx cf auth login
+npx @vinext/cloudflare deploy --dry-run
+npx @vinext/cloudflare deploy
 npx wrangler tail winter-wonder-2026
 ```
 Inspect live **Workers Logs & Traces**, test Guest Mode + Email OTP sign-in + Card/Snow Globe R2 upload + Turnstile Memory submission + Access `/admin/memories` approval on the deployed domain, then configure Custom Domain DNS + SSL/TLS Full (Strict) + WAF Managed Rules in Cloudflare DNS before updating canonical `NEXT_PUBLIC_SITE_URL` and retiring Vercel hosting.

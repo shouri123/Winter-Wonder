@@ -32,5 +32,36 @@ jobs:
       - name: Run unit and component tests
         run: npm test
 
-      - name: Build production app
+      - name: Build Next.js fallback app
         run: npm run build
+
+  verify-cloudflare-vinext:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check Vinext compatibility
+        run: npx vinext check
+
+      - name: Generate Next.js types and validate config
+        run: npx next typegen && npm run typecheck
+
+      - name: Build Cloudflare Worker bundle
+        run: npm run build:vinext
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E against built Vinext Worker
+        run: npm run test:e2e:vinext

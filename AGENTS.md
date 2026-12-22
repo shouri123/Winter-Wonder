@@ -8,6 +8,7 @@ These instructions apply to every coding agent working in this repository.
 2. `docs/03-design-direction.md` — creative direction, story, and art direction.
 3. `docs/02-product-requirements.md` — product scope and visitor journeys.
 4. `docs/04-site-architecture.md` and `docs/06-technology-and-architecture.md` — route and implementation boundaries.
+   - Active hosting migration authority: `docs/superpowers/plans/2026-12-23-cloudflare-full-platform-migration.md` (Project A: Cloudflare Workers + Vinext hosting first; Project B: optional D1/R2/Auth/Moderation separately).
 5. `docs/05-feature-specifications.md` — interaction and acceptance requirements.
 6. `docs/07-assets-performance-accessibility.md` and `docs/10-visual-qa-scorecard.md` — quality gates.
 7. The current source code and tests — evidence of what is actually implemented.
@@ -67,3 +68,21 @@ Use `docs/10-visual-qa-scorecard.md` as the ship gate. Save review evidence unde
 - Keep changes scoped and explain any new dependency.
 - Do not claim a feature is complete when only its visual mockup exists.
 - Document unresolved assumptions and test gaps.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

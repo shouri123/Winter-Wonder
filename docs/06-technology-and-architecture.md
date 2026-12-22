@@ -22,10 +22,10 @@ Winter Wonder has outgrown a single HTML file because the roadmap includes multi
 | 3D helpers | Drei, only if using R3F | Avoid installing helpers before a real scene needs them |
 | State | React state/hooks initially | Current state needs are relatively small |
 | Global state | Zustand only if needed | Add only when state spans features and becomes hard to manage |
-| Data | Typed local data modules | Events, stories, gallery, and recipes do not need a database |
-| Storage | Browser local storage / IndexedDB only when justified | Preferences and local drafts |
-| Hosting | Vercel or equivalent static hosting | Fits a frontend-first seasonal experience |
-| Quality | ESLint, formatter, tests, CI | Establish predictable development checks |
+| Data | Typed local data modules *(optional D1 in Project B)* | Core Wonderland experiences run without requiring a database |
+| Storage | Browser local storage *(optional D1/R2 sync in Project B)* | Guest Mode remains local-first and fully usable with no account |
+| Hosting | Cloudflare Workers + Vinext (`Project A`) | Edge compute, Workers Static Assets, and Cloudflare Images; Vercel kept as rollback until DNS cutover |
+| Quality | ESLint, formatter, Vitest, Playwright (Next.js + Vinext), CI | Verify both Next.js fallback and built Vinext Worker runtime |
 
 ## 2. Migration decision
 
