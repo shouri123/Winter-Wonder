@@ -99,7 +99,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-3 lg:flex xl:gap-5">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex xl:gap-4">
           {NAV_LINKS.map((item) => {
             const isActive = checkActive(item.href);
             return (
@@ -107,7 +107,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap border-b-2 px-1.5 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap border-b-2 px-1.5 text-[13px] font-medium transition-colors xl:text-sm ${
                   isActive
                     ? "border-[var(--color-red)] text-[var(--color-red)]"
                     : "border-transparent text-[var(--color-ink)] hover:text-[var(--color-green)]"
@@ -123,7 +123,7 @@ export function SiteHeader() {
           <Link
             href="/journey"
             aria-label={`My Christmas Journey: ${rank.title}, ${progress.xp} XP`}
-            className={`hidden min-h-11 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors md:inline-flex ${
+            className={`hidden min-h-11 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors md:inline-flex lg:hidden xl:inline-flex ${
               isTransparent
                 ? "border-[var(--color-border-strong)] bg-[var(--color-surface)]/95 text-[var(--color-green)] shadow-[var(--shadow-soft)] backdrop-blur-sm hover:border-[var(--color-red)]"
                 : "border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] text-[var(--color-green)] hover:border-[var(--color-red)]"

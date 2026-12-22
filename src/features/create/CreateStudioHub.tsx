@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
+import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
 import { SnowGlobeBuilder } from "@/features/snow-globe/SnowGlobeBuilder";
 import { FireplaceRoom } from "@/features/create/FireplaceRoom";
 import { MemoriesWall } from "@/features/memories/MemoriesWall";
@@ -171,7 +172,9 @@ export function CreateStudioHub() {
         </div>
       </section>
 
-      <MemoriesWall initialMemories={INITIAL_MEMORIES} />
+      <RevealOnScroll>
+        <MemoriesWall initialMemories={INITIAL_MEMORIES} />
+      </RevealOnScroll>
     </div>
   );
 }

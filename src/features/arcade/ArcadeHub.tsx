@@ -15,6 +15,10 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
+import {
+  FloatingIllustration,
+  RevealOnScroll,
+} from "@/components/christmas/MotionPrimitives";
 import { DeliveryMissionGame } from "@/features/arcade/DeliveryMissionGame";
 import { SantasMysteryGame } from "@/features/arcade/SantasMysteryGame";
 import { HistoryTriviaGame } from "@/features/arcade/HistoryTriviaGame";
@@ -176,8 +180,10 @@ export function ArcadeHub() {
         title="Christmas Games"
         accentWord="Arcade"
         description="Fly Santa's rooftop sleigh mission, solve the three-chapter workshop mystery, play classic parlour games, and earn explorer badges."
-        imageSrc="/images/wonderland/village-panorama.webp"
-        imageAlt="Snow-covered North Pole village illuminated beneath festive workshop lights"
+        imageSrc="/assets/track-santa/santa-sleigh.webp"
+        imageAlt="Santa Claus soaring inside his crimson sleigh pulled by four reindeer"
+        imageAspectClass="aspect-[16/9]"
+        imageClassName="object-contain bg-[var(--color-surface-warm)] p-4 drop-shadow-[0_14px_22px_rgba(41,39,33,0.16)]"
         badge={
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1 font-mono text-xs font-semibold tabular-nums text-[var(--color-green)]">
             <Trophy className="h-3.5 w-3.5 text-[var(--color-gold)]" aria-hidden="true" />
@@ -197,11 +203,26 @@ export function ArcadeHub() {
 
       <section className="py-12 md:py-16">
         <div className="atlas-container space-y-8">
-          <SectionHeading
-            eyebrow="Choose Your Challenge"
-            title="Play & Earn Wonderland XP"
-            description="Filter by game category or pick any arcade cabinet below. Your personal bests and badges save locally to My Christmas Journey."
-          />
+          <RevealOnScroll className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <SectionHeading
+              eyebrow="Choose Your Challenge"
+              title="Play & Earn Wonderland XP"
+              description="Filter by game category or pick any arcade cabinet below. Your personal bests and badges save locally to My Christmas Journey."
+            />
+            <FloatingIllustration
+              distance={6}
+              duration={4}
+              className="hidden h-14 w-28 shrink-0 sm:block"
+            >
+              <span
+                aria-hidden="true"
+                className="inline-flex h-14 w-28 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface-warm)] text-xs font-semibold text-[var(--color-green)] shadow-xs"
+              >
+                <Gamepad2 className="mr-1.5 h-4 w-4 text-[var(--color-red)]" />
+                5 Games
+              </span>
+            </FloatingIllustration>
+          </RevealOnScroll>
 
           {/* Category Filter Tabs */}
           <div

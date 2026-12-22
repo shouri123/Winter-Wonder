@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
+import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
 import {
   HISTORY_ERAS,
   SANTA_EVOLUTION_STAGES,
@@ -561,7 +562,7 @@ export function HistoryExperience() {
         id="winter-almanac"
         className="border-t border-[var(--color-border)] bg-[var(--color-surface-warm)] py-16 md:py-20"
       >
-        <div className="atlas-container space-y-10">
+        <RevealOnScroll className="atlas-container space-y-10">
           <SectionHeading
             eyebrow="The Winter Almanac"
             title="Midwinter Field Notes"
@@ -640,7 +641,7 @@ export function HistoryExperience() {
               </p>
             </aside>
           </div>
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* Section 4: History Trivia Callout */}

@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
+import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
 import {
   WORLD_COUNTRIES,
   type WorldCountry,
@@ -145,9 +146,10 @@ export function AroundWorldExperience() {
         title="Christmas Around"
         accentWord="the World"
         description="Trace winter lanterns, markets, and festive tables across six countries. Click pins on the Winter World Atlas or browse the country selector to fill every stamp in your Explorer Passport."
-        imageSrc="/images/wonderland/track-globe.webp"
-        imageAlt="Illustrated globe with evergreen continents and golden winter travel route"
+        imageSrc="/assets/track-santa/earth-globe.webp"
+        imageAlt="Illustrated earth globe showing continents and golden winter travel routes"
         imageAspectClass="aspect-[4/3]"
+        imageClassName="object-contain bg-[var(--color-surface-warm)] p-4 drop-shadow-[0_14px_22px_rgba(18,59,42,0.16)]"
         badge={
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-gold)]/50 bg-[var(--color-surface)] px-3 py-1 text-xs font-semibold text-[var(--color-green)]">
             <Globe2
@@ -764,7 +766,9 @@ export function AroundWorldExperience() {
         </div>
       </section>
 
-      <HearthKitchenSection recipes={RECIPES} />
+      <RevealOnScroll>
+        <HearthKitchenSection recipes={RECIPES} />
+      </RevealOnScroll>
     </div>
   );
 }

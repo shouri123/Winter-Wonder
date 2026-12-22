@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
+import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useStoredState } from "@/lib/useStoredState";
@@ -534,7 +535,7 @@ export function JourneyExperience() {
         id="kindness-tracker"
         className="border-t border-[var(--color-border)] bg-[var(--color-page)] py-14 md:py-16"
       >
-        <div className="atlas-container">
+        <RevealOnScroll className="atlas-container">
           <div className="wonder-card flex flex-col justify-between gap-6 border-[var(--color-border-strong)] bg-[var(--color-surface-warm)] p-6 md:flex-row md:items-center md:p-8">
             <div className="max-w-xl space-y-2.5">
               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
@@ -590,7 +591,7 @@ export function JourneyExperience() {
               </Link>
             </div>
           </div>
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* Safe Explorer Progress Reset */}
