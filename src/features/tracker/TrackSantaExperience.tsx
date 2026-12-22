@@ -202,11 +202,11 @@ export function TrackSantaExperience() {
 
                 {/* Layered Animated Sleigh & Reindeer Soaring Across Upper Horizon */}
                 <FloatingIllustration
-                  distance={9}
+                  distance={8}
                   xDistance={12}
                   rotate={2.8}
                   duration={3.5}
-                  className="pointer-events-none absolute -left-4 -top-1 z-20 h-28 w-56 sm:h-36 sm:w-72"
+                  className="pointer-events-none absolute -left-2 top-3 z-20 h-28 w-56 sm:h-36 sm:w-72"
                 >
                   <Image
                     src="/assets/track-santa/santa-sleigh.webp"

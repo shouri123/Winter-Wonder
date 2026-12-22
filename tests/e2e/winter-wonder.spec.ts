@@ -195,9 +195,16 @@ test.describe("Winter Wonder 2026 — White-First Wonderland E2E & Visual QA", (
           `Overflow on ${routeItem.path} at ${vp.width}px`
         ).toBe(false);
 
-        if (vp.width === 1280 && routeItem.slug === "home") {
+        if (
+          vp.width === 1280 &&
+          (routeItem.slug === "home" ||
+            routeItem.slug === "village" ||
+            routeItem.slug === "good-deeds" ||
+            routeItem.slug === "track-santa" ||
+            routeItem.slug === "wish-list")
+        ) {
           await page.screenshot({
-            path: path.join(REVIEW_DIR, `wonderland-home-${vp.name}.png`),
+            path: path.join(REVIEW_DIR, `wonderland-${routeItem.slug}-${vp.name}.png`),
             fullPage: false,
           });
         } else if (

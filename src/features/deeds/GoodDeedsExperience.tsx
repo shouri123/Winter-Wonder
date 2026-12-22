@@ -183,10 +183,28 @@ export function GoodDeedsExperience() {
 
   return (
     <div className="bg-[var(--color-page)] text-[var(--color-ink)]">
-      {/* Full-Bleed Layered Hero matching Good Deeds mockup */}
-      <section className="relative overflow-hidden bg-[var(--color-page)] pt-6 pb-8 md:pt-8 md:pb-12">
-        <div className="relative mx-auto w-full max-w-[1600px]">
-          <div className="atlas-container relative">
+      {/* Full-Bleed Layered Hero matching Good Deeds mockup — normal-flow grid keeps pine tops & tree star clear of navbar */}
+      <section className="relative overflow-hidden bg-[var(--color-page)] pt-6 pb-8 md:pt-10 md:pb-12">
+        <div className="relative mx-auto grid w-full max-w-[1600px] grid-cols-1">
+          {/* Layer 1: Full-bleed snowy ridge + left pine + right twin pines in normal grid flow so navbar never crosses its top */}
+          <ParallaxFloat
+            yOffset={6}
+            className="pointer-events-none relative col-start-1 row-start-1 self-end w-full pt-10 sm:pt-16 lg:pt-20"
+          >
+            <div className="relative w-full">
+              <Image
+                src="/assets/good-deeds/snowy-ridge.webp"
+                alt=""
+                width={1200}
+                height={566}
+                priority
+                sizes="100vw"
+                className="block h-auto w-full object-contain object-bottom"
+              />
+            </div>
+          </ParallaxFloat>
+
+          <div className="atlas-container relative col-start-1 row-start-1">
             <div className="relative min-h-[380px] sm:min-h-[440px] lg:min-h-[520px] xl:min-h-[560px]">
               {/* Left Copy sitting cleanly above the snowy left ridge */}
               <div className="relative z-30 max-w-md space-y-3 pb-44 sm:pb-52 lg:pb-56 lg:pt-4">
@@ -270,23 +288,6 @@ export function GoodDeedsExperience() {
               </AnimatedAsset>
             </div>
           </div>
-
-          {/* Layer 1: Full-bleed snowy ridge + left pine + right twin pines preserving full natural height */}
-          <ParallaxFloat
-            yOffset={8}
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 w-full"
-          >
-            <div className="relative w-full">
-              <Image
-                src="/assets/good-deeds/snowy-ridge.webp"
-                alt=""
-                width={1200}
-                height={566}
-                sizes="100vw"
-                className="block h-auto w-full object-contain object-bottom"
-              />
-            </div>
-          </ParallaxFloat>
         </div>
 
         <div className="atlas-container relative">
