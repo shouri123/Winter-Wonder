@@ -372,12 +372,12 @@ export function WishListManager() {
                 <span>Explore Ideas</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <div className="relative hidden h-14 w-16 shrink-0 sm:block">
+              <div className="relative hidden h-14 w-14 shrink-0 sm:block">
                 <Image
-                  src="/assets/decorations/gd-gift-right.webp"
+                  src="/assets/decorations/gift-right.webp"
                   alt=""
                   fill
-                  sizes="64px"
+                  sizes="56px"
                   className="object-contain"
                 />
               </div>

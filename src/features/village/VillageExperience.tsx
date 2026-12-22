@@ -11,7 +11,6 @@ import {
   MapPin,
   Sparkles,
 } from "lucide-react";
-import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
 import {
   VILLAGE_CHALLENGE_PRESENTS,
