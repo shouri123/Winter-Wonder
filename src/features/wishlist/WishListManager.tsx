@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useId, useState } from "react";
-import { Edit2, Gift, Plus, Trash2 } from "lucide-react";
+import Image from "next/image";
+import { Edit2, Gift, Plus, Search, Trash2 } from "lucide-react";
 import { PageHero } from "@/components/christmas/PageHero";
 import { EmptyState } from "@/components/christmas/EmptyState";
+import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useStoredState } from "@/lib/useStoredState";
@@ -26,6 +28,13 @@ const isWishArray = (v: unknown): v is WishItem[] =>
       typeof (item as WishItem).category === "string"
   );
 
+const WISH_CATEGORY_ICONS: Partial<Record<WishCategory, string>> = {
+  toys: "/assets/wish-list/cat-toys.webp",
+  books: "/assets/wish-list/cat-books.webp",
+  clothes: "/assets/wish-list/cat-clothes.webp",
+  electronics: "/assets/wish-list/cat-electronics.webp",
+};
+
 export function WishListManager() {
   const titleId = useId();
   const noteId = useId();
@@ -37,6 +46,7 @@ export function WishListManager() {
     isWishArray
   );
   const [filter, setFilter] = useState<WishCategory | "all">("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
@@ -47,8 +57,15 @@ export function WishListManager() {
   const { showToast } = useToast();
   const { completeActivity } = useWonderlandProgress();
 
-  const filtered =
-    filter === "all" ? wishes : wishes.filter((w) => w.category === filter);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const filtered = wishes.filter((w) => {
+    const matchesCat = filter === "all" || w.category === filter;
+    const matchesQuery =
+      !normalizedQuery ||
+      w.title.toLowerCase().includes(normalizedQuery) ||
+      (w.note?.toLowerCase().includes(normalizedQuery) ?? false);
+    return matchesCat && matchesQuery;
+  });
 
   const openAddDialog = () => {
     setEditingId(null);
@@ -133,10 +150,10 @@ export function WishListManager() {
         title="Your Christmas"
         accentWord="Wish List"
         description="Add toys, books, clothes, or keepsakes to your personal holiday list. Edit notes anytime—everything stays saved privately on this device."
-        imageSrc="/images/wonderland/wishlist-santa.webp"
-        imageAlt="Cheerful Santa Claus holding an evergreen wish list ledger beside a Christmas tree"
+        imageSrc="/assets/wish-list/santa-wishes-book.webp"
+        imageAlt="Cheerful Santa Claus reading a green Wishes book beside a glowing bookshelf and Christmas tree"
         imageAspectClass="aspect-[4/3]"
-        imageClassName="object-cover object-right"
+        imageClassName="object-contain bg-[var(--color-surface-warm)] p-2 drop-shadow-[0_12px_20px_rgba(41,39,33,0.12)]"
         actions={
           <>
             <button
@@ -191,40 +208,63 @@ export function WishListManager() {
             </button>
           </div>
 
-          {/* Category Filter Tabs */}
-          <div
-            role="tablist"
-            aria-label="Filter wishes by category"
-            className="flex flex-wrap gap-2"
-          >
-            {WISH_CATEGORIES.map((cat) => {
-              const active = filter === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(cat.id)}
-                  className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-                    active
-                      ? "border-[var(--color-red)] bg-[var(--color-red)] text-white"
-                      : "border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-green)]"
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              );
-            })}
+          {/* Category Filter Tabs & Search */}
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div
+              role="tablist"
+              aria-label="Filter wishes by category"
+              className="flex flex-wrap gap-2"
+            >
+              {WISH_CATEGORIES.map((cat) => {
+                const active = filter === cat.id;
+                return (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setFilter(cat.id)}
+                    className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
+                      active
+                        ? "border-[var(--color-red)] bg-[var(--color-red)] text-white"
+                        : "border-[var(--color-border-strong)] bg-[var(--color-surface)] text-[var(--color-ink)] hover:border-[var(--color-green)]"
+                    }`}
+                  >
+                    {cat.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="relative w-full lg:max-w-xs">
+              <Search
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--color-muted)]"
+                aria-hidden="true"
+              />
+              <label htmlFor="wish-search-input" className="sr-only">
+                Search wishes
+              </label>
+              <input
+                id="wish-search-input"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search wishes..."
+                className="min-h-11 w-full rounded-full border border-[var(--color-border-strong)] bg-[var(--color-surface)] pl-10 pr-4 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-green)] focus:outline-none"
+              />
+            </div>
           </div>
 
           {/* List or Empty State */}
+          <RevealOnScroll>
           {filtered.length === 0 ? (
             <EmptyState
               icon={<Gift className="h-6 w-6" aria-hidden="true" />}
               title={
                 wishes.length === 0
                   ? "Your wish list is ready for its first wish"
+                  : normalizedQuery
+                  ? `No wishes match "${searchQuery.trim()}"`
                   : `No wishes under ${categoryLabel(filter as WishCategory)} yet`
               }
               description="Add a gift idea, book title, or winter coat so it stays neatly organised right here on your device."
@@ -241,15 +281,29 @@ export function WishListManager() {
             />
           ) : (
             <div className="divide-y divide-[var(--color-border)] rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-soft)]">
-              {filtered.map((item) => (
+              {filtered.map((item) => {
+                const iconSrc = WISH_CATEGORY_ICONS[item.category];
+                return (
                 <article
                   key={item.id}
                   className="flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[var(--radius-input)] bg-[var(--color-red-soft)] text-[var(--color-red)]">
-                      <Gift className="h-5 w-5" aria-hidden="true" />
-                    </span>
+                    {iconSrc ? (
+                      <span className="relative inline-flex h-12 w-12 shrink-0 overflow-hidden rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-surface-warm)] p-1">
+                        <Image
+                          src={iconSrc}
+                          alt=""
+                          fill
+                          sizes="48px"
+                          className="object-contain p-1"
+                        />
+                      </span>
+                    ) : (
+                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-[var(--radius-input)] bg-[var(--color-red-soft)] text-[var(--color-red)]">
+                        <Gift className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                    )}
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="font-display text-2xl text-[var(--color-green)]">
@@ -290,9 +344,11 @@ export function WishListManager() {
                     </button>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
+          </RevealOnScroll>
         </div>
       </section>
 

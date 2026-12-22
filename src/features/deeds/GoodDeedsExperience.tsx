@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useId, useState } from "react";
+import Image from "next/image";
 import {
   Award,
   CheckCircle2,
@@ -14,6 +15,7 @@ import {
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
 import { EmptyState } from "@/components/christmas/EmptyState";
+import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
 import { Dialog } from "@/components/ui/Dialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useStoredState } from "@/lib/useStoredState";
@@ -158,9 +160,10 @@ export function GoodDeedsExperience() {
         title="Small Deeds,"
         accentWord="Big Magic"
         description="Christmas spirit grows through thoughtful everyday acts. Explore kindness ideas, log your own deeds personally on this device, and light up all five seasonal ornament milestones."
-        imageSrc="/images/wonderland/good-deeds-tree.webp"
-        imageAlt="Joyful children placing red and gold ornaments on a decorated Christmas tree"
+        imageSrc="/assets/good-deeds/kindness-tree.webp"
+        imageAlt="Glossy decorated Christmas tree surrounded by red and gold wrapped gifts"
         imageAspectClass="aspect-square"
+        imageClassName="object-contain bg-[var(--color-surface-warm)] p-4 drop-shadow-[0_14px_22px_rgba(41,39,33,0.14)]"
         actions={
           <>
             <button
@@ -180,6 +183,42 @@ export function GoodDeedsExperience() {
           </>
         }
       />
+
+      {/* Layered Joyful Giving Scene */}
+      <div className="border-b border-[var(--color-border)] bg-[var(--color-page)] pt-6">
+        <div className="atlas-container">
+          <RevealOnScroll className="relative overflow-hidden rounded-t-[var(--radius-feature)] border border-b-0 border-[var(--color-border)] bg-[var(--color-surface-warm)]/50 px-6 pt-8">
+            <div className="relative z-10 flex flex-col items-center justify-between gap-4 md:flex-row">
+              <div className="max-w-md space-y-1.5 text-center md:text-left">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-red)]">
+                  Sharing Winter Warmth
+                </p>
+                <h2 className="font-display text-3xl text-[var(--color-green)]">
+                  Every Small Act Lights Another Branch
+                </h2>
+              </div>
+              <div className="relative h-36 w-full max-w-[380px] sm:h-44">
+                <Image
+                  src="/assets/good-deeds/children-giving.webp"
+                  alt="Three cheerful children wearing red and evergreen winter hats sharing kindness"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 380px"
+                  className="object-contain object-bottom drop-shadow-[0_8px_16px_rgba(41,39,33,0.12)]"
+                />
+              </div>
+            </div>
+            <div className="pointer-events-none relative -mt-8 h-20 w-full opacity-90 sm:h-24">
+              <Image
+                src="/assets/good-deeds/snowy-ridge.webp"
+                alt=""
+                fill
+                sizes="(max-width: 1280px) 100vw, 1200px"
+                className="object-cover object-bottom"
+              />
+            </div>
+          </RevealOnScroll>
+        </div>
+      </div>
 
       {/* Personal Progress Tracker & Ornament Achievements */}
       <section

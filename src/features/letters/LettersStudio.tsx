@@ -4,6 +4,7 @@ import React, { useId, useState } from "react";
 import { CheckCircle2, Mail, Stamp, Trash2 } from "lucide-react";
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
+import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
 import { useToast } from "@/components/ui/ToastProvider";
 import { useStoredState } from "@/lib/useStoredState";
 import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
@@ -58,6 +59,7 @@ export function LettersStudio() {
   const [sealedBanner, setSealedBanner] = useState<SantaLetterEntry | null>(
     null
   );
+  const [waxSealPressed, setWaxSealPressed] = useState(false);
   const { showToast } = useToast();
   const { completeActivity } = useWonderlandProgress();
 
@@ -243,7 +245,7 @@ export function LettersStudio() {
             </form>
 
             {/* Right Cream Stationery Preview */}
-            <div className="lg:col-span-6 space-y-5">
+            <RevealOnScroll className="lg:col-span-6 space-y-5">
               <div className="stationery-trim rounded-[var(--radius-feature)] shadow-[var(--shadow-soft)]">
                 <article
                   aria-label="Live letter preview"
@@ -303,9 +305,23 @@ export function LettersStudio() {
                         {age.trim() ? `, Age ${age.trim()}` : ""}
                       </p>
                     </div>
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-red)] text-xs font-bold text-white shadow-sm">
-                      NP
-                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setWaxSealPressed((v) => !v)}
+                      aria-pressed={waxSealPressed}
+                      aria-label={
+                        waxSealPressed
+                          ? "North Pole wax seal stamped"
+                          : "Stamp North Pole wax seal"
+                      }
+                      className={`inline-flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 text-xs font-bold shadow-sm transition-all duration-200 ${
+                        waxSealPressed
+                          ? "scale-110 border-[var(--color-gold)] bg-[var(--color-red-deep)] text-[var(--color-gold-bright)] ring-4 ring-[var(--color-red)]/20"
+                          : "border-[var(--color-red-deep)] bg-[var(--color-red)] text-white hover:scale-105"
+                      }`}
+                    >
+                      {waxSealPressed ? "★ NP" : "NP"}
+                    </button>
                   </div>
                 </article>
               </div>
@@ -329,7 +345,7 @@ export function LettersStudio() {
                   </div>
                 </div>
               ) : null}
-            </div>
+            </RevealOnScroll>
           </div>
 
           {/* Saved Keepsake Letters Shelf */}
