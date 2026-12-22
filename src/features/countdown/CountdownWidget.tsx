@@ -31,7 +31,10 @@ export function CountdownWidget() {
           <p className="font-mono text-xs uppercase tracking-widest text-[var(--ww-glacier)]">
             Christmas Target
           </p>
-          <h3 className="mt-2 font-display text-3xl text-[var(--ww-snow)] md:text-4xl">
+          <h3
+            suppressHydrationWarning
+            className="mt-2 font-display text-3xl text-[var(--ww-snow)] md:text-4xl"
+          >
             {snapshot.targetLabel}
           </h3>
         </div>
@@ -51,7 +54,10 @@ export function CountdownWidget() {
           <p className="font-display text-3xl text-[var(--ww-hearth)]">
             Merry Christmas 2026
           </p>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-[var(--ww-snow)]">
+          <p
+            suppressHydrationWarning
+            className="mx-auto mt-2 max-w-xl text-sm text-[var(--ww-snow)]"
+          >
             {snapshot.celebrationMessage}
           </p>
         </div>

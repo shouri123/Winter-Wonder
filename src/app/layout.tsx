@@ -74,7 +74,8 @@ const ibmPlexMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://winter-wonder-2026.workers.dev"
+    process.env.NEXT_PUBLIC_SITE_URL ??
+      "https://winter-wonder.chakrabortyshouri.workers.dev"
   ),
   title: {
     default: "North Pole — Winter Wonder 2026 | Believe in the Magic",

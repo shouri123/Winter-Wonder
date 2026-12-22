@@ -2,9 +2,10 @@ import { bindings, defineConfig, defineWorker } from "cf/config";
 
 export default defineConfig({
   worker: defineWorker({
-    name: "winter-wonder-2026",
+    name: "winter-wonder",
     entrypoint: "vinext/server/fetch-handler",
-    compatibilityDate: "2026-12-22",
+    compatibilityDate: "2026-12-23",
+    workersDev: true,
     observability: {
       enabled: true,
       headSamplingRate: 1,

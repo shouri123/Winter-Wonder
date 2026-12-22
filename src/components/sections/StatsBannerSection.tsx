@@ -139,7 +139,10 @@ export function StatsBannerSection({
               >
                 {daysDisplay}
               </span>
-              <span className="text-[15px] text-white/85">
+              <span
+                suppressHydrationWarning
+                className="text-[15px] text-white/85"
+              >
                 {snapshot.status === "celebrating"
                   ? "Christmas Day 2026"
                   : "Days to Christmas"}

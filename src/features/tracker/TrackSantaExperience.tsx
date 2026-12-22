@@ -113,7 +113,10 @@ export function TrackSantaExperience() {
                   </span>
                 </div>
                 {snapshot.status === "celebrating" ? (
-                  <p className="mt-2 text-center font-display text-2xl text-[var(--color-red)]">
+                  <p
+                    suppressHydrationWarning
+                    className="mt-2 text-center font-display text-2xl text-[var(--color-red)]"
+                  >
                     {snapshot.celebrationMessage}
                   </p>
                 ) : (
@@ -145,7 +148,10 @@ export function TrackSantaExperience() {
                     ))}
                   </div>
                 )}
-                <p className="mt-2 text-center font-mono text-[11px] text-[var(--color-muted)]">
+                <p
+                  suppressHydrationWarning
+                  className="mt-2 text-center font-mono text-[11px] text-[var(--color-muted)]"
+                >
                   Synced to local timezone: {snapshot.timezoneLabel}
                 </p>
               </div>
