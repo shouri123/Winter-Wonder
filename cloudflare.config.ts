@@ -6,7 +6,6 @@ export default defineConfig({
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-22",
     workersDev: true,
-    domains: ["winterwonder.com", "www.winterwonder.com"],
     observability: {
       enabled: true,
       headSamplingRate: 1,
