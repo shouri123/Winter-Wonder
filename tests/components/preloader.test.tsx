@@ -3,6 +3,12 @@ import { act, render, screen } from "@testing-library/react";
 import { MotionPreferenceProvider } from "@/lib/preferences";
 import { WinterWonderPreloader } from "@/components/layout/WinterWonderPreloader";
 
+let mockPathname = "/";
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => mockPathname,
+}));
+
 function mockMatchMedia(reduced: boolean) {
   Object.defineProperty(window, "matchMedia", {
     writable: true,
@@ -17,7 +23,7 @@ function mockMatchMedia(reduced: boolean) {
 
 describe("WinterWonderPreloader", () => {
   beforeEach(() => {
-    window.sessionStorage.clear();
+    mockPathname = "/";
     vi.useFakeTimers();
     mockMatchMedia(false);
   });
@@ -26,39 +32,47 @@ describe("WinterWonderPreloader", () => {
     vi.useRealTimers();
   });
 
-  it("shows once on first session view and fades out cleanly", () => {
-    const { unmount } = render(
+  it("holds smoothly on initial load and acts as a buffer on route changes", () => {
+    const { rerender } = render(
       <MotionPreferenceProvider>
         <WinterWonderPreloader />
       </MotionPreferenceProvider>
     );
 
-    const status = screen.getByRole("status", {
-      name: /loading winter wonder/i,
+    // Still visible past 1s so it never flashes too quickly
+    act(() => {
+      vi.advanceTimersByTime(1000);
     });
-    expect(status).toBeInTheDocument();
-    expect(status).toHaveTextContent("Winter Wonder");
-    expect(window.sessionStorage.getItem("ww:preloader-seen")).toBe("1");
+    expect(screen.getByRole("status")).toHaveTextContent("Winter Wonder");
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Preparing your Christmas Wonderland"
+    );
+
+    // Completes hold + smooth fade out
+    act(() => {
+      vi.advanceTimersByTime(2200);
+    });
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+
+    // Navigating to another page triggers a buffer transition with destination subtitle
+    mockPathname = "/village";
+    rerender(
+      <MotionPreferenceProvider>
+        <WinterWonderPreloader />
+      </MotionPreferenceProvider>
+    );
 
     act(() => {
-      vi.advanceTimersByTime(1600);
+      vi.advanceTimersByTime(100);
     });
-
-    expect(
-      screen.queryByRole("status", { name: /loading winter wonder/i })
-    ).not.toBeInTheDocument();
-
-    unmount();
-
-    // Repeat visit in the same session skips preloader entirely.
-    render(
-      <MotionPreferenceProvider>
-        <WinterWonderPreloader />
-      </MotionPreferenceProvider>
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "Traveling to Santa's Village"
     );
-    expect(
-      screen.queryByRole("status", { name: /loading winter wonder/i })
-    ).not.toBeInTheDocument();
+
+    act(() => {
+      vi.advanceTimersByTime(1800);
+    });
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 
   it("skips immediately when prefers-reduced-motion is enabled", () => {
@@ -68,8 +82,6 @@ describe("WinterWonderPreloader", () => {
         <WinterWonderPreloader />
       </MotionPreferenceProvider>
     );
-    expect(
-      screen.queryByRole("status", { name: /loading winter wonder/i })
-    ).not.toBeInTheDocument();
+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });

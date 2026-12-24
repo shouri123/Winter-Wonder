@@ -1,83 +1,136 @@
 "use client";
 
-import React, { useEffect, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import { Sparkles, TreePine } from "lucide-react";
 import { useMotionPreferences } from "@/lib/preferences";
 
-const PRELOADER_SESSION_KEY = "ww:preloader-seen";
-const MIN_DISPLAY_MS = 650;
-const MAX_DISPLAY_MS = 1100;
-const FADE_OUT_MS = 380;
+const INITIAL_MIN_MS = 1750;
+const INITIAL_MAX_MS = 2600;
+const ROUTE_BUFFER_MS = 1050;
+const FADE_OUT_MS = 500;
 
 type PreloaderStage = "visible" | "fading" | "done";
+
+interface TransitionState {
+  id: number;
+  durationMs: number;
+  subtitle: string;
+  stage: PreloaderStage;
+}
+
+const ROUTE_SUBTITLES: Record<string, string> = {
+  "/": "Welcome to Winter Wonder",
+  "/village": "Traveling to Santa's Village",
+  "/arcade": "Opening the Christmas Arcade",
+  "/history": "Stepping into Christmas History",
+  "/around-the-world": "Flying Around the World",
+  "/create": "Opening the Create Studio",
+  "/experiences": "Loading Winter Wonder Stations",
+  "/experiences/card-studio": "Setting Up the Card Studio",
+  "/experiences/snow-globe": "Warming the Snow Globe Bench",
+  "/journey": "Opening Your Christmas Journey",
+  "/wish-list": "Opening Your Wish List",
+  "/good-deeds": "Opening Good Deeds",
+  "/letters": "Preparing Stationery & Wax Seal",
+  "/track-santa": "Loading Santa's Demo Route",
+  "/about": "About Winter Wonder",
+};
+
+function getRouteSubtitle(pathname: string, isInitial: boolean): string {
+  if (isInitial) {
+    return "Preparing your Christmas Wonderland";
+  }
+  return ROUTE_SUBTITLES[pathname] ?? "Preparing Winter Wonder";
+}
 
 function subscribeNoop() {
   return () => {};
 }
 
-function getShouldShowSnapshot(): boolean {
-  try {
-    return window.sessionStorage.getItem(PRELOADER_SESSION_KEY) !== "1";
-  } catch {
-    return true;
-  }
-}
-
 export function WinterWonderPreloader() {
+  const pathname = usePathname();
   const { reducedMotion } = useMotionPreferences();
-  const shouldShowOnFirstVisit = useSyncExternalStore(
+  const isClient = useSyncExternalStore(
     subscribeNoop,
-    getShouldShowSnapshot,
+    () => true,
     () => false
   );
-  const [stage, setStage] = useState<PreloaderStage>("visible");
+
+  const prevPathnameRef = useRef<string>(pathname);
+  const runIdRef = useRef<number>(1);
+  const [transition, setTransition] = useState<TransitionState>(() => ({
+    id: 1,
+    durationMs: INITIAL_MIN_MS,
+    subtitle: getRouteSubtitle(pathname, true),
+    stage: "visible",
+  }));
 
   useEffect(() => {
-    if (!shouldShowOnFirstVisit || reducedMotion) {
+    if (!isClient || reducedMotion) {
       return;
     }
 
-    try {
-      window.sessionStorage.setItem(PRELOADER_SESSION_KEY, "1");
-    } catch {
-      // Ignore storage access errors in private contexts.
-    }
+    const isRouteChange = prevPathnameRef.current !== pathname;
+    prevPathnameRef.current = pathname;
+
+    const currentRunId = isRouteChange ? ++runIdRef.current : runIdRef.current;
+    const minMs = isRouteChange ? ROUTE_BUFFER_MS : INITIAL_MIN_MS;
+    const maxMs = isRouteChange ? ROUTE_BUFFER_MS + 150 : INITIAL_MAX_MS;
+    const subtitle = getRouteSubtitle(pathname, !isRouteChange);
 
     const startedAt = Date.now();
+    let startTimer: number | undefined;
     let fadeTimer: number | undefined;
     let doneTimer: number | undefined;
     let finished = false;
 
-    const beginFade = () => {
+    const scheduleFade = () => {
       if (finished) return;
       finished = true;
       const elapsed = Date.now() - startedAt;
-      const remaining = Math.max(0, MIN_DISPLAY_MS - elapsed);
+      const remaining = Math.max(0, minMs - elapsed);
       fadeTimer = window.setTimeout(() => {
-        setStage("fading");
+        setTransition((prev) =>
+          prev.id === currentRunId ? { ...prev, stage: "fading" } : prev
+        );
         doneTimer = window.setTimeout(() => {
-          setStage("done");
+          setTransition((prev) =>
+            prev.id === currentRunId ? { ...prev, stage: "done" } : prev
+          );
         }, FADE_OUT_MS);
       }, remaining);
     };
 
-    const maxTimer = window.setTimeout(beginFade, MAX_DISPLAY_MS);
-
-    if (document.readyState === "complete") {
-      beginFade();
+    if (isRouteChange) {
+      // Trigger state change asynchronously to avoid synchronous setState inside effect.
+      startTimer = window.setTimeout(() => {
+        setTransition({
+          id: currentRunId,
+          durationMs: ROUTE_BUFFER_MS,
+          subtitle,
+          stage: "visible",
+        });
+      }, 0);
+      scheduleFade();
+    } else if (document.readyState === "complete") {
+      scheduleFade();
     } else {
-      window.addEventListener("load", beginFade, { once: true });
+      window.addEventListener("load", scheduleFade, { once: true });
     }
 
+    const maxTimer = window.setTimeout(scheduleFade, maxMs);
+
     return () => {
-      window.removeEventListener("load", beginFade);
+      window.removeEventListener("load", scheduleFade);
+      if (startTimer !== undefined) window.clearTimeout(startTimer);
       window.clearTimeout(maxTimer);
       if (fadeTimer !== undefined) window.clearTimeout(fadeTimer);
       if (doneTimer !== undefined) window.clearTimeout(doneTimer);
     };
-  }, [shouldShowOnFirstVisit, reducedMotion]);
+  }, [pathname, isClient, reducedMotion]);
 
-  if (!shouldShowOnFirstVisit || reducedMotion || stage === "done") {
+  if (!isClient || reducedMotion || transition.stage === "done") {
     return null;
   }
 
@@ -85,10 +138,13 @@ export function WinterWonderPreloader() {
     <div
       role="status"
       aria-live="polite"
-      aria-label="Loading Winter Wonder"
-      data-preloader-stage={stage}
-      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,var(--color-surface-warm)_0%,var(--color-page)_65%)] px-6 transition-opacity duration-300 ease-out ${
-        stage === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
+      aria-label={`Loading ${transition.subtitle}`}
+      data-preloader-stage={transition.stage}
+      data-preloader-run={transition.id}
+      className={`fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[radial-gradient(ellipse_at_center,var(--color-surface-warm)_0%,var(--color-page)_65%)] px-6 transition-opacity duration-500 ease-out ${
+        transition.stage === "fading"
+          ? "pointer-events-none opacity-0"
+          : "opacity-100"
       }`}
     >
       {/* Crafted Crest & Rotating Golden Orbit */}
@@ -137,16 +193,20 @@ export function WinterWonderPreloader() {
       <p className="mt-6 font-hero-display text-4xl font-bold leading-none tracking-[-0.02em] text-[var(--color-green-deep)] sm:text-5xl">
         Winter <span className="text-[var(--color-red)]">Wonder</span>
       </p>
-      <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-muted)]">
-        Preparing your Christmas Wonderland
+      <p className="mt-2.5 text-center font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--color-muted)]">
+        {transition.subtitle}
       </p>
 
-      {/* Hairline Progress Track */}
+      {/* Hairline Progress Track (restarts per route transition) */}
       <div
         aria-hidden="true"
-        className="mt-6 h-1.5 w-48 overflow-hidden rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]"
+        className="mt-6 h-1.5 w-52 overflow-hidden rounded-full border border-[var(--color-border)] bg-[var(--color-surface)]"
       >
-        <div className="animate-ww-progress-sweep h-full w-full rounded-full bg-gradient-to-r from-[var(--color-green)] via-[var(--color-red)] to-[var(--color-gold)]" />
+        <div
+          key={transition.id}
+          style={{ animationDuration: `${transition.durationMs}ms` }}
+          className="animate-ww-progress-sweep h-full w-full rounded-full bg-gradient-to-r from-[var(--color-green)] via-[var(--color-red)] to-[var(--color-gold)]"
+        />
       </div>
 
       <span className="sr-only">Loading Winter Wonder experience</span>

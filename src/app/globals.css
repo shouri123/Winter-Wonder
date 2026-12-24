@@ -240,7 +240,10 @@ html[data-reduced-motion="true"] *::after {
 
 .animate-ww-progress-sweep {
   transform-origin: left center;
-  animation: ww-progress-sweep 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-name: ww-progress-sweep;
+  animation-duration: 1.75s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
 }
 
 @keyframes ww-seal-float {
