@@ -3,7 +3,7 @@ import Link from "next/link";
 import { EXPERIENCES } from "@/data/experiences";
 
 export const metadata: Metadata = {
-  title: "North Pole Experiences",
+  title: "Winter Wonder Experiences",
   description:
     "Browse interactive stations across Santa's Village, Wish List, Good Deeds, Letters, Track Santa, and Card Studio.",
 };
@@ -25,7 +25,7 @@ export default function ExperiencesIndexPage() {
             className="mt-3 font-display text-[var(--color-green)]"
             style={{ fontSize: "var(--type-section)" }}
           >
-            North Pole Stations &amp; Experiences
+            Winter Wonder Stations &amp; Experiences
           </h1>
           <p className="prose-measure mt-3 text-base text-[var(--color-muted)]">
             Explore all destinations across our white-first Christmas

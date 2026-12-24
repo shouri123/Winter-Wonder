@@ -78,30 +78,30 @@ export const metadata: Metadata = {
       "https://winter-wonder.chakrabortyshouri.workers.dev"
   ),
   title: {
-    default: "North Pole — Winter Wonder 2026 | Believe in the Magic",
-    template: "%s | North Pole",
+    default: "Winter Wonder — Interactive Christmas Wonderland",
+    template: "%s | Winter Wonder",
   },
   description:
-    "Explore Santa's Village, build your personal Christmas Wish List, track Good Deeds, write a Letter to Santa, and follow the North Pole holiday route.",
+    "Explore Santa's Village, build your personal Christmas Wish List, track Good Deeds, write a Letter to Santa, play arcade games, and create holiday keepsakes in Winter Wonder.",
   openGraph: {
-    title: "North Pole — Winter Wonder 2026",
+    title: "Winter Wonder — Interactive Christmas Wonderland",
     description:
-      "A white-first Christmas Wonderland with Santa's Village, Wish List, Good Deeds, Letters to Santa, and Track Santa.",
+      "A white-first Christmas Wonderland with Santa's Village, Wish List, Good Deeds, Letters to Santa, Games Arcade, and Track Santa.",
     type: "website",
     images: [
       {
         url: "/images/og-winter-wonder.jpg",
         width: 1200,
         height: 630,
-        alt: "Crystal Christmas snowglobe holding a glowing snowy North Pole village",
+        alt: "Crystal Christmas snowglobe featured in Winter Wonder",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "North Pole — Winter Wonder 2026",
+    title: "Winter Wonder — Interactive Christmas Wonderland",
     description:
-      "Explore Santa's Village, play workshop mini-games, write a Letter to Santa, and track Good Deeds.",
+      "Explore Santa's Village, play workshop mini-games, write a Letter to Santa, and track Good Deeds in Winter Wonder.",
     images: ["/images/og-winter-wonder.jpg"],
   },
 };

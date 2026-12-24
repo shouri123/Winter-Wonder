@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -9,6 +9,7 @@ import {
   BookOpen,
   CheckCircle2,
   Compass,
+  Download,
   Gift,
   Globe,
   Heart,
@@ -19,6 +20,7 @@ import {
   Send,
   Sparkles,
   Trophy,
+  Upload,
 } from "lucide-react";
 import { PageHero } from "@/components/christmas/PageHero";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
@@ -102,9 +104,28 @@ function isStationVisited(
   }
 }
 
+const BACKUP_KEYS = [
+  "ww:arcade-best",
+  "ww:card-draft",
+  "ww:explorer-progress",
+  "ww:good-deeds",
+  "ww:good-deeds-log",
+  "ww:holiday-reminder",
+  "ww:memories",
+  "ww:quiz-result",
+  "ww:santa-letters",
+  "ww:santa-reminder",
+  "ww:saved-picks",
+  "ww:saved-snow-globes",
+  "ww:snow-enabled",
+  "ww:wish-draft",
+  "ww:wishlist",
+] as const;
+
 export function JourneyExperience() {
   const { progress, rank, resetProgress } = useWonderlandProgress();
   const [resetDialogOpen, setResetDialogOpen] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const { showToast } = useToast();
   const [deeds, setDeeds] = useStoredState<number>(
     "ww:good-deeds",
@@ -153,6 +174,111 @@ export function JourneyExperience() {
   const handleConfirmReset = () => {
     resetProgress();
     setResetDialogOpen(false);
+  };
+
+  const handleExportBackup = () => {
+    try {
+      const data: Record<string, string> = {};
+      for (const key of BACKUP_KEYS) {
+        const val = window.localStorage.getItem(key);
+        if (val !== null) {
+          data[key] = val;
+        }
+      }
+      const payload = JSON.stringify(
+        {
+          app: "winter-wonder",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          data,
+        },
+        null,
+        2
+      );
+      const blob = new Blob([payload], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = url;
+      anchor.download = `winter-wonder-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+      showToast({
+        title: "Backup downloaded",
+        message: "Saved your Winter Wonder data as a JSON file.",
+        tone: "success",
+      });
+    } catch {
+      showToast({
+        title: "Backup failed",
+        message: "Could not read browser storage on this device.",
+        tone: "error",
+      });
+    }
+  };
+
+  const handleImportBackup = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      showToast({
+        title: "Backup file too large",
+        message: "Please choose a Winter Wonder backup under 2 MB.",
+        tone: "error",
+      });
+      return;
+    }
+
+    try {
+      const parsed = JSON.parse(await file.text()) as {
+        app?: unknown;
+        data?: unknown;
+      };
+      if (
+        !parsed ||
+        typeof parsed !== "object" ||
+        parsed.app !== "winter-wonder" ||
+        !parsed.data ||
+        typeof parsed.data !== "object" ||
+        Array.isArray(parsed.data)
+      ) {
+        throw new Error("Invalid backup format");
+      }
+
+      const allowed = new Set<string>(BACKUP_KEYS);
+      const entries = Object.entries(parsed.data as Record<string, unknown>);
+      let restored = 0;
+      for (const [key, value] of entries) {
+        if (!allowed.has(key) || typeof value !== "string") continue;
+        // Confirm stored JSON payload parses cleanly before overwriting.
+        JSON.parse(value);
+        window.localStorage.setItem(key, value);
+        restored += 1;
+      }
+
+      window.dispatchEvent(new Event("ww:local-storage-change"));
+      showToast({
+        title: restored > 0 ? "Backup restored" : "No compatible keys found",
+        message:
+          restored > 0
+            ? `Restored ${restored} saved Winter Wonder entries. Refreshing view...`
+            : "This backup contained no saved Winter Wonder entries.",
+        tone: restored > 0 ? "success" : "info",
+      });
+      if (restored > 0) {
+        window.setTimeout(() => window.location.reload(), 650);
+      }
+    } catch {
+      showToast({
+        title: "Could not restore backup",
+        message: "Please select a valid JSON backup exported from Winter Wonder.",
+        tone: "error",
+      });
+    }
   };
 
   return (
@@ -606,21 +732,46 @@ export function JourneyExperience() {
                 Start a Fresh Explorer Run
               </h2>
               <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                Resetting Explorer Progress clears only your XP, Elf Rank,
-                badges, and Today&apos;s Challenge progress on this device. Your
-                personal Wish List, Good Deeds log, Letters to Santa, and Card
-                Studio keepsakes remain untouched.
+                Download a private JSON backup of your Wish List, Good Deeds,
+                Letters to Santa, Snow Globes, XP, and settings—or reset only
+                your Explorer Progress on this device.
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={() => setResetDialogOpen(true)}
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-[var(--color-danger)] bg-[var(--color-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-danger)] transition-colors hover:bg-[var(--color-danger)] hover:text-white"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Reset Explorer Progress
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={handleExportBackup}
+                className="btn-wonder-secondary inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Export Backup
+              </button>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="btn-wonder-secondary inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold"
+              >
+                <Upload className="h-4 w-4" aria-hidden="true" />
+                Restore Backup
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="application/json,.json"
+                onChange={handleImportBackup}
+                className="sr-only"
+                aria-label="Restore Winter Wonder JSON backup file"
+              />
+              <button
+                type="button"
+                onClick={() => setResetDialogOpen(true)}
+                className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-[var(--color-danger)] bg-[var(--color-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--color-danger)] transition-colors hover:bg-[var(--color-danger)] hover:text-white"
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                Reset Explorer Progress
+              </button>
+            </div>
           </div>
         </div>
       </section>

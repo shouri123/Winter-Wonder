@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event";
 import { AppShell } from "@/components/layout/AppShell";
 import { Dialog } from "@/components/ui/Dialog";
-import { NAV_LINKS } from "@/components/layout/navLinks";
+import { KEEPSAKE_LINKS, NAV_GROUPS, NAV_LINKS } from "@/components/layout/navLinks";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
@@ -12,6 +12,7 @@ vi.mock("next/navigation", () => ({
 describe("global shell, navigation, audio, and dialog accessibility", () => {
   beforeEach(() => {
     window.localStorage.clear();
+    window.sessionStorage.setItem("ww:preloader-seen", "1");
     Object.defineProperty(window, "matchMedia", {
       writable: true,
       value: vi.fn().mockImplementation((query: string) => ({
@@ -23,7 +24,7 @@ describe("global shell, navigation, audio, and dialog accessibility", () => {
     });
   });
 
-  it("exposes identical navigation destinations on desktop and mobile drawer", async () => {
+  it("brands header as Winter Wonder and exposes every footer destination across desktop dropdowns and mobile drawer", async () => {
     const user = userEvent.setup();
     render(
       <AppShell>
@@ -31,12 +32,34 @@ describe("global shell, navigation, audio, and dialog accessibility", () => {
       </AppShell>
     );
 
+    const header = screen.getByRole("banner");
+    expect(header).toHaveTextContent("Winter Wonder");
+    expect(header).not.toHaveTextContent("North Pole");
+
     const desktopNav = screen.getByRole("navigation", { name: /primary/i });
-    for (const item of NAV_LINKS) {
-      expect(
-        desktopNav.querySelector(`a[href="${item.href}"]`)
-      ).not.toBeNull();
+    const allHeaderDestinations = [
+      ...NAV_LINKS.map((item) => item.href),
+      ...KEEPSAKE_LINKS.filter((item) => item.href !== "/track-santa").map(
+        (item) => item.href
+      ),
+      "/experiences",
+      "/experiences/snow-globe",
+    ];
+
+    // Check grouped dropdown menus open and close via click and Escape
+    for (const group of NAV_GROUPS) {
+      const trigger = screen.getByRole("button", { name: group.label });
+      expect(trigger).toHaveAttribute("aria-expanded", "false");
+      await user.click(trigger);
+      expect(trigger).toHaveAttribute("aria-expanded", "true");
+      await user.keyboard("{Escape}");
+      expect(trigger).toHaveAttribute("aria-expanded", "false");
     }
+
+    for (const href of allHeaderDestinations) {
+      expect(desktopNav.querySelector(`a[href="${href}"]`)).not.toBeNull();
+    }
+    expect(header.querySelector('a[href="/track-santa"]')).not.toBeNull();
 
     const menuTrigger = screen.getByRole("button", {
       name: /open navigation menu/i,
@@ -47,10 +70,9 @@ describe("global shell, navigation, audio, and dialog accessibility", () => {
     expect(menuTrigger).toHaveAttribute("aria-expanded", "true");
 
     const mobileDialog = screen.getByRole("dialog", { name: /navigation/i });
-    for (const item of NAV_LINKS) {
-      expect(
-        mobileDialog.querySelector(`a[href="${item.href}"]`)
-      ).not.toBeNull();
+    expect(mobileDialog).toHaveTextContent("Winter Wonder");
+    for (const href of [...allHeaderDestinations, "/track-santa"]) {
+      expect(mobileDialog.querySelector(`a[href="${href}"]`)).not.toBeNull();
     }
 
     await user.keyboard("{Escape}");

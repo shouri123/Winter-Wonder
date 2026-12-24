@@ -13,7 +13,7 @@ function ArcadeHubFallback() {
     <div className="atlas-container py-16">
       <div className="wonder-card p-8 text-center">
         <p className="font-display text-2xl text-[var(--color-green)]">
-          Opening North Pole Games Parlour...
+          Opening Winter Wonder Arcade...
         </p>
       </div>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { ArrowRight, Compass, Pause, Play } from "lucide-react";
 import { SectionHeading } from "@/components/christmas/SectionHeading";
@@ -24,6 +24,7 @@ function pad(n: number): string {
 }
 
 const isString = (v: unknown): v is string => typeof v === "string";
+const subscribeNoop = () => () => {};
 
 export function TrackSantaExperience() {
   const [stopIdx, setStopIdx] = useState(0);
@@ -36,14 +37,16 @@ export function TrackSantaExperience() {
   const [reminderInput, setReminderInput] = useState("");
   const { showToast } = useToast();
   const { reducedMotion } = useMotionPreferences();
-  const [snapshot, setSnapshot] = useState<CountdownSnapshot>(() =>
-    getCountdownSnapshot(new Date(), createChristmas2026Target())
-  );
+  const isClient = useSyncExternalStore(subscribeNoop, () => true, () => false);
+  const [tickSnapshot, setTickSnapshot] = useState<CountdownSnapshot | null>(null);
+  const snapshot = isClient
+    ? (tickSnapshot ?? getCountdownSnapshot(new Date(), createChristmas2026Target()))
+    : null;
 
   useEffect(() => {
     const target = createChristmas2026Target();
     const timer = window.setInterval(() => {
-      setSnapshot(getCountdownSnapshot(new Date(), target));
+      setTickSnapshot(getCountdownSnapshot(new Date(), target));
     }, 1000);
     return () => window.clearInterval(timer);
   }, []);
@@ -112,29 +115,23 @@ export function TrackSantaExperience() {
                     Demo Route Preview
                   </span>
                 </div>
-                {snapshot.status === "celebrating" ? (
-                  <p
-                    suppressHydrationWarning
-                    className="mt-2 text-center font-display text-2xl text-[var(--color-red)]"
-                  >
+                {snapshot?.status === "celebrating" ? (
+                  <p className="mt-2 text-center font-display text-2xl text-[var(--color-red)]">
                     {snapshot.celebrationMessage}
                   </p>
                 ) : (
                   <div className="mt-3 grid grid-cols-4 gap-2.5 text-center">
                     {[
-                      { label: "Days", value: pad(snapshot.days) },
-                      { label: "Hours", value: pad(snapshot.hours) },
-                      { label: "Mins", value: pad(snapshot.minutes) },
-                      { label: "Secs", value: pad(snapshot.seconds) },
+                      { label: "Days", value: snapshot ? pad(snapshot.days) : "--" },
+                      { label: "Hours", value: snapshot ? pad(snapshot.hours) : "--" },
+                      { label: "Mins", value: snapshot ? pad(snapshot.minutes) : "--" },
+                      { label: "Secs", value: snapshot ? pad(snapshot.seconds) : "--" },
                     ].map((u) => (
                       <div
                         key={u.label}
                         className="rounded-[var(--radius-input)] border border-[var(--color-border)] bg-[var(--color-surface-warm)]/65 py-2.5"
                       >
-                        <span
-                          suppressHydrationWarning
-                          className="block font-mono text-2xl font-bold tabular-nums text-[var(--color-red)] sm:text-3xl"
-                        >
+                        <span className="block font-mono text-2xl font-bold tabular-nums text-[var(--color-red)] sm:text-3xl">
                           {u.value}
                         </span>
                         <span
@@ -148,11 +145,8 @@ export function TrackSantaExperience() {
                     ))}
                   </div>
                 )}
-                <p
-                  suppressHydrationWarning
-                  className="mt-2 text-center font-mono text-[11px] text-[var(--color-muted)]"
-                >
-                  Synced to local timezone: {snapshot.timezoneLabel}
+                <p className="mt-2 text-center font-mono text-[11px] text-[var(--color-muted)]">
+                  Synced to local timezone: {snapshot ? snapshot.timezoneLabel : "Local"}
                 </p>
               </div>
 

@@ -10,6 +10,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingRadioPlayer } from "@/components/layout/FloatingRadioPlayer";
 import { SnowfallCanvas } from "@/features/snowfall/SnowfallCanvas";
+import { WinterWonderPreloader } from "@/components/layout/WinterWonderPreloader";
 
 const FULL_BLEED_HERO_ROUTES = new Set(["/", "/village", "/good-deeds"]);
 
@@ -22,6 +23,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <ToastProvider>
         <WonderlandProgressProvider>
           <AudioProvider>
+            <WinterWonderPreloader />
             <a
               href="#main-content"
               className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-[var(--radius-tight)] focus:bg-[var(--np-gold)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--np-gold-ink)]"

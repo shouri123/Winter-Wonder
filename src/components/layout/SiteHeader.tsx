@@ -3,8 +3,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Snowflake, Sparkles, TreePine, X } from "lucide-react";
-import { NAV_LINKS } from "@/components/layout/navLinks";
+import {
+  ChevronDown,
+  Menu,
+  Snowflake,
+  Sparkles,
+  TreePine,
+  X,
+} from "lucide-react";
+import { NAV_GROUPS } from "@/components/layout/navLinks";
 import { AudioController } from "@/features/audio/AudioController";
 import { useWonderlandProgress } from "@/features/progress/WonderlandProgressProvider";
 import { useMotionPreferences } from "@/lib/preferences";
@@ -12,9 +19,12 @@ import { useMotionPreferences } from "@/lib/preferences";
 export function SiteHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const wasOpenRef = useRef(false);
   const { reducedMotion, snowEnabled, toggleSnow } = useMotionPreferences();
   const { progress, rank } = useWonderlandProgress();
@@ -27,6 +37,32 @@ export function SiteHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    if (!openGroup) return;
+
+    const onPointerDown = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) {
+        setOpenGroup(null);
+      }
+    };
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        const prev = openGroup;
+        setOpenGroup(null);
+        triggerRefs.current[prev]?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openGroup]);
 
   useEffect(() => {
     if (menuOpen) {
@@ -63,10 +99,17 @@ export function SiteHeader() {
     return pathname === href || pathname.startsWith(`${href}/`);
   };
 
+  const isGroupActive = (groupId: string) => {
+    const group = NAV_GROUPS.find((g) => g.id === groupId);
+    return group ? group.items.some((item) => checkActive(item.href)) : false;
+  };
+
   return (
     <header
       data-transparent={isTransparent ? "true" : "false"}
-      className={`fixed inset-x-0 top-0 z-40 border-b transition-all duration-200 ${
+      className={`fixed inset-x-0 top-0 border-b transition-all duration-200 ${
+        menuOpen ? "z-50" : "z-40"
+      } ${
         isTransparent
           ? "border-transparent bg-transparent"
           : `border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur-md ${
@@ -88,7 +131,7 @@ export function SiteHeader() {
           </span>
           <span className="flex flex-col leading-none">
             <span className="whitespace-nowrap font-display text-2xl text-[var(--color-green)] sm:text-[26px]">
-              North Pole
+              Winter Wonder
             </span>
             <span className="hidden text-[11px] font-medium text-[var(--color-muted)] sm:block">
               Christmas Wonderland
@@ -96,22 +139,101 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex xl:gap-4">
-          {NAV_LINKS.map((item) => {
-            const isActive = checkActive(item.href);
+        <nav
+          ref={navRef}
+          aria-label="Primary"
+          className="hidden items-center gap-1 lg:flex xl:gap-2"
+        >
+          <Link
+            href="/"
+            aria-current={checkActive("/") ? "page" : undefined}
+            className={`inline-flex min-h-11 items-center whitespace-nowrap border-b-2 px-2.5 text-[13px] font-medium transition-colors xl:text-sm ${
+              checkActive("/")
+                ? "border-[var(--color-red)] text-[var(--color-red)]"
+                : "border-transparent text-[var(--color-ink)] hover:text-[var(--color-green)]"
+            }`}
+          >
+            Home
+          </Link>
+
+          <Link
+            href="/arcade"
+            aria-current={checkActive("/arcade") ? "page" : undefined}
+            className={`inline-flex min-h-11 items-center whitespace-nowrap border-b-2 px-2.5 text-[13px] font-medium transition-colors xl:text-sm ${
+              checkActive("/arcade")
+                ? "border-[var(--color-red)] text-[var(--color-red)]"
+                : "border-transparent text-[var(--color-ink)] hover:text-[var(--color-green)]"
+            }`}
+          >
+            Arcade
+          </Link>
+
+          {NAV_GROUPS.map((group) => {
+            const expanded = openGroup === group.id;
+            const active = isGroupActive(group.id);
+            const panelId = `nav-group-panel-${group.id}`;
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={isActive ? "page" : undefined}
-                className={`inline-flex min-h-11 min-w-11 items-center justify-center whitespace-nowrap border-b-2 px-1.5 text-[13px] font-medium transition-colors xl:text-sm ${
-                  isActive
-                    ? "border-[var(--color-red)] text-[var(--color-red)]"
-                    : "border-transparent text-[var(--color-ink)] hover:text-[var(--color-green)]"
-                }`}
-              >
-                {item.label}
-              </Link>
+              <div key={group.id} className="relative">
+                <button
+                  ref={(el) => {
+                    triggerRefs.current[group.id] = el;
+                  }}
+                  type="button"
+                  aria-expanded={expanded}
+                  aria-controls={panelId}
+                  onClick={() =>
+                    setOpenGroup((prev) => (prev === group.id ? null : group.id))
+                  }
+                  className={`inline-flex min-h-11 cursor-pointer items-center gap-1 whitespace-nowrap border-b-2 px-2.5 text-[13px] font-medium transition-colors xl:text-sm ${
+                    active || expanded
+                      ? "border-[var(--color-red)] text-[var(--color-red)]"
+                      : "border-transparent text-[var(--color-ink)] hover:text-[var(--color-green)]"
+                  }`}
+                >
+                  <span>{group.label}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                      expanded ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+
+                <div
+                  id={panelId}
+                  hidden={!expanded}
+                  className="absolute left-0 top-full mt-2 w-72 rounded-[var(--radius-card)] border border-[var(--color-border)] bg-[var(--color-surface)] p-2 shadow-[var(--shadow-card)]"
+                >
+                  <ul className="space-y-0.5">
+                    {group.items.map((item) => {
+                      const itemActive = checkActive(item.href);
+                      return (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            aria-current={itemActive ? "page" : undefined}
+                            onClick={() => setOpenGroup(null)}
+                            className={`flex min-h-11 flex-col justify-center rounded-[var(--radius-tight)] px-3 py-2 transition-colors ${
+                              itemActive
+                                ? "bg-[var(--color-red-soft)] text-[var(--color-red)]"
+                                : "text-[var(--color-ink)] hover:bg-[var(--color-surface-warm)]"
+                            }`}
+                          >
+                            <span className="text-sm font-semibold">
+                              {item.label}
+                            </span>
+                            {item.description ? (
+                              <span className="text-xs text-[var(--color-muted)]">
+                                {item.description}
+                              </span>
+                            ) : null}
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </div>
             );
           })}
         </nav>
@@ -197,7 +319,7 @@ export function SiteHeader() {
         >
           <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-4">
             <span className="font-display text-2xl text-[var(--color-green)]">
-              North Pole
+              Winter Wonder
             </span>
             <button
               type="button"
@@ -208,25 +330,61 @@ export function SiteHeader() {
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>
-          <nav aria-label="Mobile primary" className="mt-6 flex flex-col gap-1">
-            {NAV_LINKS.map((item) => {
-              const isActive = checkActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={`flex min-h-11 items-center border-b border-[var(--color-border)] px-2 py-2 font-display text-2xl sm:text-3xl ${
-                    isActive
-                      ? "text-[var(--color-red)]"
-                      : "text-[var(--color-green)] hover:text-[var(--color-red)]"
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+
+          <nav aria-label="Mobile primary" className="mt-5 space-y-6 pb-8">
+            <div className="flex flex-col gap-1 border-b border-[var(--color-border)] pb-4">
+              <Link
+                href="/"
+                onClick={() => setMenuOpen(false)}
+                className={`flex min-h-11 items-center rounded-[var(--radius-tight)] px-2 font-display text-2xl ${
+                  checkActive("/")
+                    ? "text-[var(--color-red)]"
+                    : "text-[var(--color-green)] hover:text-[var(--color-red)]"
+                }`}
+              >
+                Home
+              </Link>
+              <Link
+                href="/arcade"
+                onClick={() => setMenuOpen(false)}
+                className={`flex min-h-11 items-center rounded-[var(--radius-tight)] px-2 font-display text-2xl ${
+                  checkActive("/arcade")
+                    ? "text-[var(--color-red)]"
+                    : "text-[var(--color-green)] hover:text-[var(--color-red)]"
+                }`}
+              >
+                Arcade
+              </Link>
+            </div>
+
+            {NAV_GROUPS.map((group) => (
+              <div key={group.id} className="space-y-1.5">
+                <p className="px-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">
+                  {group.label}
+                </p>
+                <div className="flex flex-col gap-0.5">
+                  {group.items.map((item) => {
+                    const isActive = checkActive(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setMenuOpen(false)}
+                        className={`flex min-h-11 items-center justify-between rounded-[var(--radius-tight)] px-2 py-2 text-base font-medium transition-colors ${
+                          isActive
+                            ? "bg-[var(--color-red-soft)] text-[var(--color-red)]"
+                            : "text-[var(--color-green-deep)] hover:bg-[var(--color-surface-warm)]"
+                        }`}
+                      >
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </nav>
+
           <div className="mt-auto space-y-3 border-t border-[var(--color-border)] pt-6">
             <Link
               href="/journey"

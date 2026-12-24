@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { Calendar, Globe, Heart, Sparkles } from "lucide-react";
 import { WORLD_COUNTRIES } from "@/data/worldTraditions";
@@ -19,6 +19,8 @@ import {
 const isDeedNumber = (v: unknown): v is number =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= MAX_DEEDS_GOAL;
 
+const subscribeNoop = () => () => {};
+
 interface StatsBannerSectionProps {
   deeds?: number;
 }
@@ -32,20 +34,25 @@ export function StatsBannerSection({
     isDeedNumber
   );
   const deeds = controlledDeeds ?? localDeeds;
-  const [snapshot, setSnapshot] = useState<CountdownSnapshot>(() =>
-    getCountdownSnapshot(new Date(), createChristmas2026Target())
-  );
+  const isClient = useSyncExternalStore(subscribeNoop, () => true, () => false);
+  const [tickSnapshot, setTickSnapshot] = useState<CountdownSnapshot | null>(null);
+  const snapshot = isClient
+    ? (tickSnapshot ?? getCountdownSnapshot(new Date(), createChristmas2026Target()))
+    : null;
 
   useEffect(() => {
     const target = createChristmas2026Target();
     const timer = window.setInterval(() => {
-      setSnapshot(getCountdownSnapshot(new Date(), target));
+      setTickSnapshot(getCountdownSnapshot(new Date(), target));
     }, 60000);
     return () => window.clearInterval(timer);
   }, []);
 
-  const daysDisplay =
-    snapshot.status === "celebrating" ? "0" : String(snapshot.days);
+  const daysDisplay = !snapshot
+    ? "--"
+    : snapshot.status === "celebrating"
+    ? "0"
+    : String(snapshot.days);
 
   return (
     <section
@@ -139,11 +146,8 @@ export function StatsBannerSection({
               >
                 {daysDisplay}
               </span>
-              <span
-                suppressHydrationWarning
-                className="text-[15px] text-white/85"
-              >
-                {snapshot.status === "celebrating"
+              <span className="text-[15px] text-white/85">
+                {snapshot?.status === "celebrating"
                   ? "Christmas Day 2026"
                   : "Days to Christmas"}
               </span>

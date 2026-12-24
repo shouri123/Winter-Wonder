@@ -195,3 +195,64 @@ html[data-reduced-motion="true"] *::after {
 .animate-medallion-pulse {
   animation: medallion-pulse 1.6s ease-in-out infinite;
 }
+
+/* Winter Wonder preloader motion (transform/opacity only) */
+@keyframes ww-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ww-ring-spin {
+  animation: ww-ring-spin 5.6s linear infinite;
+}
+
+@keyframes ww-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-ww-star-twinkle {
+  animation: ww-star-twinkle 1.6s ease-in-out infinite;
+}
+
+@keyframes ww-progress-sweep {
+  0% {
+    transform: scaleX(0.08);
+  }
+  65% {
+    transform: scaleX(0.82);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-ww-progress-sweep {
+  transform-origin: left center;
+  animation: ww-progress-sweep 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ww-seal-float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-ww-seal-float {
+  animation: ww-seal-float 2.2s ease-in-out infinite;
+}

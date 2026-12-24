@@ -32,7 +32,7 @@ const WONDERLAND_ROUTES = [
   { slug: "letters", route: "/letters", heading: /letter to santa/i, hasImg: true },
   { slug: "track-santa", route: "/track-santa", heading: /follow santa's journey/i, hasImg: true },
   { slug: "about", route: "/about", heading: /warm winter nights/i, hasImg: true },
-  { slug: "experiences", route: "/experiences", heading: /north pole stations/i, hasImg: false },
+  { slug: "experiences", route: "/experiences", heading: /winter wonder stations/i, hasImg: false },
   { slug: "card-studio", route: "/experiences/card-studio", heading: /christmas card studio/i, hasImg: false },
 ] as const;
 

@@ -4,19 +4,10 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Bookmark, Camera, Compass, Play, Send } from "lucide-react";
-import { NAV_LINKS } from "@/components/layout/navLinks";
+import { KEEPSAKE_LINKS, NAV_LINKS } from "@/components/layout/navLinks";
 import { useStoredState } from "@/lib/useStoredState";
 import { useToast } from "@/components/ui/ToastProvider";
 import { GentleSway } from "@/components/christmas/MotionPrimitives";
-
-const KEEPSAKE_LINKS = [
-  { label: "Wish List", href: "/wish-list" },
-  { label: "Good Deeds", href: "/good-deeds" },
-  { label: "Letters to Santa", href: "/letters" },
-  { label: "Track Santa", href: "/track-santa" },
-  { label: "Card Studio", href: "/experiences/card-studio" },
-  { label: "About", href: "/about" },
-] as const;
 
 const isString = (v: unknown): v is string => typeof v === "string";
 

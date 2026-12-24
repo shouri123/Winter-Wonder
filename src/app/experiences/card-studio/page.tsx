@@ -18,7 +18,7 @@ export default function CardStudioPage() {
               href="/"
               className="inline-flex min-h-11 items-center text-sm font-semibold text-[var(--color-green)] underline underline-offset-4 hover:text-[var(--color-red)]"
             >
-              Back to North Pole Wonderland
+              Back to Winter Wonder
             </Link>
             <h1
               className="mt-3 font-display text-[var(--color-green)]"

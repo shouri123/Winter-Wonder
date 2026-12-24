@@ -7,9 +7,9 @@ import { SectionHeading } from "@/components/christmas/SectionHeading";
 import { RevealOnScroll } from "@/components/christmas/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "About North Pole Wonderland",
+  title: "About Winter Wonder",
   description:
-    "Learn about the local-first craft, visual design principles, and complete destination map behind Winter Wonder 2026.",
+    "Learn about the local-first craft, visual design principles, and complete destination map behind Winter Wonder.",
 };
 
 const ALL_WONDERLAND_ROUTES = [
@@ -34,7 +34,7 @@ export default function AboutPage() {
         eyebrow="About This Wonderland"
         title="Crafted for"
         accentWord="Warm Winter Nights"
-        description="North Pole — Winter Wonder 2026 brings together storybook holiday craft, regional midwinter history, workshop mini-games, and personal keepsake tools without accounts, tracking, or fake metrics."
+        description="Winter Wonder brings together storybook holiday craft, regional midwinter history, workshop mini-games, and personal keepsake tools without accounts, tracking, or fake metrics."
         imageSrc="/images/gallery/lantern-clearing.webp"
         imageAlt="Warm brass lantern hanging beside a timber winter trail post at twilight"
         imageAspectClass="aspect-[4/3]"
